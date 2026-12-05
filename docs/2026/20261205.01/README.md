@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Decision state
 
-**Candidate 5: independent Claude and Codex verification PENDING.** Candidate 4 (`91b7724`) passed Claude with non-blocking findings but **failed** Codex, because its wrapped-description check accepted misquoted or unindented continuations and backtracked quadratically on whitespace. Candidate 3 (`93a8d10`) passed both seats; its non-blocking findings were fixed in candidate 4 at the owner's request. Candidates 1 (`f8c8d15`) and 2 (`3078991`) failed. Passes never carry over to a new candidate. Builder: `builder`, harness `claude`. Required seats: an independent non-author `claude` verifier and a `codex` verifier.
+**Candidate 6: independent Claude and Codex verification PENDING.** Candidate 5 (`61ae48c`) **failed** both seats on the same blocking defect: a continuation line holding only Unicode whitespace was accepted as a description. Candidate 4 (`91b7724`) failed Codex. Candidate 3 (`93a8d10`) passed both seats; its non-blocking findings were fixed afterwards at the owner's request. Candidates 1 (`f8c8d15`) and 2 (`3078991`) failed. Passes never carry over to a new candidate. Builder: `builder`, harness `claude`. Required seats: an independent non-author `claude` verifier and a `codex` verifier.
 
 **Not verified-READY.** This record has no machine `plan.json`/`receipt.json`, so the Flywheel gate has not been run against it. The verifier reports are kept as evidence instead. Merge and release need separate human authority.
 
@@ -34,12 +34,15 @@ Non-goals: authenticating actors, the HEAD-equality design, and the other should
 | Builder fix 5 (candidate 4) | `91b7724` | C3-01: the failure message is built only when a box is out of place, so valid inventories are linear-time. C3-02: a list item that starts with an inline or reference link is no longer a would-be row; other bracketed starts such as `[TODO]` and `[]` remain malformed. C3-03: an empty description may wrap onto the next line if it is indented, at the same blockquote depth, and not a list item | This change |
 | Claude verifier `claude-004` | `91b7724` | **PASS** with non-blocking findings: C3-01, C3-02 and C3-03 fixed, no earlier bypass reopened. V4-N1 quadratic continuation regex on a whitespace-only line (6.4 s at 50,000 spaces); V4-N2 `  >Quoted` and an empty nested `> >` accepted as descriptions; V4-N3 GitLab `[~]` boxes off a row line not counted; V4-N4 shortcut-reference and nested-bracket link items rejected (as on base). 50/50 native, 220 CLI runs | [report](verification/runs/claude-004/verification-report.json) |
 | Codex verifier `codex-005` | `91b7724` | **FAIL**: C4-CX-01 a misquoted or unindented continuation (`  >Description.`, `> Description.` under `> -`, a depth change) passed as a description (blocking under the accepted rule; no coverage loss); C4-CX-02 a correct continuation under spaced quote markers (`>  >`) was rejected; C4-CX-03 the same quadratic whitespace backtracking (10 s at 64 KB). Earlier fixes held. 50/50 native, 575 CLI runs | [report](verification/runs/codex-005/verification-report.json) |
-| Builder fix 6 (candidate 5) | see PR | Root cause: a backtracking regex was parsing blockquote structure. Replaced with a procedural `quote_prefix()` parser: each `>` consumes one optional space, and the remainder must be indented, non-blank, at the row's quote depth and not a list item. Linear time. Added GitLab `~` to recognized box characters. Documented that shortcut-reference and nested-bracket link items, and app-specific statuses such as Obsidian `[/]`, stay fail-closed | This change |
+| Builder fix 6 (candidate 5) | `61ae48c` | Root cause: a backtracking regex was parsing blockquote structure. Replaced with a procedural `quote_prefix()` parser: each `>` consumes one optional space, and the remainder must be indented, non-blank, at the row's quote depth and not a list item. Linear time. Added GitLab `~` to recognized box characters. Documented that shortcut-reference and nested-bracket link items, and app-specific statuses such as Obsidian `[/]`, stay fail-closed | This change |
+| Claude verifier `claude-005` | `61ae48c` | **FAIL**: V5C-01 a continuation of indentation plus only Unicode whitespace (no-break space, form feed, U+3000, U+2028) passed as a description (blocking; regression from base; no coverage loss). Non-blocking: V5C-02 a U+FEFF box later on a row's line was not counted; V5C-03 a tab right after `>` counts as unindented (fail-closed). Every round-4 finding fixed. 51/51 native, 256 CLI runs | [report](verification/runs/claude-005/verification-report.json) |
+| Codex verifier `codex-006` | `61ae48c` | **FAIL**: C5-CX-01, the same Unicode-whitespace continuation (blocking). Non-blocking: C5-CX-02 a link with an escaped closing bracket (`* [Spec \]]` followed by a link target) was rejected as malformed. Every round-4 finding fixed. 51/51 native, 449 CLI runs | [report](verification/runs/codex-006/verification-report.json) |
+| Builder fix 7 (candidate 6) | see PR | Blankness uses `str.isspace()`, so any Unicode whitespace is blank. Would-be rows are any list item starting with `[` unless it starts with an inline or full/collapsed reference link, whose text may contain backslash escapes; this also catches an unclosed `[WIP` typo. U+FEFF is a box character. A tab right after `>` is documented as fail-closed | This change |
 
-## Author-observed results for candidate 5
+## Author-observed results for candidate 6
 
-- Known-bad: against candidate 4, the new continuation cases (`  >Description.`, `> Description.` and `  > Description.` under `> -`, a depth change, `>  >` spacing, `> >` spacing) and a 40,000-pair whitespace line failed (5 failures, 2 errors; the suite took 25 s). The three GitLab `[~]` cases (next line, `<li>`, same line) then failed (3 failures).
-- Corrected: 51/51 native tests with 0 skips in about 7 s; `check_repository.py` passes. The four maintained inventories parse to the same IDs as base. A 64 KB whitespace or `> ` continuation is rejected in about 4 ms; 60,000 wrapped nested-quote rows parse in 0.14 s.
+- Known-bad: against candidate 5, the new Unicode-whitespace continuation cases (4), the escaped-bracket link items, the unclosed-bracket typo and the hidden U+FEFF box failed (6 failures, 1 error).
+- Corrected: 52/52 native tests with 0 skips in about 8 s; `check_repository.py` passes. The four maintained inventories parse to the same IDs as base. Pathological inputs stay linear: 200,000 backslashes or escaped brackets, 100,000 stacked markers, and a 64,000-character Unicode-whitespace continuation each take milliseconds; 60,000 rows plus 60,000 link items parse in 0.11 s.
 
 These are builder checks, not independent verification.
 
@@ -60,3 +63,12 @@ These are builder checks, not independent verification.
 | C4-CX-03 / V4-N1 | Quadratic continuation regex on whitespace-only lines | Fixed in candidate 5 (procedural parser), pending verification |
 | V4-N3 | GitLab `[~]` boxes off a row line not counted | Fixed in candidate 5 (`~` is a box character). Obsidian-style custom statuses stay out of scope, documented |
 | V4-N4 | Shortcut-reference and nested-bracket link items rejected as malformed (same as base) | Kept fail-closed and documented in `docs/evidence.md` |
+
+## Findings on candidate 5
+
+| ID | Finding | Disposition |
+| --- | --- | --- |
+| V5C-01 / C5-CX-01 | Unicode-whitespace-only continuation accepted as a description | Fixed in candidate 6, pending verification |
+| C5-CX-02 | A link with an escaped closing bracket rejected as a malformed row | Fixed in candidate 6, pending verification |
+| V5C-02 | A U+FEFF box later on a row's line not counted | Fixed in candidate 6 (U+FEFF is a box character) |
+| V5C-03 | A tab straight after `>` counts as unindented under CommonMark tab stops | Kept fail-closed and documented; no coverage loss |

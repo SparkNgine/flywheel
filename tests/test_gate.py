@@ -229,7 +229,8 @@ class GateTests(unittest.TestCase):
                      "- [ ] FEAT-CLI: Existing.<br>- [ ] FEAT-UNMAPPED: Hidden requirement.\n",
                      "- [ ] FEAT-CLI: Existing.\f- [ ] FEAT-UNMAPPED: Hidden after form feed.\n",
                      "- [ ] FEAT-CLI: Existing.\u2028- [ ] FEAT-UNMAPPED: Hidden after line separator.\n",
-                     "- [ ] FEAT-CLI: Existing. [~] FEAT-UNMAPPED: Hidden inapplicable box.\n"):
+                     "- [ ] FEAT-CLI: Existing. [~] FEAT-UNMAPPED: Hidden inapplicable box.\n",
+                     "- [ ] FEAT-CLI: Existing.<br>- [\ufeff] FEAT-UNMAPPED: Hidden byte-order-mark box.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(path, text)
                 with self.assertRaisesRegex(flywheel.GateError, "checkbox|malformed Markdown inventory row"):
@@ -250,7 +251,8 @@ class GateTests(unittest.TestCase):
 
     def test_link_led_list_items_are_not_inventory_rows(self):
         text = ("- [ ] FEAT-CLI: Existing.\n  - [Spec](recipe.md) explains it.\n  1. [Recipe](recipe.md)\n"
-                "* [Reference][ref] list item.\n- [Collapsed][] reference.\n\n[ref]: recipe.md\n")
+                "* [Reference][ref] list item.\n- [Collapsed][] reference.\n* [Spec \\]](recipe.md) escaped bracket.\n"
+                "- [Spec \\] more](recipe.md) escaped bracket mid-text.\n\n[ref]: recipe.md\n")
         self.rebind_inventory_change(self.repo / "features.md", text)
         self.assertEqual(self.validate()["feature_count"], 1)
 
@@ -272,7 +274,9 @@ class GateTests(unittest.TestCase):
                      "- [ ] FEAT-CLI:\n  >Description.\n", "> - [ ] FEAT-CLI:\n>  > Description.\n",
                      "> - [ ] FEAT-CLI:\n> Description.\n", "> - [ ] FEAT-CLI:\n  > Description.\n",
                      "> > - [ ] FEAT-CLI:\n> >Description.\n", "- [ ] FEAT-CLI:\n     \n", "> - [ ] FEAT-CLI:\n> >\n",
-                     "- [~] FEAT-CLI: GitLab inapplicable box is not a canonical row.\n"):
+                     "- [~] FEAT-CLI: GitLab inapplicable box is not a canonical row.\n",
+                     "- [ ] FEAT-CLI:\n  \u00a0\n", "- [ ] FEAT-CLI:\n  \f\v\n", "- [ ] FEAT-CLI:\n \u3000\u2028\u2029\n",
+                     "> - [ ] FEAT-CLI:\n>   \u00a0\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", text)
                 with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
@@ -284,6 +288,14 @@ class GateTests(unittest.TestCase):
         with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
             self.validate()
         self.assertLess(time.monotonic() - started, 3)
+
+    def test_bracketed_typos_cannot_hide_a_would_be_row(self):
+        for text in ("- [ ] FEAT-CLI: Existing.\n- [] FEAT-X: Empty box.\n", "- [ ] FEAT-CLI: Existing.\n- [TODO] FEAT-X: Tag.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [\\] FEAT-X: Escaped bracket.\n", "- [ ] FEAT-CLI: Existing.\n- [WIP FEAT-X: Unclosed bracket.\n"):
+            with self.subTest(text=text):
+                self.rebind_inventory_change(self.repo / "features.md", text)
+                with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
+                    self.validate()
 
     def test_large_valid_inventory_is_linear_time(self):
         rows = "".join(f"- [ ] FEAT-R{n}: Row {n}.\n" for n in range(60000))

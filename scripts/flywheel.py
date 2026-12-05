@@ -22,16 +22,19 @@ SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 # blockquote, or nesting (including several container markers on one line, e.g. "- - [ ]").
 _MARKER = r"(?:[-*+]|[0-9]{1,9}[.)])"  # CommonMark ordered markers use ASCII digits only
 TASK_ITEM = r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]+"
-# A list item starting with bracketed text is a would-be inventory row (so typos such as "[]" or "[TODO]"
-# fail as malformed), unless the brackets are an inline or reference link: "[text](url)", "[text][ref]".
-INVENTORY_ROW = re.compile(TASK_ITEM + r"\[[^\]\n]*\](?![(\[])")
+# A list item whose content starts with "[" is a would-be inventory row (so typos such as "[]", "[TODO]" or
+# an unclosed "[WIP" fail as malformed), unless it starts with an inline or full/collapsed reference link:
+# "[text](url)", "[text][ref]", "[text][]", where link text may contain backslash-escaped characters.
+INVENTORY_ROW = re.compile(TASK_ITEM + r"\[")
+LINK_ITEM = re.compile(TASK_ITEM + r"\[(?:\\.|[^\]\\\n])*\][(\[]")
 INVENTORY = re.compile(TASK_ITEM + r"(?P<box>\[[ xX]\])[ \t]+(?P<id>(?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):(?:[ \t]+\S|(?P<wrapped>[ \t]*$))")
 LIST_MARKER = re.compile(r"[ \t]*" + _MARKER + r"(?:[ \t]|$)")
 # Anything a repository renderer may draw as a checkbox: a box holding x/X, "~" (GitLab's inapplicable
-# item) or any Unicode whitespace (including line breaks, form feed, U+2028 and no-break space). HTML input
+# item), any Unicode whitespace (including line breaks, form feed, U+2028 and no-break space) or U+FEFF, which
+# JavaScript-based renderers treat as whitespace. HTML input
 # elements are rejected outright rather than parsed, because quoting and character references make
 # attribute matching unreliable.
-CHECKBOX = re.compile(r"\[[\sxX~]\]")
+CHECKBOX = re.compile(r"\[[\sxX~\ufeff]\]")
 HTML_INPUT = re.compile(r"<input(?![A-Za-z0-9-])", re.I)
 # Canonical coding harnesses and accepted spellings (after case-folding and separator normalization).
 HARNESSES = {
@@ -138,7 +141,7 @@ def inventory(repo, ref, prefix):
     ids, boxes, offset = [], set(), 0
     lines = text.split("\n")
     for number, line in enumerate(lines, 1):
-        if INVENTORY_ROW.match(line):
+        if INVENTORY_ROW.match(line) and not LINK_ITEM.match(line):
             row = INVENTORY.match(line)
             if row is not None and row.group("wrapped") is not None:
                 following = lines[number] if number < len(lines) else ""
@@ -182,7 +185,7 @@ def wrapped_description(row_line, box_start, following):
     """An empty row description may continue on the next line: same blockquote depth, indented, non-blank,
     and not itself a list item."""
     depth, content = quote_prefix(following)
-    return (depth == row_line[:box_start].count(">") and content[:1] in (" ", "\t") and content.strip(" \t") != ""
+    return (depth == row_line[:box_start].count(">") and content[:1] in (" ", "\t") and not content.isspace()
             and not LIST_MARKER.match(content))
 
 
