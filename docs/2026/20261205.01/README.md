@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Decision state
 
-**Candidate 7: independent Claude and Codex verification PENDING.** Candidate 6 (`71fe62f`) passed Claude with non-blocking findings and **failed** Codex: a bracketed label followed only by an opening parenthesis (an incomplete link) hid a would-be row. Candidate 5 (`61ae48c`) **failed** both seats on the same blocking defect: a continuation line holding only Unicode whitespace was accepted as a description. Candidate 4 (`91b7724`) failed Codex. Candidate 3 (`93a8d10`) passed both seats; its non-blocking findings were fixed afterwards at the owner's request. Candidates 1 (`f8c8d15`) and 2 (`3078991`) failed. Passes never carry over to a new candidate. Builder: `builder`, harness `claude`. Required seats: an independent non-author `claude` verifier and a `codex` verifier.
+**Candidate 8: independent Claude and Codex verification PENDING.** Candidate 7 (`fcb2509`) **failed** both seats: further invalid or malformed link shapes still exempted a would-be row, so the partial link parser was removed. Candidate 6 (`71fe62f`) passed Claude with non-blocking findings and **failed** Codex: a bracketed label followed only by an opening parenthesis (an incomplete link) hid a would-be row. Candidate 5 (`61ae48c`) **failed** both seats on the same blocking defect: a continuation line holding only Unicode whitespace was accepted as a description. Candidate 4 (`91b7724`) failed Codex. Candidate 3 (`93a8d10`) passed both seats; its non-blocking findings were fixed afterwards at the owner's request. Candidates 1 (`f8c8d15`) and 2 (`3078991`) failed. Passes never carry over to a new candidate. Builder: `builder`, harness `claude`. Required seats: an independent non-author `claude` verifier and a `codex` verifier.
 
 **Not verified-READY.** This record has no machine `plan.json`/`receipt.json`, so the Flywheel gate has not been run against it. The verifier reports are kept as evidence instead. Merge and release need separate human authority.
 
@@ -40,7 +40,17 @@ Non-goals: authenticating actors, the HEAD-equality design, and the other should
 | Builder fix 7 (candidate 6) | `71fe62f` | Blankness uses `str.isspace()`, so any Unicode whitespace is blank. Would-be rows are any list item starting with `[` unless it starts with an inline or full/collapsed reference link, whose text may contain backslash escapes; this also catches an unclosed `[WIP` typo. U+FEFF is a box character. A tab right after `>` is documented as fail-closed | Git history |
 | Claude verifier `claude-006` | `71fe62f` | **PASS** with non-blocking findings: every round-5 finding fixed, no coverage bypass and no super-linear input found. V6C-01 a description after a no-break or ideographic space on the ID's line was rejected (regression from base); V6C-02 a wrapped continuation that renders no description (`---`, `***`, `#`, a lone U+FEFF, or a column-0 `>` that opens a new blockquote under `- > -`) passed. 52/52 native, 214 CLI runs | [report](verification/runs/claude-006/verification-report.json) |
 | Codex verifier `codex-007` | `71fe62f` | **FAIL**: C6-CX-01 a link label followed only by `(` or `[`, with no closing delimiter, was treated as a link, so a malformed would-be row (a `TODO` label, a lone opening parenthesis, then a `FEAT-HIDDEN` ID) was skipped and the gate passed (blocking; regression from base; no canonical box bypassed). C6-CX-H01 was the verifier's own fixture mistake, corrected and retained. 52/52 native, 480 CLI runs | [report](verification/runs/codex-007/verification-report.json) |
-| Builder fix 8 (candidate 7) | see PR | C6-CX-01: a list item is exempt only if it starts with a complete link, checked by a linear procedural parser: a destination (`<…>`, or text without spaces whose parentheses balance), an optional title, then `)`, or a complete reference label. V6C-01: a same-line description may follow any Unicode space but must hold a visible character. V6C-02: a wrapped line must re-enter every container of the row (each `>`, each list item's full indent with tab stops of 4) and then start with ordinary text, not a new block | This change |
+| Builder fix 8 (candidate 7) | `fcb2509` | C6-CX-01: a list item is exempt only if it starts with a complete link, checked by a linear procedural parser: a destination (`<…>`, or text without spaces whose parentheses balance), an optional title, then `)`, or a complete reference label. V6C-01: a same-line description may follow any Unicode space but must hold a visible character. V6C-02: a wrapped line must re-enter every container of the row (each `>`, each list item's full indent with tab stops of 4) and then start with ordinary text, not a new block | Git history |
+| Claude verifier `claude-007` | `fcb2509` | **FAIL**: C6-CX-01's reported shapes, V6C-01 and V6C-02 fixed. New: V7C-01 an angle destination closed only by an escaped `>` exempted a would-be row (blocking); V7C-02 link text containing a link or code span exempted a would-be row (blocking); V7C-03 an undefined collapsed reference exempted one; V7C-04 a valid escaped-angle link rejected; V7C-05 descriptions of Hangul fillers, the blank braille cell or a combining mark passed; V7C-06 dead `quote_prefix()`. 55/55 native, 432 CLI runs | [report](verification/runs/claude-007/verification-report.json) |
+| Codex verifier `codex-008` | `fcb2509` | **FAIL**: C7-CX-01 an escaped space, control character or unclosed escaped angle in a destination exempted a would-be row (blocking); C7-CX-02 a malformed label or reference target did the same (blocking); C7-CX-03 valid escaped-angle and title-only links rejected; C7-CX-H01 the verifier's own setup mistakes, corrected and retained. 55/55 native, 571 gate runs | [report](verification/runs/codex-008/verification-report.json) |
+| Builder fix 9 (candidate 8) | see PR | Root cause: three rounds found gaps in a partial CommonMark link parser that decided which `[`-led items to skip. It is removed. A `[`-led list item that names `FEAT-`, `CHECK-` or `LEARN-` on its line must be a valid row; an item naming no ID cannot be an inventory entry, so link-led prose in any form is left alone, and rendered boxes stay covered by whole-file checkbox accounting. Descriptions need a letter or digit that renders (V7C-05). Dead code removed (V7C-06) | This change |
+
+## Author-observed results for candidate 8
+
+- Known-bad: against candidate 7, the round-7 would-be rows (9), the blank-rendering descriptions (4) and the link-led prose now accepted (1 error) fail: 13 failures, 1 error.
+- Corrected: 55/55 native tests with 0 skips; `check_repository.py` passes. The four maintained inventories parse to the same IDs as base. 100,000 link items parse in 0.08 s, 80,000 wrapped quoted rows in 0.26 s, and a 500,000-character blank description is rejected in 0.02 s.
+
+These are builder checks, not independent verification.
 
 ## Author-observed results for candidate 7
 
@@ -87,8 +97,20 @@ These are builder checks, not independent verification.
 
 | ID | Finding | Disposition |
 | --- | --- | --- |
-| C6-CX-01 | A link label followed only by `(` or `[` exempted a malformed would-be row (blocking) | Fixed in candidate 7 (complete-link parser), pending verification |
-| V6C-01 | A same-line description after a no-break or ideographic space rejected | Fixed in candidate 7, pending verification |
-| V6C-02 | Wrapped continuations that render no description, or leave the row's containers, accepted | Fixed in candidate 7, pending verification |
+| C6-CX-01 | A link label followed only by `(` or `[` exempted a malformed would-be row (blocking) | Reported shapes fixed in candidate 7 (confirmed by both seats); the class was closed in candidate 8 by removing the link exemption |
+| V6C-01 | A same-line description after a no-break or ideographic space rejected | Fixed in candidate 7; confirmed by `claude-007` |
+| V6C-02 | Wrapped continuations that render no description, or leave the row's containers, accepted | Fixed in candidate 7; confirmed by `claude-007` |
 | C6-CX-H01 | Verifier fixture mistake (an extra unescaped bracket), corrected by the verifier | No product change; retained in `codex-007` |
 | Not findings (`claude-006`) | Link text that holds a code span with `]` or wraps across lines is rejected; rows inside code blocks or HTML comments are counted; ballot-box glyphs are plain text | Kept fail-closed (over-counting cannot drop coverage) |
+
+## Findings on candidate 7
+
+| ID | Finding | Disposition |
+| --- | --- | --- |
+| C7-CX-01 / V7C-01 | Invalid inline link targets exempted a would-be row (blocking) | Fixed in candidate 8: any `[`-led item naming an ID must be a valid row, whatever its link syntax |
+| C7-CX-02 / V7C-02 | Malformed labels, or links and code spans inside link text, exempted a would-be row (blocking) | Fixed in candidate 8, same rule |
+| V7C-03 | An undefined collapsed reference exempted a would-be row | Fixed in candidate 8, same rule |
+| C7-CX-03 / V7C-04 | Valid escaped-angle and title-only links rejected | Fixed in candidate 8: link-led items naming no ID are accepted in any form |
+| V7C-05 | Descriptions of Hangul fillers, the blank braille cell or a combining mark passed | Fixed in candidate 8: a description needs a letter or digit that renders. Descriptions that are only an HTML comment or an empty link are documented as out of scope (the gate does not render Markdown) |
+| V7C-06 | Dead `quote_prefix()` | Removed in candidate 8 |
+| C7-CX-H01 / V7C-H01 | Verifier setup and expectation mistakes, corrected by the verifiers | No product change; retained in the reports |

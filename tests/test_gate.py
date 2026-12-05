@@ -255,7 +255,11 @@ class GateTests(unittest.TestCase):
                 "- [Spec \\] more](recipe.md) escaped bracket mid-text.\n- [Spec \\[](recipe.md) escaped opening bracket.\n"
                 "- [Spec](<recipe file.md>) angle destination.\n- [Spec](recipe.md \"Title\") titled link.\n"
                 "- [Spec](recipe.md 'Title') single-quoted title.\n- [Spec](recipe_(v2).md) balanced parentheses.\n"
-                "- [Spec]( recipe.md ) padded destination.\n- [Spec]() empty destination.\n\n[ref]: recipe.md\n")
+                "- [Spec]( recipe.md ) padded destination.\n- [Spec]() empty destination.\n"
+                # C7-CX-03 and claude-006 notes: any link form is fine when the item names no inventory ID.
+                "* [Spec](<a\\>b>) escaped angle.\n- [Spec](<x\\>y>) escaped angle close.\n* [Spec]( \"hello world\" ) title only.\n- [Spec] shortcut reference.\n"
+                "- [Spec [nested]](recipe.md) nested brackets.\n- [`a]`](recipe.md) code span label.\n- [TODO] plain bracketed prose.\n"
+                "\n[ref]: recipe.md\n[Spec]: recipe.md\n")
         self.rebind_inventory_change(self.repo / "features.md", text)
         self.assertEqual(self.validate()["feature_count"], 1)
 
@@ -303,6 +307,8 @@ class GateTests(unittest.TestCase):
 
     def test_same_line_description_must_be_visible(self):
         for text in ("- [ ] FEAT-CLI: \ufeff\n", "- [ ] FEAT-CLI: \u200b\n", "- [ ] FEAT-CLI:\u3000\n", "- [ ] FEAT-CLI: \u00a0\n",
+                     # V7C-05: characters that render blank are not a description.
+                     "- [ ] FEAT-CLI: \u3164\n", "- [ ] FEAT-CLI: \u2800\n", "- [ ] FEAT-CLI: \u034f\n", "- [ ] FEAT-CLI:\n  \"\u3164\"\n",
                      "- [ ] FEAT-CLI:Observable fixture feature.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", text)
@@ -325,7 +331,19 @@ class GateTests(unittest.TestCase):
                      "- [ ] FEAT-CLI: Existing.\n- [TODO](<x FEAT-X: Unclosed angle destination.\n",
                      '- [ ] FEAT-CLI: Existing.\n- [TODO](x "title FEAT-X: Unterminated title.)\n',
                      "- [ ] FEAT-CLI: Existing.\n- [TODO](a b) FEAT-X: Space in destination is not a link.\n",
-                     "- [ ] FEAT-CLI: Existing.\n- [TODO](a(b) FEAT-X: Unbalanced parenthesis.\n"):
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO](a(b) FEAT-X: Unbalanced parenthesis.\n",
+                     # C7-CX-01 / C7-CX-02: invalid targets or labels, and even complete links, cannot exempt an item naming an ID.
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO](a\\ b) FEAT-X: Escaped space.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO[unfinished](x) FEAT-X: Unmatched label bracket.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO][a[b] FEAT-X: Malformed reference.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [Spec](recipe.md) FEAT-X: Complete link before an ID.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [Spec](recipe.md) covers CHECK-X.\n",
+                     "- [ ] FEAT-CLI: Existing.\n> 1. [TODO] LEARN-X: Quoted ordered typo.\n",
+                     # V7C-01 / V7C-02 / V7C-03: link shapes the Claude verifier found exempting a would-be row.
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO](<x\\>) FEAT-X: Escaped angle close.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO [spec](recipe.md) FEAT-X: Link inside text.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO `](recipe.md)` FEAT-X: Code span.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO][] FEAT-X: Undefined collapsed reference.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", text)
                 with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
@@ -334,7 +352,7 @@ class GateTests(unittest.TestCase):
     def test_pathological_link_targets_are_rejected_quickly(self):
         for tail in (" " * 100000, "(" * 100000, "x" + " " * 100000 + '"' * 2, '<' * 100000, "\\" * 100000):
             with self.subTest(tail=tail[:3]):
-                self.rebind_inventory_change(self.repo / "features.md", "- [ ] FEAT-CLI: Existing.\n- [L](" + tail + "\n")
+                self.rebind_inventory_change(self.repo / "features.md", "- [ ] FEAT-CLI: Existing.\n- [L](" + tail + " FEAT-X: Hidden.\n")
                 started = time.monotonic()
                 with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
                     self.validate()

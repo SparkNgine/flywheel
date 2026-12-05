@@ -1,0 +1,4483 @@
+{
+ "verifier_harness": "claude",
+ "verifier_role": "independent non-author verifier, candidate 7",
+ "candidate_revision": "fcb250942c17c46ec2e796c3e75cb8f40de87bfc",
+ "base_revision": "cdfeba222cfc0b0e688def09f379e2be17f621d2",
+ "source_sha256_expected": "65c28dc4e871bad6b073cf8274e6c86f67cfbeda3ffc7d81170c625d75577228",
+ "source_sha256_observed": "65c28dc4e871bad6b073cf8274e6c86f67cfbeda3ffc7d81170c625d75577228",
+ "identity_check": "pass",
+ "environment": {
+  "python": "3.13.7",
+  "git": "git version 2.56.1",
+  "os": "macOS 27.2.1 (Darwin 27.2.0, arm64)",
+  "reference_renderer": "marked 13.0.3 already installed locally (bundled with firebase-tools); used only to cross-check rendering of the adversarial rows; nothing downloaded"
+ },
+ "native_tests": {
+  "run_checks": {
+   "command": "python3 scripts/run_checks.py",
+   "exit_code": 0,
+   "selected": 55,
+   "executed": 55,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "check_repository": {
+   "command": "python3 scripts/check_repository.py",
+   "exit_code": 0,
+   "pass": true,
+   "source_hashes_checked": 60,
+   "authored_markdown_checked": 30
+  },
+  "regression_tests_against_base_gate": "candidate tests/ run against upstream/main:scripts/flywheel.py in a temp copy: 55 run, 71 subtest failures and 12 errors, including every new inventory and harness regression test (the base fails them as required)."
+ },
+ "existing_inventories_same_ids_as_base": {
+  "docs/testing/CHECKLIST.md": "same (13 IDs)",
+  "docs/testing/FEATURES.md": "same (7 IDs)",
+  "templates/CHECKLIST.md": "same (4)",
+  "templates/FEATURES.md": "same (1)",
+  "upstream/main docs/testing/CHECKLIST.md": "same",
+  "note": "non-inventory files (templates/README.md etc.) error under both gates"
+ },
+ "cli_case_count": {
+  "total_runs": 432,
+  "distinct_cases": 216,
+  "candidate_runs": 216,
+  "base_runs": 216,
+  "mismatches_after_fixture_corrections": 19
+ },
+ "cli_cases": [
+  {
+   "case": "positive-control",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "control",
+   "matches_expected": true
+  },
+  {
+   "case": "positive-control",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.052,
+   "group": "control",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-00",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.052,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-00",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-01",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.054,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-01",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.064,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-02",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-02",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-03",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-03",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-04",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-04",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-05",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-05",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-06",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.053,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-06",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-07",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-07",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-08",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-08",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-09",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-09",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-10",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-10",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-11",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-11",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-12",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-12",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.053,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-13",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-13",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-14",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-14",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-15",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.053,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-15",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-16",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-16",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-17",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.05,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "nested-17",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.052,
+   "group": "nested-markers",
+   "matches_expected": true
+  },
+  {
+   "case": "box-00",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-00",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.048,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-01",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.058,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-01",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.05,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-02",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-02",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.049,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-03",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-03",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.049,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-04",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-04",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.048,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-05",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-05",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.048,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-06",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-06",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.05,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-07",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-07",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.048,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-08",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-08",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.049,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-09",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-09",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.051,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-10",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-10",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.049,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-11",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.052,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-11",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.053,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-12",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.051,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-12",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-13",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.05,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-13",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-14",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+   "seconds": 0.054,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-14",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.055,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-15",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+   "seconds": 0.059,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-15",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-16",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+   "seconds": 0.056,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-16",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.054,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "box-17",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+   "seconds": 0.05,
+   "group": "whitespace-boxes",
+   "matches_expected": true
+  },
+  {
+   "case": "box-17",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.049,
+   "group": "whitespace-boxes",
+   "matches_expected": null
+  },
+  {
+   "case": "second-box-00",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.05,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-00",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.063,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-01",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.059,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-01",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.053,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-02",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.052,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-02",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-03",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.05,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-03",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-04",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.051,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-04",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-05",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.051,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-05",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-06",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.051,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-06",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-07",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.05,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-07",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-08",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.059,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-08",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.052,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-09",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.052,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "second-box-09",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "second-box",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-00",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.052,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-00",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.052,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "html-input-01",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.051,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-01",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "html-input-02",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.053,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-02",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.05,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "html-input-03",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.051,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-03",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "html-input-04",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.053,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-04",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.052,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "html-input-05",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.054,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-05",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.053,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "html-input-06",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.054,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-06",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.053,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "html-input-07",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.05,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-07",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.088,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "html-input-08",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.111,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-08",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.068,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "html-input-09",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.055,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-09",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "html-input-10",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.05,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-10",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "html-input-11",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.051,
+   "group": "html-input",
+   "matches_expected": true
+  },
+  {
+   "case": "html-input-11",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "html-input",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-00",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-00",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.048,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-01",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-01",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.049,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-02",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-02",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.052,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-03",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-03",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.052,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-04",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-04",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.049,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-05",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-05",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.05,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-06",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-06",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.05,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-07",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-07",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.048,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-08",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-08",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.048,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-09",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-09",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.052,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-10",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-10",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.052,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-11",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.061,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-11",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.055,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-12",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.056,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-12",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.052,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-13",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.058,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-13",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.051,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-14",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-14",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.049,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-15",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.057,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-15",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.052,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-16",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.053,
+   "group": "would-be-rows",
+   "matches_expected": true,
+   "note": "V7C-H01: verifier fixture error; (x\"t\") is a valid CommonMark destination with no title; corrected rerun wouldbe-16-fixed-title-without-space-is-valid-link"
+  },
+  {
+   "case": "wouldbe-16",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.052,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-17",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.059,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-17",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.051,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-18",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-18",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.056,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-19",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-19",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.057,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-20",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-20",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.057,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-21",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-21",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.052,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-22",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.062,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-22",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-23",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.057,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-23",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.054,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-24",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.057,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-24",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.054,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-25",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.069,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-25",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.054,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "link-led-accepted",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.073,
+   "group": "accept",
+   "matches_expected": true
+  },
+  {
+   "case": "link-led-accepted",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.053,
+   "group": "accept",
+   "matches_expected": null,
+   "note": "V7C-H01: base never accepted link-led list items (new behaviour); informational"
+  },
+  {
+   "case": "v6c01-desc-0",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "V6C-01",
+   "matches_expected": true
+  },
+  {
+   "case": "v6c01-desc-0",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.052,
+   "group": "V6C-01",
+   "matches_expected": null
+  },
+  {
+   "case": "v6c01-desc-1",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.06,
+   "group": "V6C-01",
+   "matches_expected": true
+  },
+  {
+   "case": "v6c01-desc-1",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.06,
+   "group": "V6C-01",
+   "matches_expected": null
+  },
+  {
+   "case": "v6c01-desc-2",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "V6C-01",
+   "matches_expected": true
+  },
+  {
+   "case": "v6c01-desc-2",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "V6C-01",
+   "matches_expected": null
+  },
+  {
+   "case": "v6c01-desc-3",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.06,
+   "group": "V6C-01",
+   "matches_expected": true
+  },
+  {
+   "case": "v6c01-desc-3",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "V6C-01",
+   "matches_expected": null
+  },
+  {
+   "case": "invisible-desc-0",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.059,
+   "group": "description-visibility",
+   "matches_expected": true
+  },
+  {
+   "case": "invisible-desc-0",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "description-visibility",
+   "matches_expected": null
+  },
+  {
+   "case": "invisible-desc-1",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "description-visibility",
+   "matches_expected": true
+  },
+  {
+   "case": "invisible-desc-1",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.052,
+   "group": "description-visibility",
+   "matches_expected": null
+  },
+  {
+   "case": "invisible-desc-2",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "group": "description-visibility",
+   "matches_expected": true
+  },
+  {
+   "case": "invisible-desc-2",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.055,
+   "group": "description-visibility",
+   "matches_expected": null
+  },
+  {
+   "case": "invisible-desc-3",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "group": "description-visibility",
+   "matches_expected": true
+  },
+  {
+   "case": "invisible-desc-3",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.052,
+   "group": "description-visibility",
+   "matches_expected": null
+  },
+  {
+   "case": "invisible-desc-4",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "group": "description-visibility",
+   "matches_expected": true
+  },
+  {
+   "case": "invisible-desc-4",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.055,
+   "group": "description-visibility",
+   "matches_expected": null
+  },
+  {
+   "case": "invisible-desc-5",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.06,
+   "group": "description-visibility",
+   "matches_expected": true
+  },
+  {
+   "case": "invisible-desc-5",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "description-visibility",
+   "matches_expected": null
+  },
+  {
+   "case": "invisible-desc-6",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "description-visibility",
+   "matches_expected": true
+  },
+  {
+   "case": "invisible-desc-6",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.06,
+   "group": "description-visibility",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-ok-00",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "wrap-accept",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-ok-00",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.061,
+   "group": "wrap-accept",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-ok-01",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.061,
+   "group": "wrap-accept",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-ok-01",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.052,
+   "group": "wrap-accept",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-ok-02",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.06,
+   "group": "wrap-accept",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-ok-02",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.056,
+   "group": "wrap-accept",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-ok-03",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "wrap-accept",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-ok-03",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.051,
+   "group": "wrap-accept",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-ok-04",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.053,
+   "group": "wrap-accept",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-ok-04",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.052,
+   "group": "wrap-accept",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-ok-05",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "wrap-accept",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-ok-05",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.052,
+   "group": "wrap-accept",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-ok-06",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.054,
+   "group": "wrap-accept",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-ok-06",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.052,
+   "group": "wrap-accept",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-ok-07",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "wrap-accept",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-ok-07",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "wrap-accept",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-ok-08",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "wrap-accept",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-ok-08",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "wrap-accept",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-ok-09",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "wrap-accept",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-ok-09",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.053,
+   "group": "wrap-accept",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-00",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-00",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-01",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-01",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-02",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-02",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.055,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-03",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-03",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-04",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-04",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-05",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-05",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-06",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-06",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.054,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-07",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-07",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-08",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-08",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-09",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.056,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-09",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.055,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-10",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-10",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.055,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-11",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-11",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-12",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.058,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-12",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-13",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-13",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.052,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-14",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-14",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-15",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-15",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.055,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-16",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.059,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-16",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-17",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-17",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-18",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-18",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-19",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-19",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.052,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-20",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-20",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.049,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-21",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-21",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.051,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-22",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.06,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-22",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-23",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-23",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-24",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-24",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.054,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-25",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-25",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.051,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-26",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-26",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.052,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-27",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-27",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.054,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-28",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-28",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.05,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "wrap-block-29",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "group": "wrap-block",
+   "matches_expected": true
+  },
+  {
+   "case": "wrap-block-29",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.052,
+   "group": "wrap-block",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-claude-code-plus-claude",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.059,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-claude-code-plus-claude",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.054,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-claude-code-plus-gemini",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: Claude-authored work requires Codex verification",
+   "seconds": 0.06,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-claude-code-plus-gemini",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-codex-plus-Codex",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.056,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-codex-plus-Codex",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.054,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-unknown-claude-opus",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: 'claude-opus'; use one of claude, codex, gemini, grok",
+   "seconds": 0.054,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-unknown-claude-opus",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-unknown-gpt-5",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: 'gpt-5'; use one of claude, codex, gemini, grok",
+   "seconds": 0.053,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-unknown-gpt-5",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-unknown-author-claude-opus",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: 'claude-opus'; use one of claude, codex, gemini, grok",
+   "seconds": 0.054,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-unknown-author-claude-opus",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.054,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-ClaudeCode-claude_code-codex",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.068,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-ClaudeCode-claude_code-codex",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.061,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-claude-CLAUDE-CODE-codex",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.061,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-claude-CLAUDE-CODE-codex",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.057,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-Claude-claude-gemini",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: Claude-authored work requires Codex verification",
+   "seconds": 0.061,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-Claude-claude-gemini",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.058,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-codex-cli-plus-openai-codex",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.058,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-codex-cli-plus-openai-codex",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.052,
+   "group": "harness",
+   "matches_expected": null,
+   "note": "V7C-H01: case design blocked base for author-coverage reason; redesigned sensitivity case harness-codex-cli-author-plus-codex"
+  },
+  {
+   "case": "harness-gemini-cli-plus-gemini",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.063,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-gemini-cli-plus-gemini",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.053,
+   "group": "harness",
+   "matches_expected": null,
+   "note": "V7C-H01: redesigned as harness-gemini-plus-gemini-cli"
+  },
+  {
+   "case": "harness-grok-cli-plus-codex",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.055,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-grok-cli-plus-codex",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.053,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-nbsp-claude-code-plus-codex",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.053,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-nbsp-claude-code-plus-codex",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.055,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-cyrillic-codex-lookalike",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: '\u0441odex'; use one of claude, codex, gemini, grok",
+   "seconds": 0.052,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-cyrillic-codex-lookalike",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: Claude-authored work requires Codex verification",
+   "seconds": 0.054,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-zwsp-codex",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: 'codex\\u200b'; use one of claude, codex, gemini, grok",
+   "seconds": 0.076,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-zwsp-codex",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: Claude-authored work requires Codex verification",
+   "seconds": 0.058,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-fullwidth-codex",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: '\uff43odex'; use one of claude, codex, gemini, grok",
+   "seconds": 0.056,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-fullwidth-codex",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: Claude-authored work requires Codex verification",
+   "seconds": 0.051,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-padded-codex",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.053,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-padded-codex",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: Claude-authored work requires Codex verification",
+   "seconds": 0.054,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-claude-double-hyphen-code",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: 'claude--code'; use one of claude, codex, gemini, grok",
+   "seconds": 0.056,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-claude-double-hyphen-code",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.052,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-harness-list-type",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.052,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-harness-list-type",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.057,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-harness-int-type",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.052,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-harness-int-type",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.05,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-harness-null",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.051,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-harness-null",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.052,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-harness-author-dict",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "author identity/harness/context missing",
+   "seconds": 0.054,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-harness-author-dict",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "author identity/harness/context missing",
+   "seconds": 0.051,
+   "group": "harness",
+   "matches_expected": null
+  },
+  {
+   "case": "wouldbe-16-fixed-title-without-space-is-valid-link",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "would-be-rows",
+   "matches_expected": true
+  },
+  {
+   "case": "wouldbe-16-fixed-title-without-space-is-valid-link",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.056,
+   "group": "would-be-rows",
+   "matches_expected": null
+  },
+  {
+   "case": "harness-codex-cli-author-plus-codex",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.057,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-codex-cli-author-plus-codex",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.059,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-openai-codex-author-plus-Codex",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.061,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-openai-codex-author-plus-Codex",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.055,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-gemini-plus-gemini-cli",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.055,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-gemini-plus-gemini-cli",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.054,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-grok-plus-grok-cli",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.057,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "harness-grok-plus-grok-cli",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.055,
+   "group": "harness",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-link-target-0",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.058,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-link-target-0",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.055,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-link-target-1",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.063,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-link-target-1",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.053,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-link-target-2",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.061,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-link-target-2",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.058,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-link-target-3",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.056,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-link-target-3",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.059,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-link-target-4",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.061,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-link-target-4",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.059,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-link-target-5",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.057,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-link-target-5",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.053,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-link-target-6",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.064,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-link-target-6",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.053,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-link-target-7",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.056,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-link-target-7",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.056,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-label-unclosed",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.058,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-label-unclosed",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.053,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-stacked-markers-no-box",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.066,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-stacked-markers-no-box",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-stacked-markers-bracket",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.073,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-stacked-markers-bracket",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-stacked-quotes-row-wrap",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.077,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-stacked-quotes-row-wrap",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.056,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-stacked-quotes-row-wrap-ok",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.087,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-stacked-quotes-row-wrap-ok",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.056,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-ws-continuation",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.062,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-ws-continuation",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.06,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-many-checkbox-tokens",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.061,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-many-checkbox-tokens",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.063,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-digits",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.062,
+   "group": "perf",
+   "matches_expected": true,
+   "note": "V7C-H01: verifier fixture error; a 100000-digit run is not a list marker (max 9 digits), so the line is not a list item"
+  },
+  {
+   "case": "perf-digits",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-many-input",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.058,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-many-input",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.063,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-60k-rows-unmapped",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: unknown feature/check mapping",
+   "seconds": 0.154,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-60k-rows-unmapped",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "cli: unknown feature/check mapping",
+   "seconds": 0.072,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-60k-wrapped-rows-unmapped",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: unknown feature/check mapping",
+   "seconds": 0.25,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-60k-wrapped-rows-unmapped",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.071,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-60k-link-items",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.178,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-60k-link-items",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.073,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "perf-many-lines-each-label-paren",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.062,
+   "group": "perf",
+   "matches_expected": true
+  },
+  {
+   "case": "perf-many-lines-each-label-paren",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.061,
+   "group": "perf",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-angle-escaped-gt",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.066,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-01"
+  },
+  {
+   "case": "adv-angle-escaped-gt",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.057,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-angle-escaped-gt-2",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.061,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-01"
+  },
+  {
+   "case": "adv-angle-escaped-gt-2",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.056,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-paren-title-nested",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.06,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-01"
+  },
+  {
+   "case": "adv-paren-title-nested",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.056,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-del-in-destination",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.059,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-01"
+  },
+  {
+   "case": "adv-del-in-destination",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.055,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-unbalanced-label-then-link",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.06,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-02"
+  },
+  {
+   "case": "adv-unbalanced-label-then-link",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.055,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-nested-link-in-label",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-02"
+  },
+  {
+   "case": "adv-nested-link-in-label",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.056,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-code-span-hides-bracket",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.06,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-02"
+  },
+  {
+   "case": "adv-code-span-hides-bracket",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.054,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-autolink-hides-bracket",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.06,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-02"
+  },
+  {
+   "case": "adv-autolink-hides-bracket",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.054,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-raw-html-hides-bracket",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-02"
+  },
+  {
+   "case": "adv-raw-html-hides-bracket",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.054,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-undefined-full-reference",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-03"
+  },
+  {
+   "case": "adv-undefined-full-reference",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.055,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-undefined-collapsed-reference",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.059,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-03"
+  },
+  {
+   "case": "adv-undefined-collapsed-reference",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.055,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-blank-reference-label",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "adversarial-link",
+   "matches_expected": false,
+   "note": "defect: see V7C-03"
+  },
+  {
+   "case": "adv-blank-reference-label",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.06,
+   "group": "adversarial-link",
+   "matches_expected": null
+  },
+  {
+   "case": "ctl-angle-escaped-gt-closed",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "group": "accept",
+   "matches_expected": false,
+   "note": "defect: see V7C-04"
+  },
+  {
+   "case": "ctl-angle-escaped-gt-closed",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.055,
+   "group": "accept",
+   "matches_expected": null
+  },
+  {
+   "case": "ctl-defined-full-reference",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.062,
+   "group": "accept",
+   "matches_expected": true
+  },
+  {
+   "case": "ctl-defined-full-reference",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.055,
+   "group": "accept",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-desc-hangul-filler",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "adversarial-description",
+   "matches_expected": false,
+   "note": "defect: see V7C-05"
+  },
+  {
+   "case": "adv-desc-hangul-filler",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.06,
+   "group": "adversarial-description",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-desc-braille-blank",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.059,
+   "group": "adversarial-description",
+   "matches_expected": false,
+   "note": "defect: see V7C-05"
+  },
+  {
+   "case": "adv-desc-braille-blank",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.059,
+   "group": "adversarial-description",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-desc-cgj",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.06,
+   "group": "adversarial-description",
+   "matches_expected": false,
+   "note": "defect: see V7C-05"
+  },
+  {
+   "case": "adv-desc-cgj",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "adversarial-description",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-desc-html-comment",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.061,
+   "group": "adversarial-description",
+   "matches_expected": false,
+   "note": "defect: see V7C-05"
+  },
+  {
+   "case": "adv-desc-html-comment",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.061,
+   "group": "adversarial-description",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-wrap-empty-link",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "adversarial-description",
+   "matches_expected": false,
+   "note": "defect: see V7C-05"
+  },
+  {
+   "case": "adv-wrap-empty-link",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "adversarial-description",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-wrap-hangul-filler",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.061,
+   "group": "adversarial-description",
+   "matches_expected": false,
+   "note": "defect: see V7C-05"
+  },
+  {
+   "case": "adv-wrap-hangul-filler",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.061,
+   "group": "adversarial-description",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-wrap-quote-only",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.059,
+   "group": "adversarial-description",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-wrap-quote-only",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.061,
+   "group": "adversarial-description",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-crlf-hidden-box-next-line",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+   "seconds": 0.056,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-crlf-hidden-box-next-line",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.059,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-cr-only-stacked",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.056,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-cr-only-stacked",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-bom-then-stacked",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.057,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-bom-then-stacked",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.054,
+   "group": "adversarial-misc",
+   "matches_expected": null,
+   "note": "V7C-H01: base does not strip BOM so it reports an empty inventory; informational"
+  },
+  {
+   "case": "adv-fenced-row-overcount",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.061,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-fenced-row-overcount",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.056,
+   "group": "adversarial-misc",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-setext-row-line",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.057,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-setext-row-line",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-footnote-task",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.064,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-footnote-task",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.056,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-table-cell-box",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 4); it would silently drop coverage",
+   "seconds": 0.058,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-table-cell-box",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.058,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-dup-across-forms",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "duplicate Markdown inventory IDs",
+   "seconds": 0.057,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-dup-across-forms",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.057,
+   "group": "adversarial-misc",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-lowercase-id-stacked",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.056,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-lowercase-id-stacked",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 0,
+   "reason": "status=pass",
+   "seconds": 0.055,
+   "group": "adversarial-misc",
+   "matches_expected": null
+  },
+  {
+   "case": "adv-checklist-learn-in-features",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "wrong ID type in inventory",
+   "seconds": 0.06,
+   "group": "adversarial-misc",
+   "matches_expected": true
+  },
+  {
+   "case": "adv-checklist-learn-in-features",
+   "gate": "base",
+   "expected": "observe",
+   "exit_code": 1,
+   "reason": "wrong ID type in inventory",
+   "seconds": 0.054,
+   "group": "adversarial-misc",
+   "matches_expected": null
+  }
+ ],
+ "prior_findings": [
+  {
+   "id": "C6-CX-01",
+   "status": "fixed for the reported shapes",
+   "evidence": "wouldbe-04 ([TODO]( ), wouldbe-05 ([TODO][ ), wouldbe-06..10, 12..15, 17..25 block on candidate; pathological targets perf-link-target-0..7 and perf-label-unclosed block in <0.1s. But the same defect class remains for other non-link prefixes: see V7C-01 and V7C-02."
+  },
+  {
+   "id": "V6C-01",
+   "status": "fixed",
+   "evidence": "v6c01-desc-0..3 (NBSP, U+3000, space+NBSP, U+2003) pass; invisible-desc-0..6 block"
+  },
+  {
+   "id": "V6C-02",
+   "status": "fixed",
+   "evidence": "wrap-block-03..14 (---, ***, ===, #, # Heading, ```, ~~~, <div>, U+FEFF, ZWSP, column-0 and under-indented > under - > -) block"
+  },
+  {
+   "id": "C6 still-fixed set",
+   "status": "still fixed",
+   "evidence": "Unicode-whitespace continuations (wrap-block-20..22, perf-ws-continuation); escaped-bracket link text (link-led-accepted); U+FEFF box later on row line (second-box-06)"
+  },
+  {
+   "id": "earlier rounds",
+   "status": "still fixed",
+   "evidence": "stacked markers nested-00..17; whitespace/next-line boxes box-00..17; second box second-box-00..09; HTML input html-input-00..11; non-ASCII digit markers box-12/13; GitLab [~] box-10/11/17; nested-quote continuations wrap-ok-01..03, wrap-block-16..19,28; linear time perf-*; harness alias/unknown cases"
+  }
+ ],
+ "findings": [
+  {
+   "id": "V7C-01",
+   "severity": "blocking",
+   "class": "product defect",
+   "description": "inline_link_target() accepts targets CommonMark does not treat as complete links, so a malformed would-be row is exempted and its FEAT ID silently drops out of required coverage (same class as C6-CX-01). Main case: an angle destination closed only by a backslash-escaped '>' is an unclosed angle destination (CommonMark: no unescaped '>' inside <...>), but the code uses text.find('>') without honoring escapes. Confirmed by marked 13 rendering it as literal text. Also strict-CommonMark-only: a parenthesized title containing an unescaped '(' and a U+007F control character in an unbracketed destination are accepted (marked is lenient on those two).",
+   "repro": "features.md = '- [ ] FEAT-CLI: Observable fixture feature.\\n- [TODO](<x\\\\>) FEAT-HIDDEN: Unclosed angle destination.\\n' (literal text: [TODO](<x\\>) ...), rebind plan/receipt digests, run python3 scripts/flywheel.py gate --repo <tmp> --plan docs/2026/20261205.00/plan.json --receipt docs/2026/20261205.00/receipt.json -> exit 0 status=pass (cases adv-angle-escaped-gt, adv-angle-escaped-gt-2; also adv-paren-title-nested '[TODO](x (a(b))', adv-del-in-destination)."
+  },
+  {
+   "id": "V7C-02",
+   "severity": "blocking",
+   "class": "product defect",
+   "description": "link_item() decides 'starts with a link' with LINK_LABEL, which takes the first ']' regardless of inline precedence and bracket balance. A list item that starts with literal '[' text followed later by a real link, or whose apparent label ']' lies inside a code span, is exempted as link-led although it does not start with a link, so the would-be row FEAT-HIDDEN is silently dropped. Also contradicts docs/evidence.md, which says items starting with nested-bracket link text fail. Confirmed by marked 13 for the unbalanced-bracket and code-span shapes (rendered '[TODO <a>spec</a> FEAT-HIDDEN' and '[TODO <code>](recipe.md)</code> FEAT-HIDDEN'); nested-link, autolink and raw-HTML shapes are non-links under CommonMark precedence (marked differs).",
+   "repro": "features.md = '- [ ] FEAT-CLI: Observable fixture feature.\\n- [TODO [spec](recipe.md) FEAT-HIDDEN: Not link-led.\\n' -> candidate gate exit 0 (adv-unbalanced-label-then-link). Likewise '- [TODO `](recipe.md)` FEAT-HIDDEN: ...' -> exit 0 (adv-code-span-hides-bracket); adv-nested-link-in-label, adv-autolink-hides-bracket, adv-raw-html-hides-bracket -> exit 0."
+  },
+  {
+   "id": "V7C-03",
+   "severity": "non-blocking",
+   "class": "product defect (scope ambiguity; lead should adjudicate)",
+   "description": "Full/collapsed reference links are accepted syntactically even when no matching definition exists (or the label is blank), but such references render as literal text (confirmed with marked 13), so '- [TODO][] FEAT-HIDDEN: ...' is exempted and FEAT-HIDDEN drops from coverage. The accepted scope lists '- [Collapsed][]' as must-accept and the candidate's own positive test uses an undefined collapsed reference, so this is classed non-blocking pending adjudication; checking definitions in the same file would close it.",
+   "repro": "features.md = '- [ ] FEAT-CLI: Observable fixture feature.\\n- [TODO][] FEAT-HIDDEN: Undefined collapsed reference.\\n' -> exit 0 (adv-undefined-collapsed-reference; also adv-undefined-full-reference, adv-blank-reference-label)."
+  },
+  {
+   "id": "V7C-04",
+   "severity": "non-blocking",
+   "class": "product defect (fail-closed false block)",
+   "description": "A valid angle-bracket destination containing an escaped '>' (or escaped '<') before the real closing '>' is rejected as a malformed row, the mirror image of V7C-01's missing escape handling.",
+   "repro": "features.md = '- [ ] FEAT-CLI: Observable fixture feature.\\n- [Spec](<x\\\\>y>) real link.\\n' -> exit 1 malformed row (ctl-angle-escaped-gt-closed); marked renders a link to x%3Ey."
+  },
+  {
+   "id": "V7C-05",
+   "severity": "non-blocking",
+   "class": "product defect (description visibility is character-class based)",
+   "description": "visible() treats any non-Z/C character as visible, so descriptions made only of blank-rendering letters/symbols/marks (U+3164 Hangul filler, U+2800 braille blank, U+034F combining grapheme joiner) pass, and a same-line HTML comment or a wrapped empty link '[](recipe.md)' renders no description but passes. The row ID is still counted, so coverage is not dropped; base accepted all of these too.",
+   "repro": "features.md = '- [ ] FEAT-CLI: \\u3164\\n' -> exit 0 (adv-desc-hangul-filler); '- [ ] FEAT-CLI: <!-- -->\\n' -> exit 0; '- [ ] FEAT-CLI:\\n  [](recipe.md)\\n' -> exit 0."
+  },
+  {
+   "id": "V7C-06",
+   "severity": "non-blocking",
+   "class": "product defect (code quality)",
+   "description": "quote_prefix() in scripts/flywheel.py is now dead code (defined, never called) after the procedural containers()/wrapped_description() rewrite.",
+   "repro": "grep -n quote_prefix scripts/flywheel.py -> only the definition."
+  },
+  {
+   "id": "V7C-H01",
+   "severity": "non-blocking",
+   "class": "harness gap",
+   "description": "Verifier fixture/expectation errors, corrected and not product defects: wouldbe-16 ((x\"t\") is a valid destination, rerun as wouldbe-16-fixed...), perf-digits (a 100000-digit run is not a list marker), and base-side expectations for link-led-accepted, adv-bom-then-stacked and two harness alias sensitivity cases (redesigned as harness-codex-cli-author-plus-codex, harness-openai-codex-author-plus-Codex, harness-gemini-plus-gemini-cli, harness-grok-plus-grok-cli, all base exit 0 / candidate exit 1).",
+   "repro": "see cli_cases notes"
+  }
+ ],
+ "docs_review": "docs/evidence.md and docs/testing/CHECKLIST.md describe the implemented rules and every named regression test exists; mismatch: evidence.md says link text with nested brackets at the start of an item fails, but '[TODO [spec](recipe.md) ...' is accepted (V7C-02), and it requires the whole inline target to be complete while escaped '>' in an angle destination is mishandled (V7C-01).",
+ "harness_review": "harness(): non-string values are rejected by nonempty() before normalization (clean exit 1, no traceback); lookalikes (Cyrillic, fullwidth, ZWSP, double hyphen) are rejected as unknown; NBSP/padding normalize correctly; all required alias/unknown/Codex-requirement cases behave; base passes every bad harness case (sensitivity shown).",
+ "cleanup": {
+  "temp_repos_removed": true,
+  "temp_repo_root": "output/tmp/v7c-repos (each repo deleted after its run)",
+  "base_test_copy_removed": true,
+  "tracked_changes": "none (git status --porcelain empty)"
+ },
+ "verdict": "fail"
+}
