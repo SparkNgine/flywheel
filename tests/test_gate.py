@@ -200,11 +200,36 @@ class GateTests(unittest.TestCase):
                     "* [ ] FEAT-lowercase: Malformed star bullet.", "- - [ ] FEAT-UNMAPPED: Nested on one line.",
                     "* - [ ] FEAT-UNMAPPED: Mixed nested markers.", "- 1. [ ] FEAT-UNMAPPED: Ordered inside bullet.",
                     "1. - [ ] FEAT-UNMAPPED: Bullet inside ordered.", "- > - [ ] FEAT-UNMAPPED: Quote inside bullet.",
-                    "-   - [ ] FEAT-UNMAPPED: Spaced nested markers.", "<li>[ ] FEAT-UNMAPPED: HTML list item.</li>"):
+                    "-   - [ ] FEAT-UNMAPPED: Spaced nested markers.", "<li>[ ] FEAT-UNMAPPED: HTML list item.</li>",
+                    "- [\f] FEAT-UNMAPPED: Form-feed box.", "* [\f] FEAT-UNMAPPED: Form-feed star box.",
+                    "- [\u2028] FEAT-UNMAPPED: Line-separator box.", "- [\u00a0] FEAT-UNMAPPED: No-break-space box.",
+                    "- [\n] FEAT-UNMAPPED: Newline box.", "-\n  [\t] FEAT-UNMAPPED: Box on the next line.",
+                    "1.\n   [\u00a0] FEAT-UNMAPPED: Ordered box on the next line.", "> -\n>   [ ] FEAT-UNMAPPED: Quoted box on the next line.",
+                    '<input type="checkbox"> FEAT-UNMAPPED: HTML checkbox input.'):
             with self.subTest(row=row):
                 self.rebind_inventory_change(path, original + row + "\n")
-                with self.assertRaisesRegex(flywheel.GateError, "entire feature/check inventory|malformed Markdown inventory row|checkbox outside"):
+                with self.assertRaisesRegex(flywheel.GateError, "entire feature/check inventory|malformed Markdown inventory row|checkbox"):
                     self.validate()
+
+    def test_hidden_checkbox_on_a_valid_row_line_fails(self):
+        path = self.repo / "features.md"
+        for text in ("- [ ] FEAT-CLI: Existing. [X] FEAT-UNMAPPED: Hidden requirement.\n",
+                     "- [ ] FEAT-CLI: Existing. <li>[ ] FEAT-UNMAPPED: Hidden HTML requirement.</li>\n",
+                     "- [ ] FEAT-CLI: Existing.<br>- [ ] FEAT-UNMAPPED: Hidden requirement.\n",
+                     "- [ ] FEAT-CLI: Existing.\f- [ ] FEAT-UNMAPPED: Hidden after form feed.\n",
+                     "- [ ] FEAT-CLI: Existing.\u2028- [ ] FEAT-UNMAPPED: Hidden after line separator.\n"):
+            with self.subTest(text=text):
+                self.rebind_inventory_change(path, text)
+                with self.assertRaisesRegex(flywheel.GateError, "checkbox|malformed Markdown inventory row"):
+                    self.validate()
+
+    def test_equivalent_line_endings_and_bom_still_count_the_row(self):
+        path = self.repo / "features.md"
+        for text in ("- [ ] FEAT-CLI: Existing.\r\n", "- [ ] FEAT-CLI: Existing.\r", "\ufeff- [x] FEAT-CLI: Existing.\n",
+                     "Intro with a [link](recipe.md).\n\n- [ ] FEAT-CLI: Existing, see [recipe](recipe.md).\n"):
+            with self.subTest(text=text):
+                self.rebind_inventory_change(path, text)
+                self.assertEqual(self.validate()["feature_count"], 1)
 
     def test_harness_names_are_case_insensitive_for_independence_rules(self):
         self.rejected(lambda: self.receipt["executors"][1].update(harness="Codex"), "cross-harness")

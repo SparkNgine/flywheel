@@ -21,10 +21,13 @@ SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 # Any Markdown task-list item is an inventory row, whatever its bullet/ordered marker, indentation,
 # blockquote, or nesting (including several container markers on one line, e.g. "- - [ ]").
 _MARKER = r"(?:[-*+]|\d{1,9}[.)])"
-TASK_ITEM = r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]+\["
-INVENTORY_ROW = re.compile(TASK_ITEM + r"[^\]\n]*\]")
-INVENTORY = re.compile(TASK_ITEM + r"[ xX]\][ \t]+((?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):[ \t]+\S")
-CHECKBOX = re.compile(r"\[[ xX]\]")
+TASK_ITEM = r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]+"
+INVENTORY_ROW = re.compile(TASK_ITEM + r"\[[^\]\n]*\]")
+INVENTORY = re.compile(TASK_ITEM + r"(?P<box>\[[ xX]\])[ \t]+(?P<id>(?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):[ \t]+\S")
+# Anything a renderer may draw as a checkbox: a box holding x/X or any Unicode whitespace (including
+# line breaks, form feed, U+2028 and no-break space), or an HTML checkbox input.
+CHECKBOX = re.compile(r"\[[\sxX]\]")
+HTML_CHECKBOX = re.compile(r"<input\b[^>]*\bcheckbox\b", re.I)
 # Canonical coding harnesses and accepted spellings (after case-folding and separator normalization).
 HARNESSES = {
     "claude": {"claude", "claude-code"},
@@ -119,15 +122,22 @@ def snapshot(repo: Path):
 
 
 def inventory(repo, ref, prefix):
-    text = artifact(repo, ref).read_text(encoding="utf-8")
-    ids = []
-    for number, line in enumerate(text.splitlines(), 1):
+    text = artifact(repo, ref).read_text(encoding="utf-8").removeprefix("\ufeff")
+    # Split only on Markdown line endings; str.splitlines() would also split on form feed or U+2028.
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    require(not HTML_CHECKBOX.search(text), "HTML checkbox input in Markdown inventory; use a task-list row")
+    ids, boxes, offset = [], set(), 0
+    for number, line in enumerate(text.split("\n"), 1):
         if INVENTORY_ROW.match(line):
             row = INVENTORY.match(line)
             require(row is not None, f"malformed Markdown inventory row (line {number}); every checkbox needs a valid stable ID and description")
-            ids.append(row.group(1))
-        else:
-            require(not CHECKBOX.search(line), f"checkbox outside a recognized Markdown task-list row (line {number}); it would silently drop coverage")
+            ids.append(row.group("id"))
+            boxes.add(offset + row.start("box"))
+        offset += len(line) + 1
+    # Every checkbox-like token in the file must be the box of exactly one valid row, so nothing that
+    # renders as a checkbox (same line, next line, inline HTML) can silently drop out of coverage.
+    for box in CHECKBOX.finditer(text):
+        require(box.start() in boxes, f"checkbox outside a valid Markdown inventory row (line {text.count(chr(10), 0, box.start()) + 1}); it would silently drop coverage")
     require(len(ids) == len(set(ids)), "duplicate Markdown inventory IDs")
     require(all(x.startswith(prefix) for x in ids), "wrong ID type in inventory")
     require(bool(ids), "empty Markdown inventory is not passing coverage")
