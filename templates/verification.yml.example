@@ -1,0 +1,27 @@
+# EXAMPLE ONLY. Supply project-native commands, reviewed pinned tooling, trusted
+# reporters, complete inventory lanes and protected required checks before use.
+name: consumer-complete-verification
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  complete-development-evaluation:
+    runs-on: [self-hosted, project-qualified-verification]
+    timeout-minutes: 60
+    steps:
+      - name: Project-owned trusted runner
+        run: |
+          # This deliberately fails until real project wiring replaces it.
+          echo 'Configure peer/cross-harness runners for every required feature/check.'
+          exit 1
+  aggregate:
+    if: always()
+    needs: [complete-development-evaluation]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Required lane must have succeeded
+        env:
+          REQUIRED_RESULT: ${{ needs.complete-development-evaluation.result }}
+        run: test "$REQUIRED_RESULT" = success
+# A separate protected human-approved production job belongs after a complete
+# independently verified aggregate. This example contains no deploy command.

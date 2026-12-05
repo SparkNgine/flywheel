@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "candidate": {"revision": null, "source_sha256": null, "build_id": null},
+  "plan_sha256": null,
+  "executors": [],
+  "runs": [],
+  "prior_attempts": [],
+  "outside_review": {"reviewer_id": null, "decision": "not-run", "candidate": null, "plan_sha256": null, "record": null, "categories": {}},
+  "final_verification": {"verifier_id": null, "decision": "not-run", "candidate": null, "plan_sha256": null, "record": null},
+  "findings": [],
+  "integration_owner": null
+}

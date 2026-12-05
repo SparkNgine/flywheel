@@ -1,0 +1,91 @@
+{
+  "id": "peer-002",
+  "scenario_id": "complete-flywheel",
+  "executor_id": "peer-verifier",
+  "candidate": {
+    "revision": "0edcc4aadd1e5923546e5a17f83a0e2acccf1408",
+    "source_sha256": "486b0cd3784250b66059350931a48b210d72c928906573f7ec753b6255706e79",
+    "build_id": "source-cli/python-3.14.3"
+  },
+  "plan_sha256": "5514ea3a9956a6ca888b94b94b1117a73f4896d4d79eccb037b6e7edd496ffe8",
+  "recipe_sha256": "a613a35f80e3515c1d2cd3b0acab80eb0c90cbe7c01b2bda66128e6789cfe720",
+  "environment": {
+    "kind": "development",
+    "profile": "isolated-local-python-cli",
+    "config_sha256": "08636522ad8a752ec2991d6eaf806d9a7a87ddf9518e6726e7d79f761e4df50c",
+    "fixture_sha256": "729acd34d40bdf2f5a249867cdac7b30b3d9567a5dcd3c1158c41436ae5ccc0e"
+  },
+  "started_at": "2026-12-05T18:46:47+00:00",
+  "finished_at": "2026-12-05T18:48:12.058948+00:00",
+  "verdict": "fail",
+  "test_count": 118,
+  "native_exit_code": 0,
+  "evidence": [
+    {
+      "kind": "recording",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/nonzero-command.cast",
+      "sha256": "acf8ed6ba8f96325cbd1e5865535e750dbe18fd6c290d27560c133a329bf5d44"
+    },
+    {
+      "kind": "recording",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/input-audit.cast",
+      "sha256": "709c18a09d679d9ded4f1d0fe431369f05f4317f09dd1957c64b2240a0cff948"
+    },
+    {
+      "kind": "recording",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/repository-check.cast",
+      "sha256": "26be78cd99a3e2cfa05835d6d507ee78eb25773a6ee3cc3fe3787d23bc1a04a3"
+    },
+    {
+      "kind": "recording",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/native-tests.cast",
+      "sha256": "c7428a51e36aad3f55b0ce47700787fff0cc2bcd1900ef2553867e1bbf23986f"
+    },
+    {
+      "kind": "recording",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/consumer.cast",
+      "sha256": "a2c324a54d8bfdf4a8b4e47471ac36039d7fbda96f99485a9ff6eae82ebb7414"
+    },
+    {
+      "kind": "recording",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/help-command.cast",
+      "sha256": "5ae81439d22c5939ddb3bc4fdb1eb6d1337e3f55b8142740a49da5ac1d0ba398"
+    },
+    {
+      "kind": "native-report",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/quality.json",
+      "sha256": "811d82cdff9d12e64e6ea1b6adb504ef4faa7b41d7d2eb792c71b2fed5f59527"
+    },
+    {
+      "kind": "action-log",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/action-log.json",
+      "sha256": "905de93d49ac03a19a5a9ccce556939aa9583bd7cf57cf9e8dcea66a5b2fbdb0"
+    },
+    {
+      "kind": "effect-readback",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/effect-readback.json",
+      "sha256": "473b206c7da1027cca56757814d4e5c12f74bbc5ed5846becad4afecebe53487"
+    },
+    {
+      "kind": "cleanup",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/cleanup.json",
+      "sha256": "859c3e1fb5dbfce41119d4fdb0247064922000642663613d328f9e3122c8cbf1"
+    },
+    {
+      "kind": "native-report",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/expanded-public-patterns.json",
+      "sha256": "90d5607df6b89613870f53040993eb8105402e930ae403da246bdc6c3a08585d"
+    }
+  ],
+  "sensitivity": {
+    "known_bad_rejected": true,
+    "evidence": {
+      "kind": "sensitivity",
+      "path": "docs/2026/20261205.00/verification/runs/peer-002/sensitivity.json",
+      "sha256": "eb35b6386d474fbef21d9b31199232bc383e76a4376f6e65ea854415537e30ad"
+    }
+  },
+  "cleanup_status": "pass",
+  "reason": "Local runtime passes; expanded public-evidence scan finds retained private-path artifact; complete-candidate FAIL and cross-harness readiness BLOCKED.",
+  "count_scope": "84 independently observed consumer assertions plus 34 native self-tests; separate expanded evidence privacy finding prevents final pass"
+}

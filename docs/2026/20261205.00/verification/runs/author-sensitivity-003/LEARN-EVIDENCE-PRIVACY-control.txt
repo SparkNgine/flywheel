@@ -1,0 +1,6 @@
+test_privacy_check_covers_native_logs_and_terminal_recordings (test_cli.ActualCliTests.test_privacy_check_covers_native_logs_and_terminal_recordings) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.093s
+
+OK

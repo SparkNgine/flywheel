@@ -1,0 +1,7 @@
+{
+  "id": "LEARN-DANGLING-SYMLINK",
+  "known_bad_exit": 1,
+  "restored_control_exit": 0,
+  "intended_rejection_demonstrated": true,
+  "source": "Independent peer confirmed real CLI source hash collision between deletion and dangling symlink target changes."
+}

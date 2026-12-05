@@ -1,0 +1,6 @@
+test_init_does_not_follow_symlink_into_git_internals (test_cli.ActualCliTests.test_init_does_not_follow_symlink_into_git_internals) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.050s
+
+OK

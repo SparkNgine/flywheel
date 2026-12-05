@@ -1,0 +1,10 @@
+{
+  "advisory_nonvendor_staged_exit": 2,
+  "advisory_native_output": "docs/2026/20261205.00/verification/runs/author-sensitivity-002/known-bad.txt:1: trailing whitespace.\n+test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) ... \ndocs/2026/20261205.00/verification/runs/author-sensitivity-003/LEARN-DANGLING-SYMLINK-known-bad.txt:1: trailing whitespace.\n+test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) ... \ndocs/2026/20261205.00/verification/runs/author-sensitivity-003/LEARN-EVIDENCE-PRIVACY-known-bad.txt:1: trailing whitespace.\n+test_privacy_check_covers_native_logs_and_terminal_recordings (test_cli.ActualCliTests.test_privacy_check_covers_native_logs_and_terminal_recordings) ... \n",
+  "authored_code_prose_exit": 0,
+  "excluded_from_authored_scope": [
+    "original pinned vendor snapshots",
+    "verbatim native run artifacts"
+  ],
+  "required_product_status": "unaffected; optional whitespace result retained, not converted to pass"
+}

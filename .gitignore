@@ -1,0 +1,35 @@
+# Local secrets and account state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+.DS_Store
+Thumbs.db
+
+# Runtime/build output; source plans and durable reports remain tracked
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+build/
+coverage/
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.flywheel-local/
+output/
+*.log
+
+# Large recordings belong in approved durable artifact storage
+*.mp4
+*.webm
+*.mov
+*.trace.zip
+
+# Do not blanket-ignore docs/, JSON receipts, .cast recordings or native reports.

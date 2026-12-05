@@ -1,0 +1,80 @@
+{
+  "id": "peer-003",
+  "scenario_id": "complete-flywheel",
+  "executor_id": "peer-verifier",
+  "candidate": {
+    "revision": "0edcc4aadd1e5923546e5a17f83a0e2acccf1408",
+    "source_sha256": "0a464f39789deb10e89a50c7ae95763c3261a9b8f51d8242ba61c98587e82e6e",
+    "build_id": "source-cli/python-3.14.3"
+  },
+  "plan_sha256": "351e90f4829ffcbb5e236b48502e36f2984fb83008de71272e8835d4ee9f4675",
+  "recipe_sha256": "a613a35f80e3515c1d2cd3b0acab80eb0c90cbe7c01b2bda66128e6789cfe720",
+  "environment": {
+    "kind": "development",
+    "profile": "isolated-local-python-cli",
+    "config_sha256": "08636522ad8a752ec2991d6eaf806d9a7a87ddf9518e6726e7d79f761e4df50c",
+    "fixture_sha256": "729acd34d40bdf2f5a249867cdac7b30b3d9567a5dcd3c1158c41436ae5ccc0e"
+  },
+  "started_at": "2026-12-05T18:51:28.974108+00:00",
+  "finished_at": "2026-12-05T18:54:56.592847+00:00",
+  "verdict": "pass",
+  "test_count": 125,
+  "native_exit_code": 0,
+  "evidence": [
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/action-log.json",
+      "sha256": "c0249033e27130f488b04fca3f349af50fba432c01df6581aa5f1be7271e9f24",
+      "kind": "action-log"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/native-report.json",
+      "sha256": "2233fd5b097fe4c89b5bad40c915f90ab0647b1bbb64f00005a752aaa471813c",
+      "kind": "native-report"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/effect-readback.json",
+      "sha256": "32db07bf34dbc6d93cd9a3d638cf2fbcb459160cf12ab9e73807bfa1887ae0d0",
+      "kind": "effect-readback"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/consumer.cast",
+      "sha256": "4e6303dba20b266beec2ca024603bf9103f065f2b8a686929ef4926d0b4a2949",
+      "kind": "recording"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/native-tests.cast",
+      "sha256": "0f59c2ef8de422257071cfa40e0a52ed6bb116cd50552f0d946addeb233c5602",
+      "kind": "recording"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/repository-check.cast",
+      "sha256": "b1d524f712756ef892dea0461e686740580aeddfdb30725a5600fee6596f3d35",
+      "kind": "recording"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/zero-run-sensitivity.cast",
+      "sha256": "7235350a8a982de68d1c49dad471f6ffb35bb43889ac15bc81099cedd50f1e5c",
+      "kind": "recording"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/final-cleanup.json",
+      "sha256": "b0f5e9813888f2be21a1b1928bf4697275205ece021f90e1fdc5459aa87a5d22",
+      "kind": "cleanup"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/input-audit.json",
+      "sha256": "c382ea8f9444decbd7d898a0882e09a46c69496448decb05169b9c693accd44a",
+      "kind": "input-audit"
+    }
+  ],
+  "sensitivity": {
+    "known_bad_rejected": true,
+    "evidence": {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/sensitivity.json",
+      "sha256": "dc58a4689296567d8b8876da12868cc4e975c15850bdb3446c0fd4ad6ec976d6"
+    }
+  },
+  "cleanup_status": "pass",
+  "count_scope": "90 actual consumer assertions + 35 native tests. Two additional zero/nonzero-run sensitivity cases are recorded separately, not double-counted.",
+  "scope": "Local independent same-harness peer seat only; aggregate two-harness readiness remains blocked."
+}

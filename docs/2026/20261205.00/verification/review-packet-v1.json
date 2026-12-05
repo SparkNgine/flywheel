@@ -1,0 +1,37 @@
+{
+  "candidate": {
+    "revision": "0edcc4aadd1e5923546e5a17f83a0e2acccf1408",
+    "source_sha256": "f89f1a312d9f716573effe8f580a9e47e82c4589fb99b782a3460445249a9f79",
+    "build_id": "source-cli/python-3.14.3"
+  },
+  "base_revision": "0edcc4aadd1e5923546e5a17f83a0e2acccf1408",
+  "diff_command": "git diff --cached origin/main -- . (include newly staged files)",
+  "plan": {
+    "path": "docs/2026/20261205.00/verification/plan.json",
+    "sha256": "1cb0db22300eab1d1d0745b458864d688d8d4c4caa668edf1ece55b2cc99b901"
+  },
+  "scope": {
+    "path": "docs/2026/20261205.00/scope.md",
+    "sha256": "dc24f226fcd097fe7b4d546e43e73298fa75596a3cc98595bd0e455f17455048"
+  },
+  "recipe": {
+    "path": "docs/testing/features/complete-flywheel.md",
+    "sha256": "a613a35f80e3515c1d2cd3b0acab80eb0c90cbe7c01b2bda66128e6789cfe720"
+  },
+  "authors": [
+    {
+      "id": "builder",
+      "harness": "codex",
+      "context_id": "build-context"
+    }
+  ],
+  "inventory": {
+    "features": 7,
+    "checks": 9
+  },
+  "known_execution_gaps": [
+    "Remote GitHub CI unobserved before authorized push.",
+    "No consumer web/mobile/Isaac Sim runtime is part of this product.",
+    "Trusted reporting/protected human approval integrations are specified, not configured."
+  ]
+}

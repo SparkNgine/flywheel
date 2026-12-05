@@ -1,0 +1,9 @@
+{
+  "harness": "claude",
+  "version": "2.1.263",
+  "status": "blocked",
+  "executed_tests": 0,
+  "reason": "OAuth session expired and could not be refreshed. Invocation exited before tool/model execution.",
+  "cost_usd": 0,
+  "credentials_modified": false
+}
