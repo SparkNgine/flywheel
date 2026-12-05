@@ -252,7 +252,10 @@ class GateTests(unittest.TestCase):
     def test_link_led_list_items_are_not_inventory_rows(self):
         text = ("- [ ] FEAT-CLI: Existing.\n  - [Spec](recipe.md) explains it.\n  1. [Recipe](recipe.md)\n"
                 "* [Reference][ref] list item.\n- [Collapsed][] reference.\n* [Spec \\]](recipe.md) escaped bracket.\n"
-                "- [Spec \\] more](recipe.md) escaped bracket mid-text.\n\n[ref]: recipe.md\n")
+                "- [Spec \\] more](recipe.md) escaped bracket mid-text.\n- [Spec \\[](recipe.md) escaped opening bracket.\n"
+                "- [Spec](<recipe file.md>) angle destination.\n- [Spec](recipe.md \"Title\") titled link.\n"
+                "- [Spec](recipe.md 'Title') single-quoted title.\n- [Spec](recipe_(v2).md) balanced parentheses.\n"
+                "- [Spec]( recipe.md ) padded destination.\n- [Spec]() empty destination.\n\n[ref]: recipe.md\n")
         self.rebind_inventory_change(self.repo / "features.md", text)
         self.assertEqual(self.validate()["feature_count"], 1)
 
@@ -261,7 +264,9 @@ class GateTests(unittest.TestCase):
                      "- > - [ ] FEAT-CLI:\n  >   Nested quote wrapped description.\n",
                      ">  > - [ ] FEAT-CLI:\n>  >   Spaced nested quote description.\n",
                      "> > - [ ] FEAT-CLI:\n>   >   Differently spaced nested quote description.\n",
-                     "1. [ ] FEAT-CLI:\t\n\tTab-indented description.\r\n"):
+                     "1. [ ] FEAT-CLI:\t\n\tTab-indented description.\r\n",
+                     "- [ ] FEAT-CLI:\n  `code` led description.\n", '- [ ] FEAT-CLI:\n  "Quoted" description.\n',
+                     "- [ ] FEAT-CLI:\n  2026 roadmap item.\n", "  - [ ] FEAT-CLI:\n    Indented item description.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", text)
                 self.assertEqual(self.validate()["feature_count"], 1)
@@ -276,7 +281,29 @@ class GateTests(unittest.TestCase):
                      "> > - [ ] FEAT-CLI:\n> >Description.\n", "- [ ] FEAT-CLI:\n     \n", "> - [ ] FEAT-CLI:\n> >\n",
                      "- [~] FEAT-CLI: GitLab inapplicable box is not a canonical row.\n",
                      "- [ ] FEAT-CLI:\n  \u00a0\n", "- [ ] FEAT-CLI:\n  \f\v\n", "- [ ] FEAT-CLI:\n \u3000\u2028\u2029\n",
-                     "> - [ ] FEAT-CLI:\n>   \u00a0\n"):
+                     "> - [ ] FEAT-CLI:\n>   \u00a0\n",
+                     # V6C-02: continuations that render no description, or leave the row's containers.
+                     "- [ ] FEAT-CLI:\n  ---\n", "- [ ] FEAT-CLI:\n  ***\n", "- [ ] FEAT-CLI:\n  ===\n", "- [ ] FEAT-CLI:\n  #\n",
+                     "- [ ] FEAT-CLI:\n  # Heading\n", "- [ ] FEAT-CLI:\n  ```\n", "- [ ] FEAT-CLI:\n  ~~~\n",
+                     "- [ ] FEAT-CLI:\n  <div>\n", "- [ ] FEAT-CLI:\n  \ufeff\n", "- [ ] FEAT-CLI:\n  \u200b\n",
+                     "- > - [ ] FEAT-CLI:\n>   Column-zero quote opens a new blockquote.\n",
+                     "- > - [ ] FEAT-CLI:\n >   Under-indented quote opens a new blockquote.\n",
+                     "  - [ ] FEAT-CLI:\n  Under-indented for the item.\n"):
+            with self.subTest(text=text):
+                self.rebind_inventory_change(self.repo / "features.md", text)
+                with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
+                    self.validate()
+
+    def test_same_line_description_may_start_with_any_unicode_space(self):
+        for text in ("- [ ] FEAT-CLI: \u00a0Observable fixture feature.\n", "- [ ] FEAT-CLI:\u3000Observable fixture feature.\n",
+                     "- [ ] FEAT-CLI:\u00a0Observable fixture feature.\n"):
+            with self.subTest(text=text):
+                self.rebind_inventory_change(self.repo / "features.md", text)
+                self.assertEqual(self.validate()["feature_count"], 1)
+
+    def test_same_line_description_must_be_visible(self):
+        for text in ("- [ ] FEAT-CLI: \ufeff\n", "- [ ] FEAT-CLI: \u200b\n", "- [ ] FEAT-CLI:\u3000\n", "- [ ] FEAT-CLI: \u00a0\n",
+                     "- [ ] FEAT-CLI:Observable fixture feature.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", text)
                 with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
@@ -291,11 +318,27 @@ class GateTests(unittest.TestCase):
 
     def test_bracketed_typos_cannot_hide_a_would_be_row(self):
         for text in ("- [ ] FEAT-CLI: Existing.\n- [] FEAT-X: Empty box.\n", "- [ ] FEAT-CLI: Existing.\n- [TODO] FEAT-X: Tag.\n",
-                     "- [ ] FEAT-CLI: Existing.\n- [\\] FEAT-X: Escaped bracket.\n", "- [ ] FEAT-CLI: Existing.\n- [WIP FEAT-X: Unclosed bracket.\n"):
+                     "- [ ] FEAT-CLI: Existing.\n- [\\] FEAT-X: Escaped bracket.\n", "- [ ] FEAT-CLI: Existing.\n- [WIP FEAT-X: Unclosed bracket.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO]( FEAT-X: Incomplete inline link.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO][ FEAT-X: Incomplete reference link.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO](x FEAT-X: Unclosed destination.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO](<x FEAT-X: Unclosed angle destination.\n",
+                     '- [ ] FEAT-CLI: Existing.\n- [TODO](x "title FEAT-X: Unterminated title.)\n',
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO](a b) FEAT-X: Space in destination is not a link.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO](a(b) FEAT-X: Unbalanced parenthesis.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", text)
                 with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
                     self.validate()
+
+    def test_pathological_link_targets_are_rejected_quickly(self):
+        for tail in (" " * 100000, "(" * 100000, "x" + " " * 100000 + '"' * 2, '<' * 100000, "\\" * 100000):
+            with self.subTest(tail=tail[:3]):
+                self.rebind_inventory_change(self.repo / "features.md", "- [ ] FEAT-CLI: Existing.\n- [L](" + tail + "\n")
+                started = time.monotonic()
+                with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
+                    self.validate()
+                self.assertLess(time.monotonic() - started, 3)
 
     def test_large_valid_inventory_is_linear_time(self):
         rows = "".join(f"- [ ] FEAT-R{n}: Row {n}.\n" for n in range(60000))

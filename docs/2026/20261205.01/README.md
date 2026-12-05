@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Decision state
 
-**Candidate 6: independent Claude and Codex verification PENDING.** Candidate 5 (`61ae48c`) **failed** both seats on the same blocking defect: a continuation line holding only Unicode whitespace was accepted as a description. Candidate 4 (`91b7724`) failed Codex. Candidate 3 (`93a8d10`) passed both seats; its non-blocking findings were fixed afterwards at the owner's request. Candidates 1 (`f8c8d15`) and 2 (`3078991`) failed. Passes never carry over to a new candidate. Builder: `builder`, harness `claude`. Required seats: an independent non-author `claude` verifier and a `codex` verifier.
+**Candidate 7: independent Claude and Codex verification PENDING.** Candidate 6 (`71fe62f`) passed Claude with non-blocking findings and **failed** Codex: a bracketed label followed only by an opening parenthesis (an incomplete link) hid a would-be row. Candidate 5 (`61ae48c`) **failed** both seats on the same blocking defect: a continuation line holding only Unicode whitespace was accepted as a description. Candidate 4 (`91b7724`) failed Codex. Candidate 3 (`93a8d10`) passed both seats; its non-blocking findings were fixed afterwards at the owner's request. Candidates 1 (`f8c8d15`) and 2 (`3078991`) failed. Passes never carry over to a new candidate. Builder: `builder`, harness `claude`. Required seats: an independent non-author `claude` verifier and a `codex` verifier.
 
 **Not verified-READY.** This record has no machine `plan.json`/`receipt.json`, so the Flywheel gate has not been run against it. The verifier reports are kept as evidence instead. Merge and release need separate human authority.
 
@@ -37,7 +37,17 @@ Non-goals: authenticating actors, the HEAD-equality design, and the other should
 | Builder fix 6 (candidate 5) | `61ae48c` | Root cause: a backtracking regex was parsing blockquote structure. Replaced with a procedural `quote_prefix()` parser: each `>` consumes one optional space, and the remainder must be indented, non-blank, at the row's quote depth and not a list item. Linear time. Added GitLab `~` to recognized box characters. Documented that shortcut-reference and nested-bracket link items, and app-specific statuses such as Obsidian `[/]`, stay fail-closed | This change |
 | Claude verifier `claude-005` | `61ae48c` | **FAIL**: V5C-01 a continuation of indentation plus only Unicode whitespace (no-break space, form feed, U+3000, U+2028) passed as a description (blocking; regression from base; no coverage loss). Non-blocking: V5C-02 a U+FEFF box later on a row's line was not counted; V5C-03 a tab right after `>` counts as unindented (fail-closed). Every round-4 finding fixed. 51/51 native, 256 CLI runs | [report](verification/runs/claude-005/verification-report.json) |
 | Codex verifier `codex-006` | `61ae48c` | **FAIL**: C5-CX-01, the same Unicode-whitespace continuation (blocking). Non-blocking: C5-CX-02 a link with an escaped closing bracket (`* [Spec \]]` followed by a link target) was rejected as malformed. Every round-4 finding fixed. 51/51 native, 449 CLI runs | [report](verification/runs/codex-006/verification-report.json) |
-| Builder fix 7 (candidate 6) | see PR | Blankness uses `str.isspace()`, so any Unicode whitespace is blank. Would-be rows are any list item starting with `[` unless it starts with an inline or full/collapsed reference link, whose text may contain backslash escapes; this also catches an unclosed `[WIP` typo. U+FEFF is a box character. A tab right after `>` is documented as fail-closed | This change |
+| Builder fix 7 (candidate 6) | `71fe62f` | Blankness uses `str.isspace()`, so any Unicode whitespace is blank. Would-be rows are any list item starting with `[` unless it starts with an inline or full/collapsed reference link, whose text may contain backslash escapes; this also catches an unclosed `[WIP` typo. U+FEFF is a box character. A tab right after `>` is documented as fail-closed | Git history |
+| Claude verifier `claude-006` | `71fe62f` | **PASS** with non-blocking findings: every round-5 finding fixed, no coverage bypass and no super-linear input found. V6C-01 a description after a no-break or ideographic space on the ID's line was rejected (regression from base); V6C-02 a wrapped continuation that renders no description (`---`, `***`, `#`, a lone U+FEFF, or a column-0 `>` that opens a new blockquote under `- > -`) passed. 52/52 native, 214 CLI runs | [report](verification/runs/claude-006/verification-report.json) |
+| Codex verifier `codex-007` | `71fe62f` | **FAIL**: C6-CX-01 a link label followed only by `(` or `[`, with no closing delimiter, was treated as a link, so a malformed would-be row (a `TODO` label, a lone opening parenthesis, then a `FEAT-HIDDEN` ID) was skipped and the gate passed (blocking; regression from base; no canonical box bypassed). C6-CX-H01 was the verifier's own fixture mistake, corrected and retained. 52/52 native, 480 CLI runs | [report](verification/runs/codex-007/verification-report.json) |
+| Builder fix 8 (candidate 7) | see PR | C6-CX-01: a list item is exempt only if it starts with a complete link, checked by a linear procedural parser: a destination (`<…>`, or text without spaces whose parentheses balance), an optional title, then `)`, or a complete reference label. V6C-01: a same-line description may follow any Unicode space but must hold a visible character. V6C-02: a wrapped line must re-enter every container of the row (each `>`, each list item's full indent with tab stops of 4) and then start with ordinary text, not a new block | This change |
+
+## Author-observed results for candidate 7
+
+- Known-bad: against candidate 6, the new incomplete-link rows (7), pathological link targets (5), invisible same-line descriptions (2), non-description and container-leaving continuations (13) fail, and the Unicode-space same-line descriptions error (3): 27 failures, 3 errors.
+- Corrected: 55/55 native tests with 0 skips in about 9 s; `check_repository.py` passes. The four maintained inventories parse to the same IDs as base. Pathological inputs stay linear: 100,000-character link targets made of spaces, `(`, `<` or backslashes are rejected in milliseconds; 80,000 wrapped quoted rows parse in 0.25 s; 100,000-deep nested markers or quotes take under 0.1 s.
+
+These are builder checks, not independent verification.
 
 ## Author-observed results for candidate 6
 
@@ -68,7 +78,17 @@ These are builder checks, not independent verification.
 
 | ID | Finding | Disposition |
 | --- | --- | --- |
-| V5C-01 / C5-CX-01 | Unicode-whitespace-only continuation accepted as a description | Fixed in candidate 6, pending verification |
-| C5-CX-02 | A link with an escaped closing bracket rejected as a malformed row | Fixed in candidate 6, pending verification |
+| V5C-01 / C5-CX-01 | Unicode-whitespace-only continuation accepted as a description | Fixed in candidate 6; confirmed by `claude-006` and `codex-007` |
+| C5-CX-02 | A link with an escaped closing bracket rejected as a malformed row | Fixed in candidate 6; confirmed by `claude-006` and `codex-007` |
 | V5C-02 | A U+FEFF box later on a row's line not counted | Fixed in candidate 6 (U+FEFF is a box character) |
 | V5C-03 | A tab straight after `>` counts as unindented under CommonMark tab stops | Kept fail-closed and documented; no coverage loss |
+
+## Findings on candidate 6
+
+| ID | Finding | Disposition |
+| --- | --- | --- |
+| C6-CX-01 | A link label followed only by `(` or `[` exempted a malformed would-be row (blocking) | Fixed in candidate 7 (complete-link parser), pending verification |
+| V6C-01 | A same-line description after a no-break or ideographic space rejected | Fixed in candidate 7, pending verification |
+| V6C-02 | Wrapped continuations that render no description, or leave the row's containers, accepted | Fixed in candidate 7, pending verification |
+| C6-CX-H01 | Verifier fixture mistake (an extra unescaped bracket), corrected by the verifier | No product change; retained in `codex-007` |
+| Not findings (`claude-006`) | Link text that holds a code span with `]` or wraps across lines is rejected; rows inside code blocks or HTML comments are counted; ballot-box glyphs are plain text | Kept fail-closed (over-counting cannot drop coverage) |

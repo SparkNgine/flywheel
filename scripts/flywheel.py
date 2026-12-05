@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import unicodedata
 
 VERSION = "0.1.0"
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -22,12 +23,14 @@ SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 # blockquote, or nesting (including several container markers on one line, e.g. "- - [ ]").
 _MARKER = r"(?:[-*+]|[0-9]{1,9}[.)])"  # CommonMark ordered markers use ASCII digits only
 TASK_ITEM = r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]+"
-# A list item whose content starts with "[" is a would-be inventory row (so typos such as "[]", "[TODO]" or
-# an unclosed "[WIP" fail as malformed), unless it starts with an inline or full/collapsed reference link:
-# "[text](url)", "[text][ref]", "[text][]", where link text may contain backslash-escaped characters.
+# A list item whose content starts with "[" is a would-be inventory row (so typos such as "[]", "[TODO]",
+# an unclosed "[WIP" or an incomplete "[TODO](" fail as malformed), unless it starts with a complete inline
+# or full/collapsed reference link (see link_item()). Link text may contain backslash-escaped characters.
 INVENTORY_ROW = re.compile(TASK_ITEM + r"\[")
-LINK_ITEM = re.compile(TASK_ITEM + r"\[(?:\\.|[^\]\\\n])*\][(\[]")
-INVENTORY = re.compile(TASK_ITEM + r"(?P<box>\[[ xX]\])[ \t]+(?P<id>(?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):(?:[ \t]+\S|(?P<wrapped>[ \t]*$))")
+LINK_LABEL = re.compile(TASK_ITEM + r"\[(?:\\.|[^\]\\\n])*\]")
+REFERENCE_LABEL = re.compile(r"\[(?:\\.|[^\]\\\n])*\]")
+INVENTORY = re.compile(TASK_ITEM + r"(?P<box>\[[ xX]\])[ \t]+(?P<id>(?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):(?P<rest>.*)$")
+MARKER = re.compile(_MARKER)
 LIST_MARKER = re.compile(r"[ \t]*" + _MARKER + r"(?:[ \t]|$)")
 # Anything a repository renderer may draw as a checkbox: a box holding x/X, "~" (GitLab's inapplicable
 # item), any Unicode whitespace (including line breaks, form feed, U+2028 and no-break space) or U+FEFF, which
@@ -141,11 +144,16 @@ def inventory(repo, ref, prefix):
     ids, boxes, offset = [], set(), 0
     lines = text.split("\n")
     for number, line in enumerate(lines, 1):
-        if INVENTORY_ROW.match(line) and not LINK_ITEM.match(line):
+        if INVENTORY_ROW.match(line) and not link_item(line):
             row = INVENTORY.match(line)
-            if row is not None and row.group("wrapped") is not None:
-                following = lines[number] if number < len(lines) else ""
-                if not wrapped_description(line, row.start("box"), following):
+            if row is not None:
+                rest = row.group("rest")
+                if visible(rest):  # description on the ID's line, after any Unicode space
+                    described = rest[:1].isspace()
+                else:  # otherwise only spaces/tabs may follow, and the description wraps to the next line
+                    following = lines[number] if number < len(lines) else ""
+                    described = rest.strip(" \t") == "" and wrapped_description(line, row.start("box"), following)
+                if not described:
                     row = None
             require(row is not None, f"malformed Markdown inventory row (line {number}); every checkbox needs a valid stable ID and a description on its line or an indented next line")
             ids.append(row.group("id"))
@@ -160,6 +168,64 @@ def inventory(repo, ref, prefix):
     require(all(x.startswith(prefix) for x in ids), "wrong ID type in inventory")
     require(bool(ids), "empty Markdown inventory is not passing coverage")
     return set(ids)
+
+
+def inline_link_target(text):
+    """True if text starts with a complete CommonMark inline link target: "(" optional whitespace, a
+    destination ("<...>" or non-whitespace with balanced, escapable parentheses), an optional title quoted
+    with "...", '...' or (...) after whitespace, optional whitespace, then ")". Linear scan, no regex."""
+    size = len(text)
+
+    def skip_blank(index):
+        while index < size and text[index] in " \t":
+            index += 1
+        return index
+
+    if not text.startswith("("):
+        return False
+    index = skip_blank(1)
+    if index < size and text[index] == "<":
+        close = text.find(">", index + 1)
+        if close < 0 or text.find("<", index + 1, close) >= 0:
+            return False
+        index = close + 1
+    else:
+        depth = 0
+        while index < size:
+            char = text[index]
+            if char == "\\" and index + 1 < size:
+                index += 2
+                continue
+            if char in " \t" or ord(char) < 0x20:
+                break
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                if depth == 0:
+                    break
+                depth -= 1
+            index += 1
+        if depth:
+            return False
+    after = skip_blank(index)
+    if after > index and after < size and text[after] in "\"'(":
+        closer = ")" if text[after] == "(" else text[after]
+        index = after + 1
+        while index < size and text[index] != closer:
+            index += 2 if text[index] == "\\" else 1
+        if index >= size:
+            return False
+        after = skip_blank(index + 1)
+    return after < size and text[after] == ")"
+
+
+def link_item(line):
+    """True if a list item's content starts with a complete inline, full or collapsed reference link."""
+    label = LINK_LABEL.match(line)
+    if label is None:
+        return False
+    rest = line[label.end():]
+    return inline_link_target(rest) or REFERENCE_LABEL.match(rest) is not None
 
 
 def quote_prefix(line):
@@ -181,12 +247,65 @@ def quote_prefix(line):
             position += 1
 
 
+def visible(text):
+    """True if text holds a character that renders: not whitespace, a separator, a control or a format
+    character such as U+FEFF or a zero-width space."""
+    return any(unicodedata.category(char)[0] not in "ZC" for char in text)
+
+
+def advance(column, char):
+    """Column after a space or tab, with CommonMark's tab stops of 4."""
+    return column + 4 - column % 4 if char == "\t" else column + 1
+
+
+def containers(prefix):
+    """The containers a row's prefix opens, outermost first: ">" for a blockquote, or for a list item the
+    number of columns (leading indent, marker and following spaces) a continuation must be indented by."""
+    found, index, column = [], 0, 0
+    while index < len(prefix):
+        start = column
+        while index < len(prefix) and prefix[index] in " \t":
+            column, index = advance(column, prefix[index]), index + 1
+        if index == len(prefix):
+            break
+        if prefix[index] == ">":
+            found.append(">")
+            index, column = index + 1, column + 1
+            if index < len(prefix) and prefix[index] in " \t":  # '>' consumes one optional space
+                column, index = advance(column, prefix[index]), index + 1
+            continue
+        marker = MARKER.match(prefix, index)
+        index, column = marker.end(), column + len(marker.group())
+        while index < len(prefix) and prefix[index] in " \t":
+            column, index = advance(column, prefix[index]), index + 1
+        found.append(column - start)
+    return found
+
+
 def wrapped_description(row_line, box_start, following):
-    """An empty row description may continue on the next line: same blockquote depth, indented, non-blank,
-    and not itself a list item."""
-    depth, content = quote_prefix(following)
-    return (depth == row_line[:box_start].count(">") and content[:1] in (" ", "\t") and not content.isspace()
-            and not LIST_MARKER.match(content))
+    """An empty row description may continue on the next line only if that line re-enters every container
+    of the row (each '>' in order, each list item's full indent), so CommonMark keeps it in the row's
+    paragraph, and then starts with ordinary text rather than a new block (list, quote, heading, break,
+    fence or HTML)."""
+    index = column = 0
+    for container in containers(row_line[:box_start]):
+        if container == ">":
+            while index < len(following) and following[index] in " \t":
+                column, index = advance(column, following[index]), index + 1
+            if index == len(following) or following[index] != ">":
+                return False
+            index, column = index + 1, column + 1
+            if index < len(following) and following[index] in " \t":
+                column, index = advance(column, following[index]), index + 1
+        else:
+            target = column + container
+            while column < target and index < len(following) and following[index] in " \t":
+                column, index = advance(column, following[index]), index + 1
+            if column < target:
+                return False
+    content = following[index:].lstrip(" \t")
+    first = content[:1]
+    return (first.isalnum() or (first != "" and first in "`\"'([" and not content.startswith("```"))) and not LIST_MARKER.match(content)
 
 
 def harness(value):
