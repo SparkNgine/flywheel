@@ -18,10 +18,21 @@ import sys
 
 VERSION = "0.1.0"
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
-# Any Markdown task-list item (any bullet/ordered marker, indentation or blockquote) is an inventory row.
-TASK_ITEM = r"^[ \t]*(?:>[ \t]*)*(?:[-*+]|\d{1,9}[.)])[ \t]+\["
-INVENTORY_ROW = re.compile(TASK_ITEM + r"[^\]\n]*\]", re.M)
-INVENTORY = re.compile(TASK_ITEM + r"[ xX]\][ \t]+((?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):[ \t]+\S", re.M)
+# Any Markdown task-list item is an inventory row, whatever its bullet/ordered marker, indentation,
+# blockquote, or nesting (including several container markers on one line, e.g. "- - [ ]").
+_MARKER = r"(?:[-*+]|\d{1,9}[.)])"
+TASK_ITEM = r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]+\["
+INVENTORY_ROW = re.compile(TASK_ITEM + r"[^\]\n]*\]")
+INVENTORY = re.compile(TASK_ITEM + r"[ xX]\][ \t]+((?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):[ \t]+\S")
+CHECKBOX = re.compile(r"\[[ xX]\]")
+# Canonical coding harnesses and accepted spellings (after case-folding and separator normalization).
+HARNESSES = {
+    "claude": {"claude", "claude-code"},
+    "codex": {"codex", "codex-cli", "openai-codex"},
+    "gemini": {"gemini", "gemini-cli"},
+    "grok": {"grok", "grok-cli"},
+}
+HARNESS_ALIASES = {alias: name for name, aliases in HARNESSES.items() for alias in aliases}
 DOSSIER = re.compile(r"docs/\d{4}/\d{8}\.\d{2}(?:/|$)")
 REVIEW_CATEGORIES = {"product", "architecture", "code-quality", "verification", "gate-integrity", "security-privacy"}
 SURFACES = {"web", "android", "ios", "robotics", "cli", "api", "library", "desktop", "docs", "infrastructure"}
@@ -109,9 +120,14 @@ def snapshot(repo: Path):
 
 def inventory(repo, ref, prefix):
     text = artifact(repo, ref).read_text(encoding="utf-8")
-    ids = INVENTORY.findall(text)
-    rows = INVENTORY_ROW.findall(text)
-    require(len(rows) == len(ids), "malformed Markdown inventory row; every checkbox needs a valid stable ID and description")
+    ids = []
+    for number, line in enumerate(text.splitlines(), 1):
+        if INVENTORY_ROW.match(line):
+            row = INVENTORY.match(line)
+            require(row is not None, f"malformed Markdown inventory row (line {number}); every checkbox needs a valid stable ID and description")
+            ids.append(row.group(1))
+        else:
+            require(not CHECKBOX.search(line), f"checkbox outside a recognized Markdown task-list row (line {number}); it would silently drop coverage")
     require(len(ids) == len(set(ids)), "duplicate Markdown inventory IDs")
     require(all(x.startswith(prefix) for x in ids), "wrong ID type in inventory")
     require(bool(ids), "empty Markdown inventory is not passing coverage")
@@ -119,8 +135,11 @@ def inventory(repo, ref, prefix):
 
 
 def harness(value):
-    """Canonical harness name so case/whitespace variants cannot pose as another harness."""
-    return value.strip().casefold()
+    """Canonical harness name, so case, separator or alias variants cannot pose as another harness."""
+    require(isinstance(value, str), "unknown harness: missing")
+    key = re.sub(r"[\s_]+", "-", value.strip().casefold())
+    require(key in HARNESS_ALIASES, f"unknown harness: {value!r}; use one of {', '.join(sorted(HARNESSES))}")
+    return HARNESS_ALIASES[key]
 
 
 def timestamp(value):
@@ -164,7 +183,7 @@ def validate(repo: Path, plan_path: Path, receipt_path: Path, stage="verificatio
         require(actor["id"] not in actors and actor["id"] not in author_ids, "executor must be a unique non-author")
         require(actor["context_id"] not in author_contexts and actor["context_id"] not in contexts, "executor requires a separate non-author context")
         require(isinstance(actor.get("capabilities"), list) and bool(actor["capabilities"]), "executor capability missing")
-        actors[actor["id"]] = actor
+        actors[actor["id"]] = {**actor, "harness": harness(actor["harness"])}
         contexts.add(actor["context_id"])
     require(bool(actors), "no independent executors")
     scenarios = {}
@@ -240,7 +259,7 @@ def validate(repo: Path, plan_path: Path, receipt_path: Path, stage="verificatio
             require(sensitivity.get("known_bad_rejected") is True, f"{sid}: intended defect rejection not demonstrated")
             artifact(repo, sensitivity.get("evidence"))
         require(run.get("cleanup_status") == "pass", f"{sid}: cleanup/evidence retention not confirmed")
-        passing[sid].add(harness(actor["harness"]))
+        passing[sid].add(actor["harness"])
     for sid, scenario in scenarios.items():
         if not scenario["required"]:
             continue

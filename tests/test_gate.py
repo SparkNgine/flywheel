@@ -197,27 +197,57 @@ class GateTests(unittest.TestCase):
         original = path.read_text()
         for row in ("* [ ] FEAT-UNMAPPED: Star bullet.", "+ [ ] FEAT-UNMAPPED: Plus bullet.", "  - [ ] FEAT-UNMAPPED: Nested item.",
                     "1. [ ] FEAT-UNMAPPED: Ordered item.", "-  [ ] FEAT-UNMAPPED: Extra spacing.", "> - [ ] FEAT-UNMAPPED: Quoted item.",
-                    "* [ ] FEAT-lowercase: Malformed star bullet."):
+                    "* [ ] FEAT-lowercase: Malformed star bullet.", "- - [ ] FEAT-UNMAPPED: Nested on one line.",
+                    "* - [ ] FEAT-UNMAPPED: Mixed nested markers.", "- 1. [ ] FEAT-UNMAPPED: Ordered inside bullet.",
+                    "1. - [ ] FEAT-UNMAPPED: Bullet inside ordered.", "- > - [ ] FEAT-UNMAPPED: Quote inside bullet.",
+                    "-   - [ ] FEAT-UNMAPPED: Spaced nested markers.", "<li>[ ] FEAT-UNMAPPED: HTML list item.</li>"):
             with self.subTest(row=row):
                 self.rebind_inventory_change(path, original + row + "\n")
-                with self.assertRaisesRegex(flywheel.GateError, "entire feature/check inventory|malformed Markdown inventory row"):
+                with self.assertRaisesRegex(flywheel.GateError, "entire feature/check inventory|malformed Markdown inventory row|checkbox outside"):
                     self.validate()
 
     def test_harness_names_are_case_insensitive_for_independence_rules(self):
         self.rejected(lambda: self.receipt["executors"][1].update(harness="Codex"), "cross-harness")
 
-    def test_claude_authored_work_requires_codex_regardless_of_case(self):
+    def set_harnesses(self, author, peer, cross):
         changed = copy.deepcopy(self.plan)
-        changed["authors"][0]["harness"] = "Claude"
+        changed["authors"][0]["harness"] = author
         write_json(self.plan_path, changed)
         plan_hash = flywheel.digest(self.plan_path.read_bytes())
         self.receipt["plan_sha256"] = plan_hash
         for record in (*self.receipt["runs"], self.receipt["outside_review"], self.receipt["final_verification"]):
             record["plan_sha256"] = plan_hash
-        self.receipt["executors"][0]["harness"] = "claude"
-        self.receipt["executors"][1]["harness"] = "gemini"
+        self.receipt["executors"][0]["harness"] = peer
+        self.receipt["executors"][1]["harness"] = cross
+
+    def test_claude_authored_work_requires_codex_regardless_of_case(self):
+        self.set_harnesses("Claude", "claude", "gemini")
         with self.assertRaisesRegex(flywheel.GateError, "requires Codex"):
             self.validate()
+
+    def test_claude_code_alias_is_the_claude_harness(self):
+        # One real harness under two spellings must not pass as same-harness + cross-harness.
+        self.set_harnesses("claude-code", "claude-code", "claude")
+        with self.assertRaisesRegex(flywheel.GateError, "cross-harness"):
+            self.validate()
+
+    def test_claude_code_author_cannot_bypass_codex_verification(self):
+        self.set_harnesses("claude-code", "claude-code", "gemini")
+        with self.assertRaisesRegex(flywheel.GateError, "requires Codex"):
+            self.validate()
+
+    def test_claude_code_alias_spellings_pass_with_real_codex_verification(self):
+        for author, peer in (("claude-code", "claude"), ("Claude Code", "claude_code"), ("claude", "CLAUDE-CODE")):
+            with self.subTest(author=author, peer=peer):
+                self.set_harnesses(author, peer, "codex")
+                self.assertEqual(self.validate()["status"], "pass")
+
+    def test_unknown_harness_is_rejected(self):
+        for author, peer, cross in (("claude-opus", "claude", "codex"), ("codex", "codex", "gpt-5"), ("codex", "codex", "claude-opus")):
+            with self.subTest(author=author, peer=peer, cross=cross):
+                self.set_harnesses(author, peer, cross)
+                with self.assertRaisesRegex(flywheel.GateError, "unknown harness"):
+                    self.validate()
 
     def test_missing_capability_is_not_qualified_execution(self):
         self.rejected(lambda: self.receipt["executors"][0].update(capabilities=["unrelated"]), "lacks required capability")
