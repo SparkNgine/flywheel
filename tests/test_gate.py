@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 import tempfile
+import time
 import unittest
 from fixture import flywheel, setup_fixture, write_json
 
@@ -205,7 +206,12 @@ class GateTests(unittest.TestCase):
                     "- [\u2028] FEAT-UNMAPPED: Line-separator box.", "- [\u00a0] FEAT-UNMAPPED: No-break-space box.",
                     "- [\n] FEAT-UNMAPPED: Newline box.", "-\n  [\t] FEAT-UNMAPPED: Box on the next line.",
                     "1.\n   [\u00a0] FEAT-UNMAPPED: Ordered box on the next line.", "> -\n>   [ ] FEAT-UNMAPPED: Quoted box on the next line.",
-                    '<input type="checkbox"> FEAT-UNMAPPED: HTML checkbox input.'):
+                    '<input type="checkbox"> FEAT-UNMAPPED: HTML checkbox input.',
+                    '<input value=">" type="checkbox"> FEAT-UNMAPPED: Quoted greater-than before type.',
+                    "<input title='a>b' type=checkbox checked> FEAT-UNMAPPED: Single-quoted greater-than.",
+                    '<input type="&#99;heckbox"> FEAT-UNMAPPED: Decimal character reference.',
+                    '<input type="&#x63;heckbox"> FEAT-UNMAPPED: Hex character reference.',
+                    '<INPUT\nTYPE=CHECKBOX> FEAT-UNMAPPED: Uppercase tag across lines.'):
             with self.subTest(row=row):
                 self.rebind_inventory_change(path, original + row + "\n")
                 with self.assertRaisesRegex(flywheel.GateError, "entire feature/check inventory|malformed Markdown inventory row|checkbox"):
@@ -222,6 +228,19 @@ class GateTests(unittest.TestCase):
                 self.rebind_inventory_change(path, text)
                 with self.assertRaisesRegex(flywheel.GateError, "checkbox|malformed Markdown inventory row"):
                     self.validate()
+
+    def test_non_ascii_digits_are_not_list_markers(self):
+        # CommonMark ordered-list markers use ASCII digits only; "\u0661." renders as text with a stray box.
+        self.rebind_inventory_change(self.repo / "features.md", "\u0661. [ ] FEAT-CLI: Not a list item.\n")
+        with self.assertRaisesRegex(flywheel.GateError, "checkbox outside"):
+            self.validate()
+
+    def test_repeated_unterminated_html_input_is_rejected_quickly(self):
+        self.rebind_inventory_change(self.repo / "features.md", "- [ ] FEAT-CLI: Existing.\n" + "<input " * 50000 + "\n")
+        started = time.monotonic()
+        with self.assertRaisesRegex(flywheel.GateError, "HTML input"):
+            self.validate()
+        self.assertLess(time.monotonic() - started, 5)
 
     def test_equivalent_line_endings_and_bom_still_count_the_row(self):
         path = self.repo / "features.md"
