@@ -211,7 +211,10 @@ class GateTests(unittest.TestCase):
                     "<input title='a>b' type=checkbox checked> FEAT-UNMAPPED: Single-quoted greater-than.",
                     '<input type="&#99;heckbox"> FEAT-UNMAPPED: Decimal character reference.',
                     '<input type="&#x63;heckbox"> FEAT-UNMAPPED: Hex character reference.',
-                    '<INPUT\nTYPE=CHECKBOX> FEAT-UNMAPPED: Uppercase tag across lines.'):
+                    '<INPUT\nTYPE=CHECKBOX> FEAT-UNMAPPED: Uppercase tag across lines.',
+                    "- [TODO] FEAT-UNMAPPED: Bracketed tag instead of a box.", "- [] FEAT-UNMAPPED: Empty box.",
+                    "- [ ] FEAT-UNMAPPED:", "- [ ] FEAT-UNMAPPED:\nNot an indented continuation.",
+                    "- [ ] FEAT-UNMAPPED:\n  - nested item, not a description"):
             with self.subTest(row=row):
                 self.rebind_inventory_change(path, original + row + "\n")
                 with self.assertRaisesRegex(flywheel.GateError, "entire feature/check inventory|malformed Markdown inventory row|checkbox"):
@@ -241,6 +244,38 @@ class GateTests(unittest.TestCase):
         with self.assertRaisesRegex(flywheel.GateError, "HTML input"):
             self.validate()
         self.assertLess(time.monotonic() - started, 5)
+
+    def test_link_led_list_items_are_not_inventory_rows(self):
+        text = ("- [ ] FEAT-CLI: Existing.\n  - [Spec](recipe.md) explains it.\n  1. [Recipe](recipe.md)\n"
+                "* [Reference][ref] list item.\n- [Collapsed][] reference.\n\n[ref]: recipe.md\n")
+        self.rebind_inventory_change(self.repo / "features.md", text)
+        self.assertEqual(self.validate()["feature_count"], 1)
+
+    def test_description_may_wrap_onto_an_indented_next_line(self):
+        for text in ("- [ ] FEAT-CLI:\n  Observable fixture feature.\n", "> - [x] FEAT-CLI:\n>   Quoted wrapped description.\n",
+                     "- > - [ ] FEAT-CLI:\n  >   Nested quote wrapped description.\n",
+                     "1. [ ] FEAT-CLI:\t\n\tTab-indented description.\r\n"):
+            with self.subTest(text=text):
+                self.rebind_inventory_change(self.repo / "features.md", text)
+                self.assertEqual(self.validate()["feature_count"], 1)
+
+    def test_wrapped_description_must_stay_at_the_rows_quote_depth(self):
+        # Uses the mapped FEAT-CLI row so only the missing description can block.
+        for text in ("- [ ] FEAT-CLI:\n", "- [ ] FEAT-CLI:\nNot indented.\n", "- [ ] FEAT-CLI:\n\n  Paragraph after a blank line.\n",
+                     "- [ ] FEAT-CLI:\n>   A new blockquote is not a continuation.\n",
+                     "> - [ ] FEAT-CLI:\n    Leaving the blockquote is not a continuation.\n"):
+            with self.subTest(text=text):
+                self.rebind_inventory_change(self.repo / "features.md", text)
+                with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
+                    self.validate()
+
+    def test_large_valid_inventory_is_linear_time(self):
+        rows = "".join(f"- [ ] FEAT-R{n}: Row {n}.\n" for n in range(60000))
+        (self.repo / "large.md").write_text(rows)
+        ref = {"path": "large.md", "sha256": flywheel.digest((self.repo / "large.md").read_bytes())}
+        started = time.monotonic()
+        self.assertEqual(len(flywheel.inventory(self.repo, ref, "FEAT-")), 60000)
+        self.assertLess(time.monotonic() - started, 3)
 
     def test_equivalent_line_endings_and_bom_still_count_the_row(self):
         path = self.repo / "features.md"

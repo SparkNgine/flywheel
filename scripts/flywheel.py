@@ -22,8 +22,14 @@ SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 # blockquote, or nesting (including several container markers on one line, e.g. "- - [ ]").
 _MARKER = r"(?:[-*+]|[0-9]{1,9}[.)])"  # CommonMark ordered markers use ASCII digits only
 TASK_ITEM = r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]+"
-INVENTORY_ROW = re.compile(TASK_ITEM + r"\[[^\]\n]*\]")
-INVENTORY = re.compile(TASK_ITEM + r"(?P<box>\[[ xX]\])[ \t]+(?P<id>(?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):[ \t]+\S")
+# A list item starting with bracketed text is a would-be inventory row (so typos such as "[]" or "[TODO]"
+# fail as malformed), unless the brackets are an inline or reference link: "[text](url)", "[text][ref]".
+INVENTORY_ROW = re.compile(TASK_ITEM + r"\[[^\]\n]*\](?![(\[])")
+INVENTORY = re.compile(TASK_ITEM + r"(?P<box>\[[ xX]\])[ \t]+(?P<id>(?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):(?:[ \t]+\S|(?P<wrapped>[ \t]*$))")
+LIST_ITEM = re.compile(r"^[ \t]*(?:>[ \t]*)*" + _MARKER + r"(?:[ \t]|$)")
+# An empty description may continue on the next line if that line is indented, sits at the row's blockquote
+# depth, and is not itself a list item.
+CONTINUATION = re.compile(r"^(?P<quotes>[ \t]*(?:>[ \t]?)*)[ \t]+\S")
 # Anything a renderer may draw as a checkbox: a box holding x/X or any Unicode whitespace (including
 # line breaks, form feed, U+2028 and no-break space). HTML input elements are rejected outright rather
 # than parsed, because quoting and character references make attribute matching unreliable.
@@ -132,17 +138,25 @@ def inventory(repo, ref, prefix):
     if html_input:
         raise GateError(f"HTML input element in Markdown inventory (line {line_of(html_input.start())}); checkboxes must be task-list rows")
     ids, boxes, offset = [], set(), 0
-    for number, line in enumerate(text.split("\n"), 1):
+    lines = text.split("\n")
+    for number, line in enumerate(lines, 1):
         if INVENTORY_ROW.match(line):
             row = INVENTORY.match(line)
-            require(row is not None, f"malformed Markdown inventory row (line {number}); every checkbox needs a valid stable ID and description")
+            if row is not None and row.group("wrapped") is not None:
+                following = lines[number] if number < len(lines) else ""
+                continuation = CONTINUATION.match(following)
+                depth = line[:row.start("box")].count(">")
+                if not continuation or LIST_ITEM.match(following) or continuation.group("quotes").count(">") != depth:
+                    row = None
+            require(row is not None, f"malformed Markdown inventory row (line {number}); every checkbox needs a valid stable ID and a description on its line or an indented next line")
             ids.append(row.group("id"))
             boxes.add(offset + row.start("box"))
         offset += len(line) + 1
     # Every checkbox-like token in the file must be the box of exactly one valid row, so nothing that
     # renders as a checkbox (same line, next line, inline HTML) can silently drop out of coverage.
     for box in CHECKBOX.finditer(text):
-        require(box.start() in boxes, f"checkbox outside a valid Markdown inventory row (line {line_of(box.start())}); it would silently drop coverage")
+        if box.start() not in boxes:  # build the message only on failure: line_of() is O(file size)
+            raise GateError(f"checkbox outside a valid Markdown inventory row (line {line_of(box.start())}); it would silently drop coverage")
     require(len(ids) == len(set(ids)), "duplicate Markdown inventory IDs")
     require(all(x.startswith(prefix) for x in ids), "wrong ID type in inventory")
     require(bool(ids), "empty Markdown inventory is not passing coverage")
