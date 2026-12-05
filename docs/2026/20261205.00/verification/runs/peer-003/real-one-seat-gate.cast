@@ -1,0 +1,5 @@
+{"version": 2, "width": 100, "height": 35, "timestamp": 1796496896, "title": "Actual noninteractive CLI execution"}
+[0.061819, "o", "{\n"]
+[0.061908, "o", "  \"status\": \"blocked\",\n"]
+[0.06192, "o", "  \"reason\": \"complete-flywheel: independent same-harness and cross-harness runs required\"\n"]
+[0.061927, "o", "}\n"]

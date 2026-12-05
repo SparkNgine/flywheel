@@ -1,0 +1,13 @@
+{"version": 2, "width": 100, "height": 35, "timestamp": 1796496692, "title": "Actual noninteractive CLI execution"}
+[0.031186, "o", "usage: flywheel.py [-h] [--version] {init,snapshot,gate} ...\n"]
+[0.031267, "o", "\n"]
+[0.031277, "o", "Flywheel's dependency-free, fail-closed evidence metadata gate. This validates\n"]
+[0.031284, "o", "supplied records. It does not execute product tests, authenticate people,\n"]
+[0.031289, "o", "issue credentials, or authorize any external/production operation.\n"]
+[0.031294, "o", "\n"]
+[0.031299, "o", "positional arguments:\n"]
+[0.031304, "o", "  {init,snapshot,gate}\n"]
+[0.031308, "o", "\n"]
+[0.031312, "o", "options:\n"]
+[0.031316, "o", "  -h, --help            show this help message and exit\n"]
+[0.03132, "o", "  --version             show program's version number and exit\n"]

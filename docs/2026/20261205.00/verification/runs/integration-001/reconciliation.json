@@ -1,0 +1,11 @@
+{
+  "recorded_native_exit": 1,
+  "expected_missing_cross_harness_rejection": true,
+  "retained_artifact_digests_checked": 14,
+  "actual_gate_output": {
+    "status": "blocked",
+    "reason": "complete-flywheel: independent same-harness and cross-harness runs required"
+  },
+  "overall_status": "blocked",
+  "no_push_publication_or_deployment": true
+}

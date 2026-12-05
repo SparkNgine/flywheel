@@ -1,0 +1,19 @@
+{
+  "skill": "skills/flywheel-verify/SKILL.md",
+  "sha256": "24cf99acf2bfe6336cc363bf18b9e2c5a07229079c786f4652addb5169dbbc8d",
+  "upstream_quick_validator": {
+    "status": "blocked",
+    "reason": "Optional validator requires PyYAML, not installed. No dependency installation attempted."
+  },
+  "stdlib_literal_frontmatter_check": {
+    "status": "pass",
+    "checks": [
+      "exact two-scalar YAML envelope",
+      "required name and description",
+      "lowercase hyphen name and length",
+      "description bounds and angle-bracket exclusion"
+    ],
+    "scope": "This skill uses only these two literal scalar fields. Not a general YAML parser or behavioral proof."
+  },
+  "behavioral_verification": "Covered separately by qualified peer consuming the actual skill and repository recipe; cross-harness execution remains blocked."
+}

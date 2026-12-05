@@ -1,0 +1,125 @@
+{
+  "controls": [
+    {
+      "id": "LEARN-GIT-PATH",
+      "known_bad_rejected": true,
+      "control": "ordinary init succeeded with exact effect readback"
+    },
+    {
+      "id": "LEARN-DANGLING-SYMLINK",
+      "known_bad_rejected": true,
+      "control": "ordinary source snapshots succeeded; tracked deletion changed hash"
+    },
+    {
+      "id": "missing cross harness",
+      "known_bad_rejected": true,
+      "reason": "cross-harness"
+    },
+    {
+      "id": "author-as-verifier",
+      "known_bad_rejected": true,
+      "reason": "non-author"
+    },
+    {
+      "id": "shared author context",
+      "known_bad_rejected": true,
+      "reason": "non-author context"
+    },
+    {
+      "id": "missing capability",
+      "known_bad_rejected": true,
+      "reason": "lacks required capability"
+    },
+    {
+      "id": "zero native count",
+      "known_bad_rejected": true,
+      "reason": "executed checks"
+    },
+    {
+      "id": "native failure",
+      "known_bad_rejected": true,
+      "reason": "native execution failed"
+    },
+    {
+      "id": "required blocked verdict",
+      "known_bad_rejected": true,
+      "reason": "not passing"
+    },
+    {
+      "id": "stale run candidate",
+      "known_bad_rejected": true,
+      "reason": "stale run identity"
+    },
+    {
+      "id": "stale recipe",
+      "known_bad_rejected": true,
+      "reason": "stale recipe"
+    },
+    {
+      "id": "stale environment",
+      "known_bad_rejected": true,
+      "reason": "environment mismatch"
+    },
+    {
+      "id": "missing recording",
+      "known_bad_rejected": true,
+      "reason": "recording"
+    },
+    {
+      "id": "missing effect readback",
+      "known_bad_rejected": true,
+      "reason": "effects/cleanup"
+    },
+    {
+      "id": "missing cleanup artifact",
+      "known_bad_rejected": true,
+      "reason": "effects/cleanup"
+    },
+    {
+      "id": "missing action log",
+      "known_bad_rejected": true,
+      "reason": "actions/native"
+    },
+    {
+      "id": "missing native report",
+      "known_bad_rejected": true,
+      "reason": "actions/native"
+    },
+    {
+      "id": "missing sensitivity",
+      "known_bad_rejected": true,
+      "reason": "defect rejection"
+    },
+    {
+      "id": "missing outside review",
+      "known_bad_rejected": true,
+      "reason": "outside_review"
+    },
+    {
+      "id": "missing distinct final verdict",
+      "known_bad_rejected": true,
+      "reason": "final_verification"
+    },
+    {
+      "id": "unresolved blocking finding",
+      "known_bad_rejected": true,
+      "reason": "unresolved blocking"
+    },
+    {
+      "id": "escaping artifact",
+      "known_bad_rejected": true,
+      "reason": "inside repository"
+    },
+    {
+      "id": "LEARN-INVENTORY-FORMAT",
+      "known_bad_rejected": true,
+      "reason": "malformed Markdown inventory row"
+    },
+    {
+      "id": "LEARN-EVIDENCE-PRIVACY",
+      "known_bad_rejected": true,
+      "scope": "Actual checker command on owned synthetic .txt/.cast fixtures, then sanitized controls; no sensitive value captured in evidence."
+    }
+  ],
+  "all_observed_controls_reject_for_intended_reason": true
+}

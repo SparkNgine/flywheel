@@ -1,0 +1,6 @@
+test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.232s
+
+OK

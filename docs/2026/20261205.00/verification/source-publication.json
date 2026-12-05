@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_type": "source-publication-authorization",
+  "authorized_at": "2026-12-05T11:02:37.964657-08:00",
+  "authority": "Explicit project-owner request to check the existing Flywheel work into GitHub.",
+  "repository": "SparkNgine/flywheel",
+  "branch": "20261205.00",
+  "scope": [
+    "local commit",
+    "push new working branch"
+  ],
+  "not_authorized": [
+    "merge to main",
+    "release tag/publication",
+    "production deployment",
+    "credential changes or installation"
+  ],
+  "previous_tested_head": "0edcc4aadd1e5923546e5a17f83a0e2acccf1408",
+  "verified_source_sha256": "0a464f39789deb10e89a50c7ae95763c3261a9b8f51d8242ba61c98587e82e6e",
+  "accepted_plan_sha256": "351e90f4829ffcbb5e236b48502e36f2984fb83008de71272e8835d4ee9f4675",
+  "integrated_verification": "blocked: independent cross-harness execution unavailable",
+  "identity_note": "Existing verification records deliberately retain the actual pre-commit HEAD and source digest. Later commits must not relabel that original execution as if their commit hashes were tested.",
+  "status": "authorized-for-source-only-publication"
+}

@@ -1,0 +1,8 @@
+{"version": 2, "width": 100, "height": 35, "timestamp": 1796496190, "title": "Actual noninteractive CLI execution"}
+[0.038093, "o", "{\n"]
+[0.038165, "o", "  \"pass\": true,\n"]
+[0.038177, "o", "  \"source_hashes_checked\": 60,\n"]
+[0.038184, "o", "  \"authored_markdown_checked\": 23,\n"]
+[0.03819, "o", "  \"errors\": [],\n"]
+[0.038194, "o", "  \"scope\": \"local links, dates, JSON syntax, narrow public-safety patterns and pinned-source integrity only\"\n"]
+[0.038201, "o", "}\n"]

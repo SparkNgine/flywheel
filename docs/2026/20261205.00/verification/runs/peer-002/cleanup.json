@@ -1,0 +1,35 @@
+{
+  "owned_fixture_root_removed": true,
+  "no_global_services_or_installs": true,
+  "no_external_actions": true,
+  "proof_readback": {
+    "nonzero-command.cast": {
+      "bytes": 171,
+      "sha256": "acf8ed6ba8f96325cbd1e5865535e750dbe18fd6c290d27560c133a329bf5d44"
+    },
+    "effect-readback.json": {
+      "bytes": 3410,
+      "sha256": "473b206c7da1027cca56757814d4e5c12f74bbc5ed5846becad4afecebe53487"
+    },
+    "identity.json": {
+      "bytes": 1213,
+      "sha256": "531a623c75d05d1e13b95396ab8f1080d06c9a63a6ca373bd93c7609c2d93ae6"
+    },
+    "sensitivity.json": {
+      "bytes": 2878,
+      "sha256": "eb35b6386d474fbef21d9b31199232bc383e76a4376f6e65ea854415537e30ad"
+    },
+    "consumer.cast": {
+      "bytes": 45843,
+      "sha256": "79688ab77d8ef0afd25edaca9a55cd4f36cb95a97648ca8c9189376122f10df3"
+    },
+    "action-log.json": {
+      "bytes": 38968,
+      "sha256": "905de93d49ac03a19a5a9ccce556939aa9583bd7cf57cf9e8dcea66a5b2fbdb0"
+    },
+    "help-command.cast": {
+      "bytes": 823,
+      "sha256": "5ae81439d22c5939ddb3bc4fdb1eb6d1337e3f55b8142740a49da5ac1d0ba398"
+    }
+  }
+}

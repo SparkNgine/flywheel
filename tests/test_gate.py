@@ -1,0 +1,193 @@
+"""Independent-contract mutations of the evidence validator, not product proofs."""
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from fixture import flywheel, setup_fixture, write_json
+
+
+class GateTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.repo = Path(self.temp.name)
+        self.plan, self.receipt, self.plan_path, self.receipt_path = setup_fixture(self.repo)
+
+    def validate(self):
+        write_json(self.receipt_path, self.receipt)
+        return flywheel.validate(self.repo, self.plan_path, self.receipt_path)
+
+    def rejected(self, mutation, message):
+        mutation()
+        with self.assertRaisesRegex(flywheel.GateError, message):
+            self.validate()
+
+    def test_consistent_independent_records_are_accepted_as_metadata_only(self):
+        result = self.validate()
+        self.assertEqual((result["status"], result["required_scenarios"]), ("pass", 1))
+        self.assertIn("metadata integrity only", result["scope"])
+
+    def test_missing_cross_harness_cannot_pass(self):
+        self.rejected(lambda: self.receipt["runs"].pop(), "cross-harness")
+
+    def test_renamed_builder_context_is_not_independent(self):
+        self.rejected(lambda: self.receipt["executors"][0].update(context_id="build-context"), "non-author context")
+
+    def test_builder_identity_cannot_verify(self):
+        self.rejected(lambda: self.receipt["executors"][0].update(id="builder"), "non-author")
+
+    def test_zero_boolean_missing_or_failed_counts_cannot_pass(self):
+        for value in (0, -1, True, None):
+            with self.subTest(count=value):
+                self.receipt["runs"][0]["test_count"] = value
+                with self.assertRaisesRegex(flywheel.GateError, "executed checks"):
+                    self.validate()
+
+    def test_required_skip_or_block_never_becomes_green(self):
+        for value in ("blocked", "fail", "not-run", "inconclusive", "skipped"):
+            with self.subTest(verdict=value):
+                self.receipt["runs"][0]["verdict"] = value
+                with self.assertRaisesRegex(flywheel.GateError, "not passing"):
+                    self.validate()
+
+    def test_changed_source_invalidates_evidence(self):
+        self.rejected(lambda: (self.repo / "source.txt").write_text("changed\n"), "source identity is stale")
+
+    def test_untracked_source_participates_in_snapshot(self):
+        self.rejected(lambda: (self.repo / "new-module.py").write_text("print('new')\n"), "source identity is stale")
+
+    def test_deleted_tracked_source_participates_in_snapshot(self):
+        self.rejected(lambda: (self.repo / "source.txt").unlink(), "source identity is stale")
+
+    def test_changed_plan_is_not_prior_acceptance(self):
+        changed = copy.deepcopy(self.plan)
+        changed["scenarios"][0]["oracle"] = "weakened"
+        write_json(self.plan_path, changed)
+        with self.assertRaisesRegex(flywheel.GateError, "plan identity is stale"):
+            self.validate()
+
+    def test_dossier_additions_do_not_create_circular_source_hash(self):
+        (self.plan_path.parent / "extra-evidence.txt").write_text("extra append-only evidence\n")
+        self.assertEqual(self.validate()["status"], "pass")
+
+    def test_all_artifact_kinds_are_required(self):
+        original = copy.deepcopy(self.receipt)
+        for kind in ("action-log", "native-report", "effect-readback", "cleanup", "recording"):
+            with self.subTest(kind=kind):
+                self.receipt = copy.deepcopy(original)
+                self.receipt["runs"][0]["evidence"] = [r for r in self.receipt["runs"][0]["evidence"] if r["kind"] != kind]
+                with self.assertRaisesRegex(flywheel.GateError, "missing"):
+                    self.validate()
+
+    def test_tampered_and_missing_artifacts_reject(self):
+        path = self.repo / self.receipt["runs"][0]["evidence"][0]["path"]
+        path.write_text("tampered\n")
+        with self.assertRaisesRegex(flywheel.GateError, "digest mismatch"):
+            self.validate()
+        path.unlink()
+        with self.assertRaisesRegex(flywheel.GateError, "missing artifact"):
+            self.validate()
+
+    def test_record_paths_cannot_escape(self):
+        self.rejected(lambda: self.receipt["runs"][0]["evidence"][0].update(path="../outside.txt"), "inside repository")
+
+    def test_record_symlinks_cannot_escape(self):
+        with tempfile.TemporaryDirectory() as outside:
+            target = Path(outside) / "proof.txt"
+            target.write_text("outside")
+            link = self.plan_path.parent / "link.txt"
+            link.symlink_to(target)
+            self.receipt["runs"][0]["evidence"][0]["path"] = str(link.relative_to(self.repo))
+            with self.assertRaisesRegex(flywheel.GateError, "symlink escapes"):
+                self.validate()
+
+    def test_learned_checks_require_known_bad_rejection(self):
+        self.rejected(lambda: self.receipt["runs"][0]["sensitivity"].update(known_bad_rejected=False), "defect rejection")
+
+    def test_stale_environment_or_recipe_reject(self):
+        self.receipt["runs"][0]["environment"] = {"kind": "production"}
+        with self.assertRaisesRegex(flywheel.GateError, "environment mismatch"):
+            self.validate()
+        self.receipt["runs"][0]["environment"] = self.plan["scenarios"][0]["environment"]
+        self.receipt["runs"][0]["recipe_sha256"] = "0" * 64
+        with self.assertRaisesRegex(flywheel.GateError, "stale recipe"):
+            self.validate()
+
+    def test_review_and_final_verification_are_distinct_required_records(self):
+        original = copy.deepcopy(self.receipt)
+        for duty in ("outside_review", "final_verification"):
+            with self.subTest(duty=duty):
+                self.receipt = copy.deepcopy(original)
+                self.receipt.pop(duty)
+                with self.assertRaisesRegex(flywheel.GateError, "non-author missing"):
+                    self.validate()
+
+    def test_unresolved_blocking_finding_rejects(self):
+        self.rejected(lambda: self.receipt["findings"].append({"id": "BUG-1", "blocking": True, "disposition": "open"}), "unresolved blocking")
+
+    def test_production_requires_separate_human_approval(self):
+        self.validate()
+        with self.assertRaisesRegex(flywheel.GateError, "human.*approval"):
+            flywheel.validate(self.repo, self.plan_path, self.receipt_path, "production")
+
+    def test_production_record_binds_exact_artifact_plan_receipt_environment_actions(self):
+        self.validate()
+        approval = {"actor_type": "human", "actor_id": "human-release-owner", "decision": "approve", "candidate": self.plan["candidate"], "plan_sha256": flywheel.digest(self.plan_path.read_bytes()), "receipt_sha256": flywheel.digest(self.receipt_path.read_bytes()), "environment": "production-eu", "one_way_doors": [], "approved_at": self.receipt["runs"][0]["finished_at"]}
+        approval_path = self.plan_path.parent / "approval.json"
+        write_json(approval_path, approval)
+        self.assertEqual(flywheel.validate(self.repo, self.plan_path, self.receipt_path, "production", approval_path)["status"], "pass")
+        for key, bad in (("actor_type", "agent"), ("actor_id", "peer"), ("candidate", {}), ("receipt_sha256", "0" * 64), ("environment", "other"), ("one_way_doors", [{"id": "new-action"}])):
+            with self.subTest(key=key):
+                changed = {**approval, key: bad}
+                write_json(approval_path, changed)
+                with self.assertRaises(flywheel.GateError):
+                    flywheel.validate(self.repo, self.plan_path, self.receipt_path, "production", approval_path)
+
+    def test_missing_feature_mapping_and_optionalization_reject(self):
+        for field, bad in (("feature_ids", []), ("check_ids", []), ("required", False)):
+            with self.subTest(field=field):
+                changed = copy.deepcopy(self.plan)
+                changed["scenarios"][0][field] = bad
+                write_json(self.plan_path, changed)
+                self.receipt["plan_sha256"] = flywheel.digest(self.plan_path.read_bytes())
+                with self.assertRaisesRegex(flywheel.GateError, "entire feature/check inventory"):
+                    self.validate()
+
+    def test_duplicate_json_keys_are_rejected(self):
+        self.receipt_path.write_text('{"schema_version":1,"schema_version":1}')
+        with self.assertRaisesRegex(flywheel.GateError, "duplicate JSON key"):
+            flywheel.validate(self.repo, self.plan_path, self.receipt_path)
+
+    def test_malformed_inventory_row_cannot_silently_drop_required_coverage(self):
+        path = self.repo / "features.md"
+        path.write_text(path.read_text() + "- [ ] FEAT-lowercase: Previously ignored required behavior.\n")
+        changed = copy.deepcopy(self.plan)
+        changed["features"]["sha256"] = flywheel.digest(path.read_bytes())
+        changed["candidate"].update(flywheel.snapshot(self.repo))
+        write_json(self.plan_path, changed)
+        self.receipt["candidate"] = changed["candidate"]
+        self.receipt["plan_sha256"] = flywheel.digest(self.plan_path.read_bytes())
+        for run in self.receipt["runs"]:
+            run["candidate"] = changed["candidate"]
+            run["plan_sha256"] = self.receipt["plan_sha256"]
+        for duty in ("outside_review", "final_verification"):
+            self.receipt[duty]["candidate"] = changed["candidate"]
+            self.receipt[duty]["plan_sha256"] = self.receipt["plan_sha256"]
+        with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
+            self.validate()
+
+    def test_missing_capability_is_not_qualified_execution(self):
+        self.rejected(lambda: self.receipt["executors"][0].update(capabilities=["unrelated"]), "lacks required capability")
+
+    def test_payment_plan_without_sandbox_is_rejected(self):
+        changed = copy.deepcopy(self.plan)
+        changed["one_way_doors"] = [{"id": "PAY-1", "kind": "payment", "scope": "synthetic test account only", "scenario_ids": ["cli"]}]
+        write_json(self.plan_path, changed)
+        self.receipt["plan_sha256"] = flywheel.digest(self.plan_path.read_bytes())
+        with self.assertRaisesRegex(flywheel.GateError, "sandbox/test-mode"):
+            self.validate()
+
+
+if __name__ == "__main__":
+    unittest.main()

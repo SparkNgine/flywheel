@@ -1,0 +1,1247 @@
+{
+  "started_at": "2026-12-05T18:51:28.974108+00:00",
+  "actions": [
+    {
+      "label": "doctor/candidate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"0edcc4aadd1e5923546e5a17f83a0e2acccf1408\",\n  \"source_sha256\": \"0a464f39789deb10e89a50c7ae95763c3261a9b8f51d8242ba61c98587e82e6e\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "help/version",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "usage: flywheel.py [-h] [--version] {init,snapshot,gate} ...\n\nFlywheel's dependency-free, fail-closed evidence metadata gate. This validates\nsupplied records. It does not execute product tests, authenticate people,\nissue credentials, or authorize any external/production operation.\n\npositional arguments:\n  {init,snapshot,gate}\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n",
+      "stderr": ""
+    },
+    {
+      "label": "help/version",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "0.1.0\n",
+      "stderr": ""
+    },
+    {
+      "label": "help/version",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "init",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "usage: flywheel.py init [-h] [--repo REPO]\n\noptions:\n  -h, --help   show this help message and exit\n  --repo REPO\n",
+      "stderr": ""
+    },
+    {
+      "label": "help/version",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "usage: flywheel.py snapshot [-h] [--repo REPO]\n\noptions:\n  -h, --help   show this help message and exit\n  --repo REPO\n",
+      "stderr": ""
+    },
+    {
+      "label": "help/version",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "usage: flywheel.py gate [-h] [--repo REPO] --plan PLAN --receipt RECEIPT\n                        [--stage {verification,production}]\n                        [--approval APPROVAL]\n\noptions:\n  -h, --help            show this help message and exit\n  --repo REPO\n  --plan PLAN           repository-relative accepted plan\n  --receipt RECEIPT     repository-relative final receipt\n  --stage {verification,production}\n  --approval APPROVAL   repository-relative human approval record\n",
+      "stderr": ""
+    },
+    {
+      "label": "invalid-command",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "unknown"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "usage: flywheel.py [-h] [--version] {init,snapshot,gate} ...\nflywheel.py: error: argument command: invalid choice: 'unknown' (choose from init, snapshot, gate)\n"
+    },
+    {
+      "label": "init",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "init",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"initialized-not-qualified\",\n  \"files\": [\n    \"ENGINEERING_OVERLORD.md\",\n    \"docs/testing/FEATURES.md\",\n    \"docs/testing/CHECKLIST.md\",\n    \".agents/skills/flywheel-verify/SKILL.md\"\n  ],\n  \"next\": \"Load ENGINEERING_OVERLORD.md in native instructions; replace template inventories, qualify recipes/runners, and wire protected CI. No tests or production actions were run.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "init",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "init",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"init refuses to overwrite existing files; reconcile adoption manually\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "init",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "init",
+        "--repo",
+        "<owned-fixture>/conflict"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"init refuses to overwrite existing files; reconcile adoption manually\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "init",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "init",
+        "--repo",
+        "<owned-fixture>/git-link"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"git internals are not evidence or initialization targets\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"be86785a125f27402741335c9c2a15e863bdfa9b\",\n  \"source_sha256\": \"a9421fa012ff0b5796a4ad88ba8b6208651f5a3dc039ffa093ee0c200b915808\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"be86785a125f27402741335c9c2a15e863bdfa9b\",\n  \"source_sha256\": \"a9421fa012ff0b5796a4ad88ba8b6208651f5a3dc039ffa093ee0c200b915808\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"be86785a125f27402741335c9c2a15e863bdfa9b\",\n  \"source_sha256\": \"a9421fa012ff0b5796a4ad88ba8b6208651f5a3dc039ffa093ee0c200b915808\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"be86785a125f27402741335c9c2a15e863bdfa9b\",\n  \"source_sha256\": \"a9421fa012ff0b5796a4ad88ba8b6208651f5a3dc039ffa093ee0c200b915808\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"be86785a125f27402741335c9c2a15e863bdfa9b\",\n  \"source_sha256\": \"5b2e1e2bd0101c1026cdacb3ddbeabcbd1d29f7f5998dd53246bd1d1a6fbf34f\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"be86785a125f27402741335c9c2a15e863bdfa9b\",\n  \"source_sha256\": \"578ba9c9187646335816ec837944d5cb5b8e10e5f583bebf720af22f7ec816da\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"be86785a125f27402741335c9c2a15e863bdfa9b\",\n  \"source_sha256\": \"423afee9c3f51d52fec31d76e254af5633e35db5e7fb47c9ab1e9147803892e3\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"be86785a125f27402741335c9c2a15e863bdfa9b\",\n  \"source_sha256\": \"bbdc5bb423cfa0ba261e42b3d0c16d427c57a6d199ee030e236bb3a4f0c809c9\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"source symlinks need an explicit project adapter: sentinel.txt\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"source symlinks need an explicit project adapter: sentinel.txt\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"source symlinks need an explicit project adapter: sentinel.txt\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"be86785a125f27402741335c9c2a15e863bdfa9b\",\n  \"source_sha256\": \"a9421fa012ff0b5796a4ad88ba8b6208651f5a3dc039ffa093ee0c200b915808\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/init"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"be86785a125f27402741335c9c2a15e863bdfa9b\",\n  \"source_sha256\": \"a9421fa012ff0b5796a4ad88ba8b6208651f5a3dc039ffa093ee0c200b915808\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"pass\",\n  \"stage\": \"verification\",\n  \"required_scenarios\": 1,\n  \"feature_count\": 1,\n  \"check_count\": 1,\n  \"candidate\": {\n    \"revision\": \"481d0047db2adb4755d80ec789f77c5991012ed5\",\n    \"source_sha256\": \"399a45e168ed382cf14c6716cbbac985bb68eab2c12db138ac6e125552861989\",\n    \"build_id\": \"controlled-fixture\"\n  },\n  \"scope\": \"metadata integrity only; authenticated execution/approval provenance is enforced by trusted CI\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: independent same-harness and cross-harness runs required\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"executor must be a unique non-author\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"executor requires a separate non-author context\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: executor lacks required capability\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: zero/unknown executed checks\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: native execution failed or missing\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: required/final run is not passing; retain old failures as prior attempts\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: stale run identity\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: stale recipe identity\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: environment mismatch\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: missing actual visual/terminal recording\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: missing actions/native report/effects/cleanup evidence\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: missing actions/native report/effects/cleanup evidence\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: missing actions/native report/effects/cleanup evidence\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: missing actions/native report/effects/cleanup evidence\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"cli: intended defect rejection not demonstrated\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"outside_review: qualified non-author missing\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"final_verification: qualified non-author missing\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"unresolved blocking finding\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"path must stay inside repository\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"entire feature/check inventory must map to required scenarios\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"entire feature/check inventory must map to required scenarios\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"entire feature/check inventory must map to required scenarios\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"candidate source identity is stale\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"artifact digest mismatch: docs/2026/20261205.00/action-log.txt\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"missing artifact: docs/2026/20261205.00/effect-readback.txt\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"receipt plan identity is stale\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"481d0047db2adb4755d80ec789f77c5991012ed5\",\n  \"source_sha256\": \"7024b2af0fe6689fea05a6a8589915f7407ac40b296c3eca5d820e3e499fe3d7\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"malformed Markdown inventory row; every checkbox needs a valid stable ID and description\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"481d0047db2adb4755d80ec789f77c5991012ed5\",\n  \"source_sha256\": \"9e00324700a8b154dd12b3af5f427b7c2a6c5e381b2d423939efa076a08763b2\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"duplicate Markdown inventory IDs\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "snapshot",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "snapshot",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"revision\": \"481d0047db2adb4755d80ec789f77c5991012ed5\",\n  \"source_sha256\": \"a87a5d9731cbbe20f554ca1273847f1592ec6bdad336bd3a5bae7dca28d0328d\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"empty artifact: features.md\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"payments require observed sandbox/test-mode environment\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "production",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"human exact-artifact production approval is missing\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "production",
+        "--approval",
+        "docs/2026/20261205.00/approval.json",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"pass\",\n  \"stage\": \"production\",\n  \"required_scenarios\": 1,\n  \"feature_count\": 1,\n  \"check_count\": 1,\n  \"candidate\": {\n    \"revision\": \"481d0047db2adb4755d80ec789f77c5991012ed5\",\n    \"source_sha256\": \"399a45e168ed382cf14c6716cbbac985bb68eab2c12db138ac6e125552861989\",\n    \"build_id\": \"controlled-fixture\"\n  },\n  \"scope\": \"metadata integrity only; authenticated execution/approval provenance is enforced by trusted CI\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "production",
+        "--approval",
+        "docs/2026/20261205.00/approval.json",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"production approval must identify a human\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "production",
+        "--approval",
+        "docs/2026/20261205.00/approval.json",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"an agent cannot impersonate human approval\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "production",
+        "--approval",
+        "docs/2026/20261205.00/approval.json",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"production approval is absent/stale\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "production",
+        "--approval",
+        "docs/2026/20261205.00/approval.json",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"approval does not bind the final plan/receipt\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "production",
+        "--approval",
+        "docs/2026/20261205.00/approval.json",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"approval does not bind the final plan/receipt\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "production",
+        "--approval",
+        "docs/2026/20261205.00/approval.json",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"approval production environment mismatch\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "production",
+        "--approval",
+        "docs/2026/20261205.00/approval.json",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"status\": \"blocked\",\n  \"reason\": \"approval does not bind the exact one-way actions/scopes\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "gate",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "gate",
+        "--plan",
+        "docs/2026/20261205.00/plan.json",
+        "--receipt",
+        "docs/2026/20261205.00/receipt.json",
+        "--stage",
+        "verification",
+        "--repo",
+        "<owned-fixture>/synthetic-gate"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"pass\",\n  \"stage\": \"verification\",\n  \"required_scenarios\": 1,\n  \"feature_count\": 1,\n  \"check_count\": 1,\n  \"candidate\": {\n    \"revision\": \"481d0047db2adb4755d80ec789f77c5991012ed5\",\n    \"source_sha256\": \"399a45e168ed382cf14c6716cbbac985bb68eab2c12db138ac6e125552861989\",\n    \"build_id\": \"controlled-fixture\"\n  },\n  \"scope\": \"metadata integrity only; authenticated execution/approval provenance is enforced by trusted CI\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "privacy/known-bad-.txt",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<owned-fixture>/privacy-checker/scripts/check_repository.py"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"pass\": false,\n  \"source_hashes_checked\": 0,\n  \"authored_markdown_checked\": 0,\n  \"errors\": [\n    \"private-path/credential pattern: retained-native-evidence.txt\"\n  ],\n  \"scope\": \"local links, dates, JSON syntax, narrow public-safety patterns and pinned-source integrity only\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "privacy/restored-control-.txt",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<owned-fixture>/privacy-checker/scripts/check_repository.py"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"pass\": true,\n  \"source_hashes_checked\": 0,\n  \"authored_markdown_checked\": 0,\n  \"errors\": [],\n  \"scope\": \"local links, dates, JSON syntax, narrow public-safety patterns and pinned-source integrity only\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "privacy/known-bad-.cast",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<owned-fixture>/privacy-checker/scripts/check_repository.py"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"pass\": false,\n  \"source_hashes_checked\": 0,\n  \"authored_markdown_checked\": 0,\n  \"errors\": [\n    \"private-path/credential pattern: retained-native-evidence.cast\"\n  ],\n  \"scope\": \"local links, dates, JSON syntax, narrow public-safety patterns and pinned-source integrity only\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "privacy/restored-control-.cast",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<owned-fixture>/privacy-checker/scripts/check_repository.py"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"pass\": true,\n  \"source_hashes_checked\": 0,\n  \"authored_markdown_checked\": 0,\n  \"errors\": [],\n  \"scope\": \"local links, dates, JSON syntax, narrow public-safety patterns and pinned-source integrity only\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "record/actual-help",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/record_terminal.py",
+        "--output",
+        "docs/2026/20261205.00/verification/runs/peer-003/help-command.cast",
+        "--",
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/flywheel.py",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "usage: flywheel.py [-h] [--version] {init,snapshot,gate} ...\n\nFlywheel's dependency-free, fail-closed evidence metadata gate. This validates\nsupplied records. It does not execute product tests, authenticate people,\nissue credentials, or authorize any external/production operation.\n\npositional arguments:\n  {init,snapshot,gate}\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n",
+      "stderr": ""
+    },
+    {
+      "label": "record/actual-nonzero",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/record_terminal.py",
+        "--output",
+        "docs/2026/20261205.00/verification/runs/peer-003/nonzero-command.cast",
+        "--",
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-c",
+        "print('actual independent nonzero output'); raise SystemExit(7)"
+      ],
+      "exit": 7,
+      "stdout": "actual independent nonzero output\n",
+      "stderr": ""
+    },
+    {
+      "label": "record/refuse-overwrite",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "<checkout>/scripts/record_terminal.py",
+        "--output",
+        "docs/2026/20261205.00/verification/runs/peer-003/nonzero-command.cast",
+        "--",
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-c",
+        "print('actual independent nonzero output'); raise SystemExit(7)"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "recording failed: FileExistsError\n"
+    }
+  ]
+}

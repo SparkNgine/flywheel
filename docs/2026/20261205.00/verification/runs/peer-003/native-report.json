@@ -1,0 +1,33 @@
+{
+  "scope": "Real local peer execution only. Synthetic gate records are validator adversarial inputs, not executed remote seats.",
+  "executed": 125,
+  "consumer_assertions": 90,
+  "consumer_passed": 90,
+  "consumer_failed": 0,
+  "native_self_tests": {
+    "scope": "Flywheel implementation self-tests only",
+    "selected": 35,
+    "executed": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pass": true
+  },
+  "additional_sensitivity_assertions_not_in_product_count": 2,
+  "consumer_command_count": 76,
+  "pass": true,
+  "underlying_reports": [
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/consumer-report.json",
+      "sha256": "40d8e9198cbbb33a4f18511fc4ecb6d870a522a9ca1d58c7cfaa39022e6a2b82"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/quality.json",
+      "sha256": "23870b8652b34ac90e49378ff292a6c8fb792a3495b79d3ce68b5c6d98db531a"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/zero-run-sensitivity.json",
+      "sha256": "7f9f82fdb988e194d03fd3ae3c968ecf6112b0e10f5ab55642c4d68d04501f4e"
+    }
+  ]
+}

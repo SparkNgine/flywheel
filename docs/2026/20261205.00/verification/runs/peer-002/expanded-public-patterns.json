@@ -1,0 +1,8 @@
+{
+  "scope": "Expanded public-evidence pattern check; filenames only, no secret/path values",
+  "files_checked": 80,
+  "flagged_files": [
+    "docs/2026/20261205.00/verification/runs/author-sensitivity-002/known-bad.txt"
+  ],
+  "pass": false
+}

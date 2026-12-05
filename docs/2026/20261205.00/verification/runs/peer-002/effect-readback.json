@@ -1,0 +1,55 @@
+[
+  {
+    "fixture": "initialized repository",
+    "files": {
+      "ENGINEERING_OVERLORD.md": "b59beac05d32934e597094a7299fefc113188f1282046eb0f261332c31f3dc17",
+      "sentinel.txt": "349d4e5311709f6965dc61f7f9cdc65a4278d87d095475154a64d2576fd2d856",
+      "docs/testing/CHECKLIST.md": "8f0e087c9d975e795b15e10c2c9824eb7bb4ca4c1e21e27068d3afad621d34e8",
+      "docs/testing/FEATURES.md": "c9a7fa7ce5c74619237e903a167fb5e5618aedbe907869d9bbf2f3446d8e6302",
+      ".agents/skills/flywheel-verify/SKILL.md": "24cf99acf2bfe6336cc363bf18b9e2c5a07229079c786f4652addb5169dbbc8d"
+    },
+    "copied_policy_loaded_at_actual_path": "ENGINEERING_OVERLORD.md",
+    "copied_skill_loaded_at_actual_path": ".agents/skills/flywheel-verify/SKILL.md"
+  },
+  {
+    "fixture": "snapshot repository",
+    "restored": {
+      "revision": "d5cb527cb2d2e239dae8df70e7cc1adc406efbb1",
+      "source_sha256": "a9421fa012ff0b5796a4ad88ba8b6208651f5a3dc039ffa093ee0c200b915808"
+    },
+    "baseline": {
+      "revision": "d5cb527cb2d2e239dae8df70e7cc1adc406efbb1",
+      "source_sha256": "a9421fa012ff0b5796a4ad88ba8b6208651f5a3dc039ffa093ee0c200b915808"
+    },
+    "restored_sentinel_sha256": "349d4e5311709f6965dc61f7f9cdc65a4278d87d095475154a64d2576fd2d856"
+  },
+  {
+    "fixture": "synthetic gate",
+    "metadata_pass_scope": "consistency only; actors/native artifacts were explicitly invented validator inputs",
+    "restored_file_hashes": {
+      "recipe.md": "b959638b7cddb4e2b9697997d290ba6d8e8e5415607e24b00e8121ad5de6df01",
+      "source.txt": "cee852f5ae9c4a1424076326ddffaad5565c9b864caa5e5601f083a93be445a2",
+      ".gitignore": "7d8bf54db0e090506421e6057a4020f598538b9ecc134a87376e4596309634b8",
+      "checklist.md": "9737011d70a89aab26bf061b937c1e5a5421a3646be06b0de6e7dafa3699f19f",
+      "features.md": "046cdba291eddbb6ba2e9ea7ea1c9940567dcc8ce3b64fbae8d14a4d3e92b879",
+      "docs/2026/20261205.00/recording.txt": "a9956ae0159f3c15e62b50449c4e522214625c94cb3463d80d4fc96ce28e048f",
+      "docs/2026/20261205.00/review.txt": "612b9c98815f41a4d6c373747f8574a54f6b21233de163046a2865a3f2f5422a",
+      "docs/2026/20261205.00/cleanup.txt": "1f543b870b0b679cdfc56c0c00e6985d24ba22fb1d21513e0c84ff53f268e3f7",
+      "docs/2026/20261205.00/plan.json": "e8889772cc956e15e1ea6bee8306ec0d0165d33e9763f1a2488171afd3226006",
+      "docs/2026/20261205.00/effect-readback.txt": "c6a82a678de26f3f505868597bff50591c1c098c0a989066f22cae2fdb567653",
+      "docs/2026/20261205.00/scope.md": "4ceb3f3cc3dd93aa03ad279c80aa1dc9d96d669b2bd763d23c8af8a05c3ef199",
+      "docs/2026/20261205.00/sensitivity.txt": "8edda426d4ab17170e52cc23139e17a7bcaefe339ef821327c30838ac08e1a32",
+      "docs/2026/20261205.00/final.txt": "e89c3f76ab2f6007b358becb88732be85ebabbae4dbc3fc3d62aa781734a438c",
+      "docs/2026/20261205.00/native-report.txt": "3347a976ce72150e91ddc19e93c70e1b52b62cb351142d8c93b55af715f1253c",
+      "docs/2026/20261205.00/action-log.txt": "f8c261dbb2e380f8409d02eb204c59032f31f3598211605037bea2d97c2f4777",
+      "docs/2026/20261205.00/receipt.json": "2ce9bda8fb7bc33f58e55db3f26f652efd52241cf619a8cad5ff91f516f8cbe9"
+    }
+  },
+  {
+    "fixture": "recording helper",
+    "help_cast_sha256": "5ae81439d22c5939ddb3bc4fdb1eb6d1337e3f55b8142740a49da5ac1d0ba398",
+    "nonzero_cast_sha256": "acf8ed6ba8f96325cbd1e5865535e750dbe18fd6c290d27560c133a329bf5d44",
+    "actual_nonzero_exit": 7,
+    "overwrite_bytes_preserved": true
+  }
+]

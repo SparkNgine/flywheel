@@ -1,0 +1,764 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-12-05T18:20:46.481725+00:00",
+  "scope": "Selected publicly available verification, testing and review resources from seven identified repositories. Snapshots are research inputs, not installed runnable skills or exhaustive marketplace coverage.",
+  "sources": [
+    {
+      "repo": "cursor/plugins",
+      "commit": "a19705b938adff9da71d626b13e8c7901370f8ef",
+      "path": "pstack/skills/create-verification-skill/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/a19705b938adff9da71d626b13e8c7901370f8ef/pstack/skills/create-verification-skill/SKILL.md",
+      "sha256": "d353973547bf8ad8977eca645f4cd4feaed0d32f4b43d1448f906b0a76c4d694",
+      "bytes": 6533,
+      "local_path": "third_party/verification-sources/cursor--plugins/pstack/skills/create-verification-skill/SKILL.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "cursor/plugins",
+      "commit": "a19705b938adff9da71d626b13e8c7901370f8ef",
+      "path": "pstack/skills/maintain-verification-skill/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/a19705b938adff9da71d626b13e8c7901370f8ef/pstack/skills/maintain-verification-skill/SKILL.md",
+      "sha256": "515c0eaa054b3f6be1b1fb06f2c2f173c80fddb58bbcac57576f89c479bc68e8",
+      "bytes": 4922,
+      "local_path": "third_party/verification-sources/cursor--plugins/pstack/skills/maintain-verification-skill/SKILL.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "cursor/plugins",
+      "commit": "a19705b938adff9da71d626b13e8c7901370f8ef",
+      "path": "pstack/skills/create-formal-verification-skill/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/a19705b938adff9da71d626b13e8c7901370f8ef/pstack/skills/create-formal-verification-skill/SKILL.md",
+      "sha256": "30ef0ac27612ecd16fdc081112113221d673053cef3f8603db11932193861211",
+      "bytes": 5626,
+      "local_path": "third_party/verification-sources/cursor--plugins/pstack/skills/create-formal-verification-skill/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "cursor/plugins",
+      "commit": "a19705b938adff9da71d626b13e8c7901370f8ef",
+      "path": "pstack/skills/maintain-formal-verification-skill/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/a19705b938adff9da71d626b13e8c7901370f8ef/pstack/skills/maintain-formal-verification-skill/SKILL.md",
+      "sha256": "0c96f54293542d3818b68754562b338073958781a9684454611dca37592e2d2c",
+      "bytes": 7012,
+      "local_path": "third_party/verification-sources/cursor--plugins/pstack/skills/maintain-formal-verification-skill/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "cursor/plugins",
+      "commit": "a19705b938adff9da71d626b13e8c7901370f8ef",
+      "path": "pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/a19705b938adff9da71d626b13e8c7901370f8ef/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+      "bytes": 1408,
+      "local_path": "third_party/verification-sources/cursor--plugins/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "cursor/plugins",
+      "commit": "a19705b938adff9da71d626b13e8c7901370f8ef",
+      "path": "pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/a19705b938adff9da71d626b13e8c7901370f8ef/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "sha256": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1",
+      "bytes": 883,
+      "local_path": "third_party/verification-sources/cursor--plugins/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "cursor/plugins",
+      "commit": "a19705b938adff9da71d626b13e8c7901370f8ef",
+      "path": "pstack/skills/correct/SKILL.md",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/a19705b938adff9da71d626b13e8c7901370f8ef/pstack/skills/correct/SKILL.md",
+      "sha256": "e347045d00c967a0b831ef883cc6ac79d21329aa10b5968637df95de7febf0ba",
+      "bytes": 2478,
+      "local_path": "third_party/verification-sources/cursor--plugins/pstack/skills/correct/SKILL.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "cursor/plugins",
+      "commit": "a19705b938adff9da71d626b13e8c7901370f8ef",
+      "path": "pstack/LICENSE",
+      "url": "https://raw.githubusercontent.com/cursor/plugins/a19705b938adff9da71d626b13e8c7901370f8ef/pstack/LICENSE",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "bytes": 1067,
+      "local_path": "third_party/verification-sources/cursor--plugins/pstack/LICENSE",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "qa-only/SKILL.md",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/qa-only/SKILL.md",
+      "sha256": "ac4949654c3a0b178d7bae0d1c8dc11860a56ab18eed682773ba623d695fe8b0",
+      "bytes": 17306,
+      "local_path": "third_party/verification-sources/garrytan--gstack/qa-only/SKILL.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "qa/SKILL.md",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/qa/SKILL.md",
+      "sha256": "22864f33346c315c977a4cbaed7c46b0031f3227e28dbb02f5d355413f95a39b",
+      "bytes": 10059,
+      "local_path": "third_party/verification-sources/garrytan--gstack/qa/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "test-audit/SKILL.md",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/test-audit/SKILL.md",
+      "sha256": "d797c62a731eac764f8394aa31d0799a8016acdeadba98cc42e86492b0e3abb6",
+      "bytes": 14374,
+      "local_path": "third_party/verification-sources/garrytan--gstack/test-audit/SKILL.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "ios-qa/SKILL.md",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/ios-qa/SKILL.md",
+      "sha256": "8b32c00abe788f40649f5d56c9f4616c3bfdf24b57e553e5ea9e70cc4e047121",
+      "bytes": 17287,
+      "local_path": "third_party/verification-sources/garrytan--gstack/ios-qa/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/review/SKILL.md",
+      "sha256": "0dcdeae3b3c51d76f860bc4bf6d930bbe3882ecb6f35e3de3f81c27ac19083dd",
+      "bytes": 10081,
+      "local_path": "third_party/verification-sources/garrytan--gstack/review/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "ship/SKILL.md",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/ship/SKILL.md",
+      "sha256": "3cfbaef4e9a5292442cf0e6aa9a19e10dbdd120ac9d12c341c929b6d299525fc",
+      "bytes": 9975,
+      "local_path": "third_party/verification-sources/garrytan--gstack/ship/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/LICENSE",
+      "sha256": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c",
+      "bytes": 1066,
+      "local_path": "third_party/verification-sources/garrytan--gstack/LICENSE",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "NOTICE.md",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/NOTICE.md",
+      "sha256": "bba8c7645c1e64e95b4c5d7faae7ac7d8f04f8b30cad39c6fd633e267495d962",
+      "bytes": 11436,
+      "local_path": "third_party/verification-sources/garrytan--gstack/NOTICE.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/webapp-testing/SKILL.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md",
+      "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+      "bytes": 3913,
+      "local_path": "third_party/verification-sources/anthropics--skills/skills/webapp-testing/SKILL.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/webapp-testing/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/LICENSE.txt",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "bytes": 11345,
+      "local_path": "third_party/verification-sources/anthropics--skills/skills/webapp-testing/LICENSE.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": "plugins/code-review/commands/code-review.md",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/plugins/code-review/commands/code-review.md",
+      "sha256": "3f02ea6eed996590348264777b2e324859a6e2c0c5f7dd298617ea21deb3b1b2",
+      "bytes": 7329,
+      "local_path": "third_party/verification-sources/anthropics--claude-plugins-official/plugins/code-review/commands/code-review.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": "plugins/code-review/LICENSE",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/plugins/code-review/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "local_path": "third_party/verification-sources/anthropics--claude-plugins-official/plugins/code-review/LICENSE",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": "plugins/pr-review-toolkit/LICENSE",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/plugins/pr-review-toolkit/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "local_path": "third_party/verification-sources/anthropics--claude-plugins-official/plugins/pr-review-toolkit/LICENSE",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": "plugins/pr-review-toolkit/agents/code-reviewer.md",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/plugins/pr-review-toolkit/agents/code-reviewer.md",
+      "sha256": "019395c3ce457460115cc703e2f4a86fed4bbe560dc58355051c4d877155d366",
+      "bytes": 3635,
+      "local_path": "third_party/verification-sources/anthropics--claude-plugins-official/plugins/pr-review-toolkit/agents/code-reviewer.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": "plugins/pr-review-toolkit/agents/pr-test-analyzer.md",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/plugins/pr-review-toolkit/agents/pr-test-analyzer.md",
+      "sha256": "fcb1cde9ba7b21694b508766a8d6a79bc91bed9982f828f816210059934f46b4",
+      "bytes": 4560,
+      "local_path": "third_party/verification-sources/anthropics--claude-plugins-official/plugins/pr-review-toolkit/agents/pr-test-analyzer.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": "plugins/pr-review-toolkit/agents/silent-failure-hunter.md",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/plugins/pr-review-toolkit/agents/silent-failure-hunter.md",
+      "sha256": "fa9b0daec5a267e7e66435cc48b3328301fc9f70c3af259fe248881327a1babc",
+      "bytes": 7807,
+      "local_path": "third_party/verification-sources/anthropics--claude-plugins-official/plugins/pr-review-toolkit/agents/silent-failure-hunter.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": "plugins/pr-review-toolkit/agents/type-design-analyzer.md",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/plugins/pr-review-toolkit/agents/type-design-analyzer.md",
+      "sha256": "c1cf67843d3c4fd27ddf6b24aa92521414b16c01610e7f7e87212c7b8681198d",
+      "bytes": 4999,
+      "local_path": "third_party/verification-sources/anthropics--claude-plugins-official/plugins/pr-review-toolkit/agents/type-design-analyzer.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": "plugins/pr-review-toolkit/commands/review-pr.md",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/plugins/pr-review-toolkit/commands/review-pr.md",
+      "sha256": "5e70c17293a044e1bf9d092c80b5da8b4fd5802ebb07dc53993dec4ba7ce2fc4",
+      "bytes": 4997,
+      "local_path": "third_party/verification-sources/anthropics--claude-plugins-official/plugins/pr-review-toolkit/commands/review-pr.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/playwright/SKILL.md",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/SKILL.md",
+      "sha256": "0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8",
+      "bytes": 3771,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/playwright/SKILL.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/playwright/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/LICENSE.txt",
+      "sha256": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
+      "bytes": 11552,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/playwright/LICENSE.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/playwright/NOTICE.txt",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/NOTICE.txt",
+      "sha256": "417d5d3372914ecfd9fe102ac1d7dc2119253209f9718d6c222f616876c1904b",
+      "bytes": 403,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/playwright/NOTICE.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/playwright-interactive/SKILL.md",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/SKILL.md",
+      "sha256": "f6c1155d923e6ae3ccc12abfef2266f119f8e9546df2ddeee1f5eb369845a0a1",
+      "bytes": 31711,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/playwright-interactive/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/playwright-interactive/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/LICENSE.txt",
+      "sha256": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
+      "bytes": 11552,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/playwright-interactive/LICENSE.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/playwright-interactive/NOTICE.txt",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/NOTICE.txt",
+      "sha256": "7fe676d2e5359fb6aa0bdf5b0881b26e14c272dd36b04408366d4b0e26738322",
+      "bytes": 478,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/playwright-interactive/NOTICE.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/gh-fix-ci/SKILL.md",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci/SKILL.md",
+      "sha256": "7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26",
+      "bytes": 3651,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/gh-fix-ci/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/gh-fix-ci/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci/LICENSE.txt",
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+      "bytes": 10776,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/gh-fix-ci/LICENSE.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/screenshot/SKILL.md",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/SKILL.md",
+      "sha256": "081935a6a163277537d46365f49d6b4a3cb40b4748347e7e88759c5927fa8cf5",
+      "bytes": 7754,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/screenshot/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/screenshot/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/LICENSE.txt",
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+      "bytes": 10776,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/screenshot/LICENSE.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/security-best-practices/SKILL.md",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/SKILL.md",
+      "sha256": "7b3dae1ffc5434d890f3c65c8f552af52d0307fab3b35dec13013c9ca3844c4f",
+      "bytes": 8612,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/security-best-practices/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/security-best-practices/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/LICENSE.txt",
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+      "bytes": 10776,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/security-best-practices/LICENSE.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/security-threat-model/SKILL.md",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model/SKILL.md",
+      "sha256": "1283c0dd62a8104d9edda4583569b5d8510b4ddaa45120687c999250fd96bad2",
+      "bytes": 5561,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/security-threat-model/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/security-threat-model/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model/LICENSE.txt",
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+      "bytes": 10776,
+      "local_path": "third_party/verification-sources/openai--skills/skills/.curated/security-threat-model/LICENSE.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "skills/verification-before-completion/SKILL.md",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md",
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "bytes": 3646,
+      "local_path": "third_party/verification-sources/obra--superpowers/skills/verification-before-completion/SKILL.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "skills/test-driven-development/SKILL.md",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development/SKILL.md",
+      "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+      "bytes": 9578,
+      "local_path": "third_party/verification-sources/obra--superpowers/skills/test-driven-development/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "skills/requesting-code-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/requesting-code-review/SKILL.md",
+      "sha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc",
+      "bytes": 2974,
+      "local_path": "third_party/verification-sources/obra--superpowers/skills/requesting-code-review/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "skills/receiving-code-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/receiving-code-review/SKILL.md",
+      "sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
+      "bytes": 6203,
+      "local_path": "third_party/verification-sources/obra--superpowers/skills/receiving-code-review/SKILL.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/LICENSE",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "bytes": 1070,
+      "local_path": "third_party/verification-sources/obra--superpowers/LICENSE",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "google-gemini/gemini-cli",
+      "commit": "8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6",
+      "path": ".gemini/skills/tui-tester/SKILL.md",
+      "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6/.gemini/skills/tui-tester/SKILL.md",
+      "sha256": "a4ad3ebb4586adbd88d57515cc6ccfbd1a277dd672c0439b3b6c65a06a50c0d5",
+      "bytes": 2365,
+      "local_path": "third_party/verification-sources/google-gemini--gemini-cli/.gemini/skills/tui-tester/SKILL.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "google-gemini/gemini-cli",
+      "commit": "8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6",
+      "path": ".gemini/skills/code-reviewer/SKILL.md",
+      "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6/.gemini/skills/code-reviewer/SKILL.md",
+      "sha256": "d2bd763e7cfa424845c54639d4a97cdb0aa03b5eedeabb1d171a16086584cec9",
+      "bytes": 3183,
+      "local_path": "third_party/verification-sources/google-gemini--gemini-cli/.gemini/skills/code-reviewer/SKILL.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "google-gemini/gemini-cli",
+      "commit": "8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6",
+      "path": "docs/cli/skills.md",
+      "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6/docs/cli/skills.md",
+      "sha256": "51e8573ef4c068dbdef5f73bd665c47ab16718aefe4edba365fe333b2d85f96d",
+      "bytes": 5740,
+      "local_path": "third_party/verification-sources/google-gemini--gemini-cli/docs/cli/skills.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "google-gemini/gemini-cli",
+      "commit": "8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6",
+      "path": "docs/cli/creating-skills.md",
+      "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6/docs/cli/creating-skills.md",
+      "sha256": "244e992d0a504bf54e92679291d30fdbe6a2e98f960a19bcb75ee928e3960385",
+      "bytes": 6689,
+      "local_path": "third_party/verification-sources/google-gemini--gemini-cli/docs/cli/creating-skills.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "google-gemini/gemini-cli",
+      "commit": "8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6/LICENSE",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "bytes": 11357,
+      "local_path": "third_party/verification-sources/google-gemini--gemini-cli/LICENSE",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "licenses/Apache-2.0.txt",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/licenses/Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "local_path": "third_party/verification-sources/garrytan--gstack/licenses/Apache-2.0.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "licenses/MIT-elaya.txt",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/licenses/MIT-elaya.txt",
+      "sha256": "5f9af6ce7083838497676a8dfa651ad8e2559fdabd4586afc73587beec476b0e",
+      "bytes": 1062,
+      "local_path": "third_party/verification-sources/garrytan--gstack/licenses/MIT-elaya.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "licenses/MIT-hallmark.txt",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/licenses/MIT-hallmark.txt",
+      "sha256": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d",
+      "bytes": 1078,
+      "local_path": "third_party/verification-sources/garrytan--gstack/licenses/MIT-hallmark.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "licenses/MIT-pstack.txt",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/licenses/MIT-pstack.txt",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "bytes": 1067,
+      "local_path": "third_party/verification-sources/garrytan--gstack/licenses/MIT-pstack.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "licenses/MIT-skill-diet.txt",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/licenses/MIT-skill-diet.txt",
+      "sha256": "2d20dfacd9742706e564470dc77438608a1e54b0ed46959f080709389209093c",
+      "bytes": 1068,
+      "local_path": "third_party/verification-sources/garrytan--gstack/licenses/MIT-skill-diet.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "licenses/MIT-tstack.txt",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/licenses/MIT-tstack.txt",
+      "sha256": "8095f9a9f97d074131f6a2ce09b952d12c18b36f09f4e5df0517c4e64e82c851",
+      "bytes": 1068,
+      "local_path": "third_party/verification-sources/garrytan--gstack/licenses/MIT-tstack.txt",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "original license/notice"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "qa-only/sections/exploratory.md",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/qa-only/sections/exploratory.md",
+      "sha256": "38ad4d49cbb1a6dd5c22332e926906a155b56a38930511a46f9fdd8712732f19",
+      "bytes": 8622,
+      "local_path": "third_party/verification-sources/garrytan--gstack/qa-only/sections/exploratory.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "qa-only/sections/reporting.md",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/qa-only/sections/reporting.md",
+      "sha256": "74dde7559c27cfdd4f618ef3f10de8e961bb994a6fba0bc5b708cc7847530fa9",
+      "bytes": 4881,
+      "local_path": "third_party/verification-sources/garrytan--gstack/qa-only/sections/reporting.md",
+      "read_scope": "captured for reference; not credited as fully read",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "qa/sections/browser-verify.md",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/qa/sections/browser-verify.md",
+      "sha256": "8c18cb4fd872102f89be49e1f20dd7dcde303052b117aae12b4756be149e1f72",
+      "bytes": 1357,
+      "local_path": "third_party/verification-sources/garrytan--gstack/qa/sections/browser-verify.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "commit": "0386fa458d99078c37facd5acabe4090b5ce4b3f",
+      "path": "qa/sections/system-functional.md",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/0386fa458d99078c37facd5acabe4090b5ce4b3f/qa/sections/system-functional.md",
+      "sha256": "89e6677824be0a61b8e7843c7ec56826418094b64db4874ce8ed8187c818e0b7",
+      "bytes": 3940,
+      "local_path": "third_party/verification-sources/garrytan--gstack/qa/sections/system-functional.md",
+      "read_scope": "full selected document",
+      "purpose": "inert research snapshot, not an installed skill"
+    }
+  ],
+  "excluded": [
+    {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": ".claude-plugin/marketplace.json",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/c82f95bc9d46711013adb11f692bcd915f559ce0/.claude-plugin/marketplace.json",
+      "sha256": "9bafecba8a8fd0a4d73670cc442504fcb27394d3f8960a5171f570d443b81936",
+      "bytes": 2213,
+      "reason": "Discovery/catalog metadata only; not redistributed as a verification skill."
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": ".claude-plugin/marketplace.json",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/.claude-plugin/marketplace.json",
+      "sha256": "f3a40813cf6b50bf17bf044aba9d6529b7f1237fe2c5df6d7a1f94b9220e2886",
+      "bytes": 190849,
+      "reason": "Discovery/catalog metadata only; not redistributed as a verification skill."
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": "plugins/claude-security/skills/ci-review/SKILL.md",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/plugins/claude-security/skills/ci-review/SKILL.md",
+      "sha256": "e6f9d9b5525a742849bc6a1d54ee24a895c3f44fe36f9169e030af8c0649a6d1",
+      "bytes": 7843,
+      "reason": "Restricted Claude Security license. No redistribution and no incorporation of prompt content."
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": "plugins/claude-security/LICENSE",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/plugins/claude-security/LICENSE",
+      "sha256": "15d46b21bd3c8ead21dd4fe0f4b82a8d934b698cf6367b09c06211058fc4332d",
+      "bytes": 1500,
+      "reason": "Restricted Claude Security license. No redistribution and no incorporation of prompt content."
+    },
+    {
+      "repo": "anthropics/claude-plugins-official",
+      "commit": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+      "path": "plugins/claude-security/NOTICE.md",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/0222014ee4c005916dd3662a736fa3d0409b89ab/plugins/claude-security/NOTICE.md",
+      "sha256": "de9f06a5e0b160f563704ef53f03336f17b65685285b0b077a574ff3f3d28d8f",
+      "bytes": 1037,
+      "reason": "Restricted Claude Security license. No redistribution and no incorporation of prompt content."
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/README.md",
+      "sha256": "0f6a07580f3c627253e15a58dd0439e135049ec38eb16cf3587f7e50abc6f590",
+      "bytes": 1840,
+      "reason": "Discovery/catalog metadata only; not redistributed as a verification skill."
+    },
+    {
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": ".claude-plugin/marketplace.json",
+      "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/.claude-plugin/marketplace.json",
+      "sha256": "04015bf36c0c8e475e61509f4c0c2e72838abb1b6ab70a2c44f04be4317f79fa",
+      "bytes": 514,
+      "reason": "Discovery/catalog metadata only; not redistributed as a verification skill."
+    }
+  ],
+  "lookup_gaps": [
+    {
+      "repo": "anthropics/skills",
+      "path": "LICENSE",
+      "error": "not present in catalog"
+    },
+    {
+      "repo": "openai/skills",
+      "path": "skills/.curated/gh-fix-ci/NOTICE.txt",
+      "error": "not present in catalog"
+    },
+    {
+      "repo": "openai/skills",
+      "path": "skills/.curated/screenshot/NOTICE.txt",
+      "error": "not present in catalog"
+    },
+    {
+      "repo": "openai/skills",
+      "path": "skills/.curated/security-best-practices/NOTICE.txt",
+      "error": "not present in catalog"
+    },
+    {
+      "repo": "openai/skills",
+      "path": "skills/.curated/security-threat-model/NOTICE.txt",
+      "error": "not present in catalog"
+    },
+    {
+      "repo": "google-gemini/gemini-cli",
+      "path": "NOTICE",
+      "error": "not present in catalog"
+    }
+  ]
+}
