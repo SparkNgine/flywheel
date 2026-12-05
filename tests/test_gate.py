@@ -214,7 +214,9 @@ class GateTests(unittest.TestCase):
                     '<INPUT\nTYPE=CHECKBOX> FEAT-UNMAPPED: Uppercase tag across lines.',
                     "- [TODO] FEAT-UNMAPPED: Bracketed tag instead of a box.", "- [] FEAT-UNMAPPED: Empty box.",
                     "- [ ] FEAT-UNMAPPED:", "- [ ] FEAT-UNMAPPED:\nNot an indented continuation.",
-                    "- [ ] FEAT-UNMAPPED:\n  - nested item, not a description"):
+                    "- [ ] FEAT-UNMAPPED:\n  - nested item, not a description",
+                    "-\n  [~] FEAT-UNMAPPED: GitLab inapplicable box on the next line.",
+                    "<li>[~] FEAT-UNMAPPED: GitLab inapplicable box in HTML.</li>"):
             with self.subTest(row=row):
                 self.rebind_inventory_change(path, original + row + "\n")
                 with self.assertRaisesRegex(flywheel.GateError, "entire feature/check inventory|malformed Markdown inventory row|checkbox"):
@@ -226,7 +228,8 @@ class GateTests(unittest.TestCase):
                      "- [ ] FEAT-CLI: Existing. <li>[ ] FEAT-UNMAPPED: Hidden HTML requirement.</li>\n",
                      "- [ ] FEAT-CLI: Existing.<br>- [ ] FEAT-UNMAPPED: Hidden requirement.\n",
                      "- [ ] FEAT-CLI: Existing.\f- [ ] FEAT-UNMAPPED: Hidden after form feed.\n",
-                     "- [ ] FEAT-CLI: Existing.\u2028- [ ] FEAT-UNMAPPED: Hidden after line separator.\n"):
+                     "- [ ] FEAT-CLI: Existing.\u2028- [ ] FEAT-UNMAPPED: Hidden after line separator.\n",
+                     "- [ ] FEAT-CLI: Existing. [~] FEAT-UNMAPPED: Hidden inapplicable box.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(path, text)
                 with self.assertRaisesRegex(flywheel.GateError, "checkbox|malformed Markdown inventory row"):
@@ -254,6 +257,8 @@ class GateTests(unittest.TestCase):
     def test_description_may_wrap_onto_an_indented_next_line(self):
         for text in ("- [ ] FEAT-CLI:\n  Observable fixture feature.\n", "> - [x] FEAT-CLI:\n>   Quoted wrapped description.\n",
                      "- > - [ ] FEAT-CLI:\n  >   Nested quote wrapped description.\n",
+                     ">  > - [ ] FEAT-CLI:\n>  >   Spaced nested quote description.\n",
+                     "> > - [ ] FEAT-CLI:\n>   >   Differently spaced nested quote description.\n",
                      "1. [ ] FEAT-CLI:\t\n\tTab-indented description.\r\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", text)
@@ -263,11 +268,22 @@ class GateTests(unittest.TestCase):
         # Uses the mapped FEAT-CLI row so only the missing description can block.
         for text in ("- [ ] FEAT-CLI:\n", "- [ ] FEAT-CLI:\nNot indented.\n", "- [ ] FEAT-CLI:\n\n  Paragraph after a blank line.\n",
                      "- [ ] FEAT-CLI:\n>   A new blockquote is not a continuation.\n",
-                     "> - [ ] FEAT-CLI:\n    Leaving the blockquote is not a continuation.\n"):
+                     "> - [ ] FEAT-CLI:\n    Leaving the blockquote is not a continuation.\n",
+                     "- [ ] FEAT-CLI:\n  >Description.\n", "> - [ ] FEAT-CLI:\n>  > Description.\n",
+                     "> - [ ] FEAT-CLI:\n> Description.\n", "> - [ ] FEAT-CLI:\n  > Description.\n",
+                     "> > - [ ] FEAT-CLI:\n> >Description.\n", "- [ ] FEAT-CLI:\n     \n", "> - [ ] FEAT-CLI:\n> >\n",
+                     "- [~] FEAT-CLI: GitLab inapplicable box is not a canonical row.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", text)
                 with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
                     self.validate()
+
+    def test_whitespace_only_continuation_is_rejected_quickly(self):
+        self.rebind_inventory_change(self.repo / "features.md", "- [ ] FEAT-CLI:\n" + " \t" * 40000 + "\n")
+        started = time.monotonic()
+        with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
+            self.validate()
+        self.assertLess(time.monotonic() - started, 3)
 
     def test_large_valid_inventory_is_linear_time(self):
         rows = "".join(f"- [ ] FEAT-R{n}: Row {n}.\n" for n in range(60000))

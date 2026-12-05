@@ -26,14 +26,12 @@ TASK_ITEM = r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]+"
 # fail as malformed), unless the brackets are an inline or reference link: "[text](url)", "[text][ref]".
 INVENTORY_ROW = re.compile(TASK_ITEM + r"\[[^\]\n]*\](?![(\[])")
 INVENTORY = re.compile(TASK_ITEM + r"(?P<box>\[[ xX]\])[ \t]+(?P<id>(?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):(?:[ \t]+\S|(?P<wrapped>[ \t]*$))")
-LIST_ITEM = re.compile(r"^[ \t]*(?:>[ \t]*)*" + _MARKER + r"(?:[ \t]|$)")
-# An empty description may continue on the next line if that line is indented, sits at the row's blockquote
-# depth, and is not itself a list item.
-CONTINUATION = re.compile(r"^(?P<quotes>[ \t]*(?:>[ \t]?)*)[ \t]+\S")
-# Anything a renderer may draw as a checkbox: a box holding x/X or any Unicode whitespace (including
-# line breaks, form feed, U+2028 and no-break space). HTML input elements are rejected outright rather
-# than parsed, because quoting and character references make attribute matching unreliable.
-CHECKBOX = re.compile(r"\[[\sxX]\]")
+LIST_MARKER = re.compile(r"[ \t]*" + _MARKER + r"(?:[ \t]|$)")
+# Anything a repository renderer may draw as a checkbox: a box holding x/X, "~" (GitLab's inapplicable
+# item) or any Unicode whitespace (including line breaks, form feed, U+2028 and no-break space). HTML input
+# elements are rejected outright rather than parsed, because quoting and character references make
+# attribute matching unreliable.
+CHECKBOX = re.compile(r"\[[\sxX~]\]")
 HTML_INPUT = re.compile(r"<input(?![A-Za-z0-9-])", re.I)
 # Canonical coding harnesses and accepted spellings (after case-folding and separator normalization).
 HARNESSES = {
@@ -144,9 +142,7 @@ def inventory(repo, ref, prefix):
             row = INVENTORY.match(line)
             if row is not None and row.group("wrapped") is not None:
                 following = lines[number] if number < len(lines) else ""
-                continuation = CONTINUATION.match(following)
-                depth = line[:row.start("box")].count(">")
-                if not continuation or LIST_ITEM.match(following) or continuation.group("quotes").count(">") != depth:
+                if not wrapped_description(line, row.start("box"), following):
                     row = None
             require(row is not None, f"malformed Markdown inventory row (line {number}); every checkbox needs a valid stable ID and a description on its line or an indented next line")
             ids.append(row.group("id"))
@@ -161,6 +157,33 @@ def inventory(repo, ref, prefix):
     require(all(x.startswith(prefix) for x in ids), "wrong ID type in inventory")
     require(bool(ids), "empty Markdown inventory is not passing coverage")
     return set(ids)
+
+
+def quote_prefix(line):
+    """Return (blockquote depth, remaining content) for a Markdown line, without regex backtracking.
+
+    Each '>' may be preceded by spaces/tabs and consumes one optional following space or tab, as in
+    CommonMark; anything left over is the line's content, including its indentation.
+    """
+    depth = position = 0
+    while True:
+        cursor = position
+        while cursor < len(line) and line[cursor] in " \t":
+            cursor += 1
+        if cursor == len(line) or line[cursor] != ">":
+            return depth, line[position:]
+        depth += 1
+        position = cursor + 1
+        if position < len(line) and line[position] in " \t":
+            position += 1
+
+
+def wrapped_description(row_line, box_start, following):
+    """An empty row description may continue on the next line: same blockquote depth, indented, non-blank,
+    and not itself a list item."""
+    depth, content = quote_prefix(following)
+    return (depth == row_line[:box_start].count(">") and content[:1] in (" ", "\t") and content.strip(" \t") != ""
+            and not LIST_MARKER.match(content))
 
 
 def harness(value):
