@@ -177,6 +177,48 @@ class GateTests(unittest.TestCase):
         with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
             self.validate()
 
+    def rebind_inventory_change(self, path, text):
+        path.write_text(text)
+        changed = copy.deepcopy(self.plan)
+        changed["features"]["sha256"] = flywheel.digest(path.read_bytes())
+        changed["candidate"].update(flywheel.snapshot(self.repo))
+        write_json(self.plan_path, changed)
+        self.receipt["candidate"] = changed["candidate"]
+        self.receipt["plan_sha256"] = flywheel.digest(self.plan_path.read_bytes())
+        for run in self.receipt["runs"]:
+            run["candidate"] = changed["candidate"]
+            run["plan_sha256"] = self.receipt["plan_sha256"]
+        for duty in ("outside_review", "final_verification"):
+            self.receipt[duty]["candidate"] = changed["candidate"]
+            self.receipt[duty]["plan_sha256"] = self.receipt["plan_sha256"]
+
+    def test_alternate_task_list_syntax_cannot_silently_drop_required_coverage(self):
+        path = self.repo / "features.md"
+        original = path.read_text()
+        for row in ("* [ ] FEAT-UNMAPPED: Star bullet.", "+ [ ] FEAT-UNMAPPED: Plus bullet.", "  - [ ] FEAT-UNMAPPED: Nested item.",
+                    "1. [ ] FEAT-UNMAPPED: Ordered item.", "-  [ ] FEAT-UNMAPPED: Extra spacing.", "> - [ ] FEAT-UNMAPPED: Quoted item.",
+                    "* [ ] FEAT-lowercase: Malformed star bullet."):
+            with self.subTest(row=row):
+                self.rebind_inventory_change(path, original + row + "\n")
+                with self.assertRaisesRegex(flywheel.GateError, "entire feature/check inventory|malformed Markdown inventory row"):
+                    self.validate()
+
+    def test_harness_names_are_case_insensitive_for_independence_rules(self):
+        self.rejected(lambda: self.receipt["executors"][1].update(harness="Codex"), "cross-harness")
+
+    def test_claude_authored_work_requires_codex_regardless_of_case(self):
+        changed = copy.deepcopy(self.plan)
+        changed["authors"][0]["harness"] = "Claude"
+        write_json(self.plan_path, changed)
+        plan_hash = flywheel.digest(self.plan_path.read_bytes())
+        self.receipt["plan_sha256"] = plan_hash
+        for record in (*self.receipt["runs"], self.receipt["outside_review"], self.receipt["final_verification"]):
+            record["plan_sha256"] = plan_hash
+        self.receipt["executors"][0]["harness"] = "claude"
+        self.receipt["executors"][1]["harness"] = "gemini"
+        with self.assertRaisesRegex(flywheel.GateError, "requires Codex"):
+            self.validate()
+
     def test_missing_capability_is_not_qualified_execution(self):
         self.rejected(lambda: self.receipt["executors"][0].update(capabilities=["unrelated"]), "lacks required capability")
 

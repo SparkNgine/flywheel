@@ -18,7 +18,10 @@ import sys
 
 VERSION = "0.1.0"
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
-INVENTORY = re.compile(r"^- \[[ xX]\] ((?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):\s+\S", re.M)
+# Any Markdown task-list item (any bullet/ordered marker, indentation or blockquote) is an inventory row.
+TASK_ITEM = r"^[ \t]*(?:>[ \t]*)*(?:[-*+]|\d{1,9}[.)])[ \t]+\["
+INVENTORY_ROW = re.compile(TASK_ITEM + r"[^\]\n]*\]", re.M)
+INVENTORY = re.compile(TASK_ITEM + r"[ xX]\][ \t]+((?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):[ \t]+\S", re.M)
 DOSSIER = re.compile(r"docs/\d{4}/\d{8}\.\d{2}(?:/|$)")
 REVIEW_CATEGORIES = {"product", "architecture", "code-quality", "verification", "gate-integrity", "security-privacy"}
 SURFACES = {"web", "android", "ios", "robotics", "cli", "api", "library", "desktop", "docs", "infrastructure"}
@@ -107,12 +110,17 @@ def snapshot(repo: Path):
 def inventory(repo, ref, prefix):
     text = artifact(repo, ref).read_text(encoding="utf-8")
     ids = INVENTORY.findall(text)
-    rows = re.findall(r"^- \[[^\]]*\].*$", text, re.M)
+    rows = INVENTORY_ROW.findall(text)
     require(len(rows) == len(ids), "malformed Markdown inventory row; every checkbox needs a valid stable ID and description")
     require(len(ids) == len(set(ids)), "duplicate Markdown inventory IDs")
     require(all(x.startswith(prefix) for x in ids), "wrong ID type in inventory")
     require(bool(ids), "empty Markdown inventory is not passing coverage")
     return set(ids)
+
+
+def harness(value):
+    """Canonical harness name so case/whitespace variants cannot pose as another harness."""
+    return value.strip().casefold()
 
 
 def timestamp(value):
@@ -147,7 +155,7 @@ def validate(repo: Path, plan_path: Path, receipt_path: Path, stage="verificatio
         require(all(nonempty(author.get(k)) for k in ("id", "harness", "context_id")), "author identity/harness/context missing")
         require(author["id"] not in author_ids, "duplicate author identity")
         author_ids.add(author["id"])
-        author_harnesses.add(author["harness"])
+        author_harnesses.add(harness(author["harness"]))
         author_contexts.add(author["context_id"])
     actors = {}
     contexts = set()
@@ -232,7 +240,7 @@ def validate(repo: Path, plan_path: Path, receipt_path: Path, stage="verificatio
             require(sensitivity.get("known_bad_rejected") is True, f"{sid}: intended defect rejection not demonstrated")
             artifact(repo, sensitivity.get("evidence"))
         require(run.get("cleanup_status") == "pass", f"{sid}: cleanup/evidence retention not confirmed")
-        passing[sid].add(actor["harness"])
+        passing[sid].add(harness(actor["harness"]))
     for sid, scenario in scenarios.items():
         if not scenario["required"]:
             continue
