@@ -1,0 +1,52 @@
+{
+  "scope": "Actual unchanged quality-runner copy in owned isolated fixtures; sensitivity qualification, not consumer feature proof",
+  "assertions": [
+    {
+      "case": "zero-selection",
+      "command": [
+        "python3",
+        "<owned-fixture>/scripts/run_checks.py",
+        "--report",
+        "<owned-fixture>/quality.json"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"scope\": \"Flywheel implementation self-tests only\",\n  \"selected\": 0,\n  \"executed\": 0,\n  \"failures\": 0,\n  \"errors\": 0,\n  \"skipped\": 0,\n  \"pass\": false\n}\n",
+      "stderr": "\n----------------------------------------------------------------------\nRan 0 tests in 0.000s\n\nNO TESTS RAN\n",
+      "native_report": {
+        "scope": "Flywheel implementation self-tests only",
+        "selected": 0,
+        "executed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pass": false
+      },
+      "pass": true
+    },
+    {
+      "case": "nonzero-control",
+      "command": [
+        "python3",
+        "<owned-fixture>/scripts/run_checks.py",
+        "--report",
+        "<owned-fixture>/quality.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"scope\": \"Flywheel implementation self-tests only\",\n  \"selected\": 1,\n  \"executed\": 1,\n  \"failures\": 0,\n  \"errors\": 0,\n  \"skipped\": 0,\n  \"pass\": true\n}\n",
+      "stderr": "test_explicit_observation (test_observation.Observed.test_explicit_observation) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "native_report": {
+        "scope": "Flywheel implementation self-tests only",
+        "selected": 1,
+        "executed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pass": true
+      },
+      "pass": true
+    }
+  ],
+  "executed": 2,
+  "pass": true,
+  "owned_fixture_removed": true
+}

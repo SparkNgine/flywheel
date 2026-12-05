@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "change_id": "20261205.00",
+  "candidate": {"revision": null, "source_sha256": null, "build_id": null},
+  "authors": [{"id": "builder", "harness": "codex", "context_id": null}],
+  "acceptance": {"path": "docs/2026/20261205.00/scope.md", "sha256": null},
+  "features": {"path": "docs/testing/FEATURES.md", "sha256": null},
+  "checklist": {"path": "docs/testing/CHECKLIST.md", "sha256": null},
+  "production_environment": null,
+  "one_way_doors": [],
+  "scenarios": [
+    {
+      "id": "replace-with-real-scenario",
+      "required": true,
+      "surface": "cli",
+      "feature_ids": ["FEAT-REPLACE"],
+      "check_ids": ["CHECK-REAL-BOUNDARY", "CHECK-INDEPENDENCE", "CHECK-FRESH-EVIDENCE", "CHECK-ONE-WAY"],
+      "oracle": "Replace with an independently accepted observable predicate.",
+      "negative_case": "Replace with a real failure/recovery condition.",
+      "capability": "replace-with-qualified-capability",
+      "eligible_verifiers": ["peer-verifier", "cross-verifier"],
+      "requires_remote": false,
+      "sensitivity_required": true,
+      "recipe": {"path": "docs/testing/features/replace.md", "sha256": null},
+      "environment": {"kind": "development", "profile": null, "config_sha256": null, "fixture_sha256": null}
+    }
+  ]
+}

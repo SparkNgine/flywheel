@@ -1,0 +1,18 @@
+[
+  {
+    "id": "LEARN-INVENTORY-FORMAT",
+    "test": "test_gate.GateTests.test_malformed_inventory_row_cannot_silently_drop_required_coverage",
+    "known_bad_exit": 1,
+    "restored_control_exit": 0,
+    "intended_rejection_demonstrated": true,
+    "limits": "Actual guard removal in an owned isolated checkout; log paths redacted; no production mutation."
+  },
+  {
+    "id": "LEARN-GIT-PATH",
+    "test": "test_cli.ActualCliTests.test_init_does_not_follow_symlink_into_git_internals",
+    "known_bad_exit": 1,
+    "restored_control_exit": 0,
+    "intended_rejection_demonstrated": true,
+    "limits": "Actual guard removal in an owned isolated checkout; log paths redacted; no production mutation."
+  }
+]

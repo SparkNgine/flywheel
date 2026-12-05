@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "requirement": "Qualified independent non-author cross-harness actual execution of the complete required inventory",
+  "status": "blocked",
+  "attempts": [
+    {
+      "harness": "claude",
+      "version": "2.1.263",
+      "executed_verification_checks": 0,
+      "outcome": "blocked-before-verification",
+      "reason": "Existing OAuth session expired and could not be refreshed.",
+      "reported_cost_usd": 0,
+      "credential_or_global_changes": false
+    },
+    {
+      "harness": "gemini",
+      "version": "0.35.2",
+      "executed_verification_checks": 0,
+      "outcome": "blocked-before-verification",
+      "reason": "Provider returned UNSUPPORTED_CLIENT for the existing individual account. It directs migration to Antigravity; no migration or installation was performed.",
+      "credential_or_global_changes": false
+    }
+  ],
+  "alternate_discovery": "No existing agy, antigravity, cursor, cursor-agent or agent command or matching application was discovered on the inspected host.",
+  "owner": "human-account-owner",
+  "resume_condition": "Renew existing approved Claude Code authentication, or supply another already-authorized qualified different harness/machine; then execute the same final candidate and entire accepted inventory.",
+  "constraints": "No new installation, account migration, credential change, fabricated cross-harness result, push, publication or deployment. Local Codex peer results do not waive this requirement."
+}

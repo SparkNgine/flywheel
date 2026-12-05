@@ -1,0 +1,158 @@
+{
+  "recorded_at": "2026-12-05T18:55:17.369387+00:00",
+  "retention": "Small public-safe proof retained in repository dossier; owned disposable git repositories already removed; no expiring remote artifact dependency.",
+  "all_retained_nonempty": true,
+  "real_one_seat_gate": {
+    "native_exit_code": 1,
+    "status": "blocked",
+    "reason": "complete-flywheel: independent same-harness and cross-harness runs required",
+    "recording": "docs/2026/20261205.00/verification/runs/peer-003/real-one-seat-gate.cast"
+  },
+  "artifacts": [
+    {
+      "path": "docs/2026/20261205.00/reviews/peer-003/final-verification.md",
+      "bytes": 3574,
+      "sha256": "b945565908b3e1bf1e41119e0fa1928887c0e35ab39717f1dd4b06b15bab8578"
+    },
+    {
+      "path": "docs/2026/20261205.00/reviews/peer-003/outside-review.md",
+      "bytes": 11282,
+      "sha256": "ad5c42b6c16bb1e611880990242badd947d5a1f531b8888aded689f917728a8a"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/action-log.json",
+      "bytes": 41919,
+      "sha256": "c0249033e27130f488b04fca3f349af50fba432c01df6581aa5f1be7271e9f24"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/audit_inputs.py",
+      "bytes": 4074,
+      "sha256": "676c83283dbd22eefc232248962b77b04bdfcab271114422054c7478cc9faac7"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/cleanup.json",
+      "bytes": 1241,
+      "sha256": "575b0a411c6af083ddb2cfa5db59bdc86f8143134498c093c2d2e7f6f278ee44"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/consumer-report.json",
+      "bytes": 11015,
+      "sha256": "40d8e9198cbbb33a4f18511fc4ecb6d870a522a9ca1d58c7cfaa39022e6a2b82"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/consumer.cast",
+      "bytes": 50076,
+      "sha256": "4e6303dba20b266beec2ca024603bf9103f065f2b8a686929ef4926d0b4a2949"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/consumer_driver.py",
+      "bytes": 22368,
+      "sha256": "db26e73d2c1195bcf7cdf1507c751f5a87e0b7b256e518023c65e619d581160d"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/duties.json",
+      "bytes": 2245,
+      "sha256": "159c2135512b84b682cea0d8d6cd34af2387dae82a7bb09e0c99241390a97d7e"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/effect-readback.json",
+      "bytes": 3851,
+      "sha256": "32db07bf34dbc6d93cd9a3d638cf2fbcb459160cf12ab9e73807bfa1887ae0d0"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/final-cleanup.json",
+      "bytes": 3452,
+      "sha256": "b0f5e9813888f2be21a1b1928bf4697275205ece021f90e1fdc5459aa87a5d22"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/final-publication-check.cast",
+      "bytes": 486,
+      "sha256": "cee3a09f710773517cfd0961112ac4a13f9e00f43a5fb4f9b0ec51ede2436658"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/finalize_evidence.py",
+      "bytes": 6222,
+      "sha256": "703cb00ef2c5c5f364e0ea8b00a61101bc81b685bccf009835a8f2ae53a44692"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/help-command.cast",
+      "bytes": 824,
+      "sha256": "89e27bde930fd9121e68a903236f48edcc249bf5ac60b1ca85ceabb1c9f298a7"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/identity.json",
+      "bytes": 1213,
+      "sha256": "3a3dbac0d02dba7bca95e2fae0abc3c6d059023e94c6050d7bc6964ff594b170"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/input-audit.cast",
+      "bytes": 12661,
+      "sha256": "aa82c7516da7bf14800e7f500cfa2f3b65303c0cf665e4db0222a8c15eaad71c"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/input-audit.json",
+      "bytes": 33135,
+      "sha256": "c382ea8f9444decbd7d898a0882e09a46c69496448decb05169b9c693accd44a"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/local-receipt.json",
+      "bytes": 6984,
+      "sha256": "6079a5123b4f50e35c564f994d782da5ad36473e3b29c668da5a765f7703032e"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/native-report.json",
+      "bytes": 1114,
+      "sha256": "2233fd5b097fe4c89b5bad40c915f90ab0647b1bbb64f00005a752aaa471813c"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/native-tests.cast",
+      "bytes": 5987,
+      "sha256": "0f59c2ef8de422257071cfa40e0a52ed6bb116cd50552f0d946addeb233c5602"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/nonzero-command.cast",
+      "bytes": 171,
+      "sha256": "b1969a2bed905b6c27114cd7b5eb82f3426aa9e0244468abae833b12f27c657d"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/quality.json",
+      "bytes": 157,
+      "sha256": "23870b8652b34ac90e49378ff292a6c8fb792a3495b79d3ce68b5c6d98db531a"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/real-one-seat-gate.cast",
+      "bytes": 324,
+      "sha256": "47da63fcce6fe78ec3bfa8739b612b182e4b44ef4db9296094c09f797147dc63"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/repository-check.cast",
+      "bytes": 486,
+      "sha256": "b1d524f712756ef892dea0461e686740580aeddfdb30725a5600fee6596f3d35"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/run.json",
+      "bytes": 3378,
+      "sha256": "de8f7d898a03710937b55e5f98198f799309182b6549f6c031d7ba1ef7322c54"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/sensitivity.json",
+      "bytes": 3123,
+      "sha256": "dc58a4689296567d8b8876da12868cc4e975c15850bdb3446c0fd4ad6ec976d6"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/zero-run-sensitivity.cast",
+      "bytes": 1767,
+      "sha256": "7235350a8a982de68d1c49dad471f6ffb35bb43889ac15bc81099cedd50f1e5c"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/zero-run-sensitivity.json",
+      "bytes": 1896,
+      "sha256": "7f9f82fdb988e194d03fd3ae3c968ecf6112b0e10f5ab55642c4d68d04501f4e"
+    },
+    {
+      "path": "docs/2026/20261205.00/verification/runs/peer-003/zero_run_driver.py",
+      "bytes": 2104,
+      "sha256": "476582f73273e5d73ed22987d1033ff33ad1961e7a130d43eff6c7f21201c4d1"
+    }
+  ]
+}

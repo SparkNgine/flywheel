@@ -1,0 +1,38 @@
+{
+  "candidate": {
+    "revision": "0edcc4aadd1e5923546e5a17f83a0e2acccf1408",
+    "source_sha256": "486b0cd3784250b66059350931a48b210d72c928906573f7ec753b6255706e79",
+    "build_id": "source-cli/python-3.14.3"
+  },
+  "base_revision": "0edcc4aadd1e5923546e5a17f83a0e2acccf1408",
+  "diff_command": "git diff --cached origin/main -- . (include newly staged files)",
+  "plan": {
+    "path": "docs/2026/20261205.00/verification/plan.json",
+    "sha256": "5514ea3a9956a6ca888b94b94b1117a73f4896d4d79eccb037b6e7edd496ffe8"
+  },
+  "scope": {
+    "path": "docs/2026/20261205.00/scope.md",
+    "sha256": "6e368db95752d84f6fe84ec2f9a7aa61e94ff5f36a308e0107dc59b85f950e18"
+  },
+  "recipe": {
+    "path": "docs/testing/features/complete-flywheel.md",
+    "sha256": "a613a35f80e3515c1d2cd3b0acab80eb0c90cbe7c01b2bda66128e6789cfe720"
+  },
+  "authors": [
+    {
+      "id": "builder",
+      "harness": "codex",
+      "context_id": "build-context"
+    }
+  ],
+  "inventory": {
+    "features": 7,
+    "checks": 10
+  },
+  "known_execution_gaps": [
+    "Remote GitHub CI unobserved before authorized push.",
+    "No consumer web/mobile/Isaac Sim runtime is part of this product.",
+    "Trusted reporting/protected human approval integrations are specified, not configured.",
+    "Claude Code cross-harness invocation exited before testing due to expired OAuth; zero cost and no credential changes. Existing Gemini lane being checked; no cross-harness pass claimed."
+  ]
+}

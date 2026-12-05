@@ -1,0 +1,18 @@
+[
+  {
+    "id": "LEARN-DANGLING-SYMLINK",
+    "known_bad_exit": 1,
+    "control_exit": 0,
+    "intended_assertion_failure": true,
+    "restored_pass": true,
+    "logs": "Public derivative paths redacted; only owned isolated test checkouts changed."
+  },
+  {
+    "id": "LEARN-EVIDENCE-PRIVACY",
+    "known_bad_exit": 1,
+    "control_exit": 0,
+    "intended_assertion_failure": true,
+    "restored_pass": true,
+    "logs": "Public derivative paths redacted; only owned isolated test checkouts changed."
+  }
+]

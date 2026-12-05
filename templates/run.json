@@ -1,0 +1,23 @@
+{
+  "id": null,
+  "scenario_id": null,
+  "executor_id": null,
+  "candidate": null,
+  "plan_sha256": null,
+  "recipe_sha256": null,
+  "environment": null,
+  "started_at": null,
+  "finished_at": null,
+  "verdict": "not-run",
+  "test_count": null,
+  "native_exit_code": null,
+  "evidence": [
+    {"kind": "action-log", "path": null, "sha256": null},
+    {"kind": "native-report", "path": null, "sha256": null},
+    {"kind": "effect-readback", "path": null, "sha256": null},
+    {"kind": "recording", "path": null, "sha256": null},
+    {"kind": "cleanup", "path": null, "sha256": null}
+  ],
+  "sensitivity": {"known_bad_rejected": false, "evidence": null},
+  "cleanup_status": "not-run"
+}

@@ -1,0 +1,56 @@
+{
+  "executor": {
+    "id": "peer-verifier",
+    "harness": "codex",
+    "context_id": "peer-context-001",
+    "qualification": "Independent non-author source/evidence reviewer; actual local Launch/Doctor/Drive/Evidence/Cleanup qualified by retained consumer run and intended-bad controls. No implementation changes authored.",
+    "capabilities": [
+      "python-git-cli-and-source-review"
+    ]
+  },
+  "outside_review": {
+    "reviewer_id": "peer-verifier",
+    "candidate": {
+      "revision": "0edcc4aadd1e5923546e5a17f83a0e2acccf1408",
+      "source_sha256": "0a464f39789deb10e89a50c7ae95763c3261a9b8f51d8242ba61c98587e82e6e",
+      "build_id": "source-cli/python-3.14.3"
+    },
+    "plan_sha256": "351e90f4829ffcbb5e236b48502e36f2984fb83008de71272e8835d4ee9f4675",
+    "decision": "pass",
+    "record": {
+      "path": "docs/2026/20261205.00/reviews/peer-003/outside-review.md",
+      "sha256": "ad5c42b6c16bb1e611880990242badd947d5a1f531b8888aded689f917728a8a"
+    },
+    "categories": {
+      "product": "pass",
+      "architecture": "pass",
+      "code-quality": "pass",
+      "verification": "pass",
+      "gate-integrity": "pass",
+      "security-privacy": "pass"
+    }
+  },
+  "final_verification": {
+    "verifier_id": "peer-verifier",
+    "candidate": {
+      "revision": "0edcc4aadd1e5923546e5a17f83a0e2acccf1408",
+      "source_sha256": "0a464f39789deb10e89a50c7ae95763c3261a9b8f51d8242ba61c98587e82e6e",
+      "build_id": "source-cli/python-3.14.3"
+    },
+    "plan_sha256": "351e90f4829ffcbb5e236b48502e36f2984fb83008de71272e8835d4ee9f4675",
+    "decision": "blocked",
+    "local_execution_decision": "pass",
+    "record": {
+      "path": "docs/2026/20261205.00/reviews/peer-003/final-verification.md",
+      "sha256": "b945565908b3e1bf1e41119e0fa1928887c0e35ab39717f1dd4b06b15bab8578"
+    },
+    "blocker": "No independent different-harness executor has run the required scenario."
+  },
+  "local_run": {
+    "path": "docs/2026/20261205.00/verification/runs/peer-003/run.json",
+    "sha256": "de8f7d898a03710937b55e5f98198f799309182b6549f6c031d7ba1ef7322c54"
+  },
+  "overall_readiness": "blocked",
+  "missing_executor": "cross-verifier",
+  "scope": "Exact local candidate only; no remote CI or consumer integrations claimed."
+}

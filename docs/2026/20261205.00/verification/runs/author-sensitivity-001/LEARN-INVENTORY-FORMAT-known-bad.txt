@@ -1,0 +1,15 @@
+test_malformed_inventory_row_cannot_silently_drop_required_coverage (test_gate.GateTests.test_malformed_inventory_row_cannot_silently_drop_required_coverage) ... FAIL
+
+======================================================================
+FAIL: test_malformed_inventory_row_cannot_silently_drop_required_coverage (test_gate.GateTests.test_malformed_inventory_row_cannot_silently_drop_required_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-checkout>/tests/test_gate.py", line 177, in test_malformed_inventory_row_cannot_silently_drop_required_coverage
+    with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: GateError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.105s
+
+FAILED (failures=1)

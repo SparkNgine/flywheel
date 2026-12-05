@@ -1,0 +1,15 @@
+test_init_does_not_follow_symlink_into_git_internals (test_cli.ActualCliTests.test_init_does_not_follow_symlink_into_git_internals) ... FAIL
+
+======================================================================
+FAIL: test_init_does_not_follow_symlink_into_git_internals (test_cli.ActualCliTests.test_init_does_not_follow_symlink_into_git_internals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-checkout>/tests/test_cli.py", line 79, in test_init_does_not_follow_symlink_into_git_internals
+    self.assertEqual(result.returncode, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.052s
+
+FAILED (failures=1)

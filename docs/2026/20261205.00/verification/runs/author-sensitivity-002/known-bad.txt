@@ -1,0 +1,33 @@
+test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) ... 
+  test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) (target='missing-target-a') ... FAIL
+  test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) (target='missing-target-b') ... ERROR
+
+======================================================================
+ERROR: test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) (target='missing-target-b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-checkout>/tests/test_cli.py", line 107, in test_dangling_source_symlinks_are_not_silent_tracked_deletions
+    source.symlink_to(target)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 1213, in symlink_to
+    os.symlink(target, self, target_is_directory)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'missing-target-b' -> '<redacted-local-path>'
+
+======================================================================
+FAIL: test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) (target='missing-target-a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-checkout>/tests/test_cli.py", line 109, in test_dangling_source_symlinks_are_not_silent_tracked_deletions
+    self.assertEqual(result.returncode, 1, result.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : {
+  "revision": "ef263091c5b6ac29e656cf281abb9ff3c10337b7",
+  "source_sha256": "d3a598607e482918ff1ba4bb4c00835d8368358b913617b2ab8cb230e6b8c969"
+}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.175s
+
+FAILED (failures=1, errors=1)

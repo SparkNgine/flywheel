@@ -1,0 +1,11 @@
+{
+  "actor_type": "human",
+  "actor_id": null,
+  "decision": "not-requested",
+  "candidate": null,
+  "plan_sha256": null,
+  "receipt_sha256": null,
+  "environment": null,
+  "one_way_doors": [],
+  "approved_at": null
+}

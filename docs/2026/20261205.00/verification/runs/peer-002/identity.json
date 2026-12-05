@@ -1,0 +1,27 @@
+{
+  "candidate": {
+    "revision": "0edcc4aadd1e5923546e5a17f83a0e2acccf1408",
+    "source_sha256": "486b0cd3784250b66059350931a48b210d72c928906573f7ec753b6255706e79",
+    "build_id": "source-cli/python-3.14.3"
+  },
+  "observed": {
+    "revision": "0edcc4aadd1e5923546e5a17f83a0e2acccf1408",
+    "source_sha256": "486b0cd3784250b66059350931a48b210d72c928906573f7ec753b6255706e79"
+  },
+  "plan_sha256": "5514ea3a9956a6ca888b94b94b1117a73f4896d4d79eccb037b6e7edd496ffe8",
+  "recipe_sha256": "a613a35f80e3515c1d2cd3b0acab80eb0c90cbe7c01b2bda66128e6789cfe720",
+  "environment": {
+    "kind": "development",
+    "profile": "isolated-local-python-cli",
+    "config_sha256": "08636522ad8a752ec2991d6eaf806d9a7a87ddf9518e6726e7d79f761e4df50c",
+    "fixture_sha256": "729acd34d40bdf2f5a249867cdac7b30b3d9567a5dcd3c1158c41436ae5ccc0e"
+  },
+  "actual_tools": {
+    "python": "3.14.3",
+    "os": "Darwin",
+    "git": "git version 2.50.1 (Apple Git-155)"
+  },
+  "driver_sha256": "e4bbbe2a451e3afff267b192ea31c558cc5891914adeb55e6f544930eb60befa",
+  "setup_fixture_sha256": "770b9c770c2385fdb5179f3c58ecffc9db45b5a87ee2afbd4e0c5432b59f80b1",
+  "scope": "Actual local CLI; synthetic validation records are not product proof."
+}

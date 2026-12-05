@@ -1,0 +1,40 @@
+test_privacy_check_covers_native_logs_and_terminal_recordings (test_cli.ActualCliTests.test_privacy_check_covers_native_logs_and_terminal_recordings) ... 
+  test_privacy_check_covers_native_logs_and_terminal_recordings (test_cli.ActualCliTests.test_privacy_check_covers_native_logs_and_terminal_recordings) (suffix='.txt') ... FAIL
+  test_privacy_check_covers_native_logs_and_terminal_recordings (test_cli.ActualCliTests.test_privacy_check_covers_native_logs_and_terminal_recordings) (suffix='.cast') ... FAIL
+
+======================================================================
+FAIL: test_privacy_check_covers_native_logs_and_terminal_recordings (test_cli.ActualCliTests.test_privacy_check_covers_native_logs_and_terminal_recordings) (suffix='.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-checkout>/tests/test_cli.py", line 128, in test_privacy_check_covers_native_logs_and_terminal_recordings
+    self.assertEqual(bad.returncode, 1, bad.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : {
+  "pass": true,
+  "source_hashes_checked": 0,
+  "authored_markdown_checked": 0,
+  "errors": [],
+  "scope": "local links, dates, JSON syntax, narrow public-safety patterns and pinned-source integrity only"
+}
+
+
+======================================================================
+FAIL: test_privacy_check_covers_native_logs_and_terminal_recordings (test_cli.ActualCliTests.test_privacy_check_covers_native_logs_and_terminal_recordings) (suffix='.cast')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-checkout>/tests/test_cli.py", line 128, in test_privacy_check_covers_native_logs_and_terminal_recordings
+    self.assertEqual(bad.returncode, 1, bad.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : {
+  "pass": true,
+  "source_hashes_checked": 0,
+  "authored_markdown_checked": 0,
+  "errors": [],
+  "scope": "local links, dates, JSON syntax, narrow public-safety patterns and pinned-source integrity only"
+}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.048s
+
+FAILED (failures=2)

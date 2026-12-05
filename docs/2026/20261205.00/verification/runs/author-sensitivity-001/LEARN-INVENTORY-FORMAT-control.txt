@@ -1,0 +1,6 @@
+test_malformed_inventory_row_cannot_silently_drop_required_coverage (test_gate.GateTests.test_malformed_inventory_row_cannot_silently_drop_required_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.095s
+
+OK

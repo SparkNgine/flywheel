@@ -1,0 +1,34 @@
+test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) ... 
+  test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) (target='missing-target-a') ... FAIL
+  test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) (target='missing-target-b') ... FAIL
+
+======================================================================
+FAIL: test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) (target='missing-target-a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-checkout>/tests/test_cli.py", line 110, in test_dangling_source_symlinks_are_not_silent_tracked_deletions
+    self.assertEqual(result.returncode, 1, result.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : {
+  "revision": "57d70d9814bf7dabee7852e8f0b0b1ce8f3c68dd",
+  "source_sha256": "d3a598607e482918ff1ba4bb4c00835d8368358b913617b2ab8cb230e6b8c969"
+}
+
+
+======================================================================
+FAIL: test_dangling_source_symlinks_are_not_silent_tracked_deletions (test_cli.ActualCliTests.test_dangling_source_symlinks_are_not_silent_tracked_deletions) (target='missing-target-b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-checkout>/tests/test_cli.py", line 110, in test_dangling_source_symlinks_are_not_silent_tracked_deletions
+    self.assertEqual(result.returncode, 1, result.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : {
+  "revision": "57d70d9814bf7dabee7852e8f0b0b1ce8f3c68dd",
+  "source_sha256": "d3a598607e482918ff1ba4bb4c00835d8368358b913617b2ab8cb230e6b8c969"
+}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.236s
+
+FAILED (failures=2)

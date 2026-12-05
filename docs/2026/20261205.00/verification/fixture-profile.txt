@@ -1,0 +1,1 @@
+Owned isolated temporary git repositories; synthetic metadata fixtures explicitly not product proofs; unrelated sentinel; conflict, source/plan/evidence and approval mutations; no external service or production credentials. Individual runs retain actual native observations and cleanup.
