@@ -27,8 +27,13 @@ TASK_ITEM = r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]+"
 # link before the ID fail as malformed instead of hiding a required item. Without an ID the item cannot be
 # an inventory entry, so link-led prose ("[Spec](recipe.md)", "[Ref][ref]", "[Spec]") is left alone; any
 # box a renderer would draw is still caught by the whole-file CHECKBOX accounting below.
-INVENTORY_ROW = re.compile(TASK_ITEM + r"\[")
-INVENTORY_ID = re.compile(r"(?:FEAT|CHECK|LEARN)-")
+# An escaped "\[" renders as "[", and an ID prefix may be spelled with an escaped or entity hyphen
+# ("FEAT\-X", "FEAT&#45;X"), so the would-be check matches the rendered shape, not just the literal one.
+INVENTORY_ROW = re.compile(TASK_ITEM + r"\\?\[")
+WOULD_BE_CONTENT = re.compile(r"[ \t]*\\?\[")
+INVENTORY_ID = re.compile(r"(?:FEAT|CHECK|LEARN)(?![A-Za-z0-9])")
+# A list item may start with a blank line ("-" alone), so its content begins on the next line.
+EMPTY_ITEM = re.compile(r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]*$")
 INVENTORY = re.compile(TASK_ITEM + r"(?P<box>\[[ xX]\])[ \t]+(?P<id>(?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):(?P<rest>.*)$")
 MARKER = re.compile(_MARKER)
 LIST_MARKER = re.compile(r"[ \t]*" + _MARKER + r"(?:[ \t]|$)")
@@ -144,17 +149,17 @@ def inventory(repo, ref, prefix):
     ids, boxes, offset = [], set(), 0
     lines = text.split("\n")
     for number, line in enumerate(lines, 1):
-        row = INVENTORY.match(line) if INVENTORY_ROW.match(line) else None
+        following = lines[number] if number < len(lines) else ""
+        row = INVENTORY.match(line)
         if row is not None:
             rest = row.group("rest")
             if visible(rest):  # description on the ID's line, after any Unicode space
                 described = rest[:1].isspace()
             else:  # otherwise only spaces/tabs may follow, and the description wraps to the next line
-                following = lines[number] if number < len(lines) else ""
                 described = rest.strip(" \t") == "" and wrapped_description(line, row.start("box"), following)
             if not described:
                 row = None
-        if row is not None or (INVENTORY_ROW.match(line) and INVENTORY_ID.search(line)):
+        if row is not None or would_be_row(line, following):
             require(row is not None, f"malformed Markdown inventory row (line {number}); every checkbox needs a valid stable ID and a description on its line or an indented next line")
             ids.append(row.group("id"))
             boxes.add(offset + row.start("box"))
@@ -210,31 +215,51 @@ def containers(prefix):
     return found
 
 
-def wrapped_description(row_line, box_start, following):
-    """An empty row description may continue on the next line only if that line re-enters every container
-    of the row (each '>' in order, each list item's full indent), so CommonMark keeps it in the row's
-    paragraph, and then starts with ordinary text rather than a new block (list, quote, heading, break,
-    fence or HTML)."""
+def enter(found, line):
+    """The rest of line after it re-enters the containers found by containers(): each '>' in order and each
+    list item's full indent. None if the line leaves any of them."""
     index = column = 0
-    for container in containers(row_line[:box_start]):
+    for container in found:
         if container == ">":
-            while index < len(following) and following[index] in " \t":
-                column, index = advance(column, following[index]), index + 1
-            if index == len(following) or following[index] != ">":
-                return False
+            while index < len(line) and line[index] in " \t":
+                column, index = advance(column, line[index]), index + 1
+            if index == len(line) or line[index] != ">":
+                return None
             index, column = index + 1, column + 1
-            if index < len(following) and following[index] in " \t":
-                column, index = advance(column, following[index]), index + 1
+            if index < len(line) and line[index] in " \t":
+                column, index = advance(column, line[index]), index + 1
         else:
             target = column + container
-            while column < target and index < len(following) and following[index] in " \t":
-                column, index = advance(column, following[index]), index + 1
+            while column < target and index < len(line) and line[index] in " \t":
+                column, index = advance(column, line[index]), index + 1
             if column < target:
-                return False
-    content = following[index:].lstrip(" \t")
+                return None
+    return line[index:]
+
+
+def wrapped_description(row_line, box_start, following):
+    """An empty row description may continue on the next line only if that line re-enters every container
+    of the row, so CommonMark keeps it in the row's paragraph, and then starts with ordinary text rather
+    than a new block (list, quote, heading, break, fence or HTML)."""
+    rest = enter(containers(row_line[:box_start]), following)
+    if rest is None:
+        return False
+    content = rest.lstrip(" \t")
     first = content[:1]
     starts_text = first.isalnum() or (first != "" and first in "`\"'([" and not content.startswith("```"))
     return starts_text and visible(content) and not LIST_MARKER.match(content)
+
+
+def would_be_row(line, following):
+    """True if a list item that is not a valid row starts with "[" (or an escaped "\\[") and names an
+    inventory ID, on the marker's line or, for an item that starts with a blank line, on its next line."""
+    if INVENTORY_ROW.match(line):
+        return INVENTORY_ID.search(line) is not None
+    if EMPTY_ITEM.match(line):
+        # An item that starts blank takes its content indent from the marker width plus one space.
+        rest = enter(containers(line.rstrip(" \t") + " "), following)
+        return rest is not None and WOULD_BE_CONTENT.match(rest) is not None and INVENTORY_ID.search(rest) is not None
+    return False
 
 
 def harness(value):

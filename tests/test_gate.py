@@ -343,11 +343,31 @@ class GateTests(unittest.TestCase):
                      "- [ ] FEAT-CLI: Existing.\n- [TODO](<x\\>) FEAT-X: Escaped angle close.\n",
                      "- [ ] FEAT-CLI: Existing.\n- [TODO [spec](recipe.md) FEAT-X: Link inside text.\n",
                      "- [ ] FEAT-CLI: Existing.\n- [TODO `](recipe.md)` FEAT-X: Code span.\n",
-                     "- [ ] FEAT-CLI: Existing.\n- [TODO][] FEAT-X: Undefined collapsed reference.\n"):
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO][] FEAT-X: Undefined collapsed reference.\n",
+                     # V8C-02: escaped or entity-encoded spellings render as the same would-be row.
+                     "- [ ] FEAT-CLI: Existing.\n- [TODO] FEAT\\-X: Escaped hyphen.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- [] FEAT&#45;X: Entity hyphen.\n",
+                     "- [ ] FEAT-CLI: Existing.\n- \\[] FEAT-X: Escaped bracket.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", text)
                 with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
                     self.validate()
+
+    def test_item_starting_on_the_next_line_is_still_a_would_be_row(self):
+        # V8C-01: a list item may start with a blank line, so its content begins on the next line.
+        for text in ("-\n  [TODO] FEAT-X: Hidden.\n", "-\n  [] FEAT-X: Hidden.\n", "1.\n   [TODO] FEAT-X: Hidden.\n",
+                     "> -\n>   [TODO] FEAT-X: Hidden.\n", "- -\n    [WIP FEAT-X: Hidden.\n", "-\n  [Spec](recipe.md) FEAT-X: Hidden.\n",
+                     "-   \n  [TODO] FEAT-X: Trailing spaces after the marker.\n"):
+            with self.subTest(text=text):
+                self.rebind_inventory_change(self.repo / "features.md", "- [ ] FEAT-CLI: Existing.\n" + text)
+                with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
+                    self.validate()
+        # Not item content (under-indented, or after a blank line), or naming no ID: left alone.
+        for text in ("-\n [TODO] FEAT-X: Paragraph after an empty item.\n", "-\n\n  [TODO] FEAT-X: After a blank line.\n",
+                     "-\n  [Spec](recipe.md) explains it.\n", "-\n  Plain text item.\n"):
+            with self.subTest(text=text):
+                self.rebind_inventory_change(self.repo / "features.md", "- [ ] FEAT-CLI: Existing.\n" + text)
+                self.assertEqual(self.validate()["feature_count"], 1)
 
     def test_pathological_link_targets_are_rejected_quickly(self):
         for tail in (" " * 100000, "(" * 100000, "x" + " " * 100000 + '"' * 2, '<' * 100000, "\\" * 100000):
