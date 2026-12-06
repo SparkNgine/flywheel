@@ -1,0 +1,2931 @@
+{
+  "verifier_harness": "codex",
+  "verifier_id": "codex-independent-verifier",
+  "verifier_role": "Independent non-author cross-harness runtime verifier and outside reviewer",
+  "candidate_revision": "3078991bc5fd28b372b4e03dc9ba4dde806b6c56",
+  "source_sha256_observed": "f821b31652667bd92d895c5dc3ba6d36d11ee9ff92c86fc30e105e112c4bae53",
+  "identity_match": true,
+  "base_revision": "cdfeba222cfc0b0e688def09f379e2be17f621d2",
+  "base_gate_copy": {
+    "path": "output/base_flywheel.py",
+    "sha256": "8122e74ae6fd6ddfe23f8a3880c0b016e77672ee6a595e8b84d693b364e6a887"
+  },
+  "work_packet": {
+    "path": "output/work-packet.md",
+    "sha256": "a5c00c7fbd5e5e6758aba06266c28dad2812a08cf8b0db903adf905978c5b415"
+  },
+  "environment": {
+    "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "git": "git version 2.56.1",
+    "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "harness": "codex",
+    "tmpdir": "output/tmp",
+    "dependencies": "Python standard library and git only",
+    "external_services_used": false
+  },
+  "native_tests": {
+    "run_checks": {
+      "command": "python3 scripts/run_checks.py",
+      "exit_code": 0,
+      "scope": "Flywheel implementation self-tests only",
+      "selected": 44,
+      "executed": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pass": true,
+      "stdout": "output/run-checks.stdout.log",
+      "stderr": "output/run-checks.stderr.log"
+    },
+    "unittest_discovery": {
+      "command": "python3 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "selected": 44,
+      "executed": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "stderr": "output/unittest.stderr.log"
+    },
+    "check_repository": {
+      "command": "python3 scripts/check_repository.py",
+      "exit_code": 0,
+      "pass": true,
+      "source_hashes_checked": 60,
+      "authored_markdown_checked": 30,
+      "errors": [],
+      "scope": "local links, dates, JSON syntax, narrow public-safety patterns and pinned-source integrity only",
+      "stdout": "output/check-repository.stdout.log"
+    },
+    "new_regressions_candidate": {
+      "selected": 9,
+      "executed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "log": "output/candidate-regressions.stderr.log"
+    },
+    "new_regressions_base": {
+      "selected": 9,
+      "executed": 9,
+      "failures": 31,
+      "errors": 4,
+      "skipped": 0,
+      "exit_code": 1,
+      "log": "output/base-regressions.stderr.log",
+      "interpretation": "Expected sensitivity failure: 31 failing subtests detect base omissions; four positive-control errors are BOM and three legitimate alias combinations. Identical copied layout passes for candidate."
+    }
+  },
+  "cli_summary": {
+    "recorded_cases": 269,
+    "gate_invocations": 254,
+    "candidate_gate_invocations": 127,
+    "base_gate_invocations": 127,
+    "additional_lifecycle_and_helper_cases": 15,
+    "candidate_contract_mismatches": 3,
+    "base_expectation_mismatches": 0,
+    "tracebacks": 0,
+    "known_bad_cases_rejected_by_candidate_and_accepted_by_base": 60
+  },
+  "cli_cases": [
+    {
+      "case": "positive-control",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.056338
+    },
+    {
+      "case": "positive-control",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.079238
+    },
+    {
+      "case": "unmapped-marker-'- - '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05289
+    },
+    {
+      "case": "unmapped-marker-'- - '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.056087
+    },
+    {
+      "case": "unmapped-marker-'* - '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.047891
+    },
+    {
+      "case": "unmapped-marker-'* - '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049071
+    },
+    {
+      "case": "unmapped-marker-'- 1. '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05129
+    },
+    {
+      "case": "unmapped-marker-'- 1. '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053628
+    },
+    {
+      "case": "unmapped-marker-'1. - '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.047633
+    },
+    {
+      "case": "unmapped-marker-'1. - '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053163
+    },
+    {
+      "case": "unmapped-marker-'- > - '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.04858
+    },
+    {
+      "case": "unmapped-marker-'- > - '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049736
+    },
+    {
+      "case": "unmapped-marker-'-   - '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050651
+    },
+    {
+      "case": "unmapped-marker-'-   - '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055359
+    },
+    {
+      "case": "unmapped-marker-'* '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050784
+    },
+    {
+      "case": "unmapped-marker-'* '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051866
+    },
+    {
+      "case": "unmapped-marker-'+ '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051414
+    },
+    {
+      "case": "unmapped-marker-'+ '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052355
+    },
+    {
+      "case": "unmapped-marker-'  - '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.047204
+    },
+    {
+      "case": "unmapped-marker-'  - '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048319
+    },
+    {
+      "case": "unmapped-marker-'1. '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050932
+    },
+    {
+      "case": "unmapped-marker-'1. '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051965
+    },
+    {
+      "case": "unmapped-marker-'1) '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051078
+    },
+    {
+      "case": "unmapped-marker-'1) '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051388
+    },
+    {
+      "case": "unmapped-marker-'-  '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.046909
+    },
+    {
+      "case": "unmapped-marker-'-  '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049525
+    },
+    {
+      "case": "unmapped-marker-'> - '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053928
+    },
+    {
+      "case": "unmapped-marker-'> - '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05227
+    },
+    {
+      "case": "unmapped-marker-'>- '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051721
+    },
+    {
+      "case": "unmapped-marker-'>- '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050017
+    },
+    {
+      "case": "unmapped-marker-'-\\t'",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.047071
+    },
+    {
+      "case": "unmapped-marker-'-\\t'",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048972
+    },
+    {
+      "case": "unmapped-marker-'\\t* '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048834
+    },
+    {
+      "case": "unmapped-marker-'\\t* '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052976
+    },
+    {
+      "case": "unmapped-marker-'>>> + 3) - '",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049301
+    },
+    {
+      "case": "unmapped-marker-'>>> + 3) - '",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052263
+    },
+    {
+      "case": "html-list",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049305
+    },
+    {
+      "case": "html-list",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050075
+    },
+    {
+      "case": "malformed-id",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.046506
+    },
+    {
+      "case": "malformed-id",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049249
+    },
+    {
+      "case": "missing-description",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05219
+    },
+    {
+      "case": "missing-description",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05031
+    },
+    {
+      "case": "missing-id",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050172
+    },
+    {
+      "case": "missing-id",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050379
+    },
+    {
+      "case": "next-line-space",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.046767
+    },
+    {
+      "case": "next-line-space",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049737
+    },
+    {
+      "case": "next-line-tab",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.057353
+    },
+    {
+      "case": "next-line-tab",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054599
+    },
+    {
+      "case": "next-line-nbsp",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05232
+    },
+    {
+      "case": "next-line-nbsp",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053895
+    },
+    {
+      "case": "next-line-quote",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048793
+    },
+    {
+      "case": "next-line-quote",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052046
+    },
+    {
+      "case": "html-input",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "HTML checkbox input in Markdown inventory; use a task-list row",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053384
+    },
+    {
+      "case": "html-input",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054677
+    },
+    {
+      "case": "html-input-case",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "HTML checkbox input in Markdown inventory; use a task-list row",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051305
+    },
+    {
+      "case": "html-input-case",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052478
+    },
+    {
+      "case": "html-input-quoted-gt",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": false,
+      "elapsed_seconds": 0.050528
+    },
+    {
+      "case": "html-input-quoted-gt",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048464
+    },
+    {
+      "case": "html-input-entity",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": false,
+      "elapsed_seconds": 0.048724
+    },
+    {
+      "case": "html-input-entity",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054363
+    },
+    {
+      "case": "html-input-hex-entity",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": false,
+      "elapsed_seconds": 0.084116
+    },
+    {
+      "case": "html-input-hex-entity",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.118426
+    },
+    {
+      "case": "html-input-newline",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "HTML checkbox input in Markdown inventory; use a task-list row",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055742
+    },
+    {
+      "case": "html-input-newline",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.058092
+    },
+    {
+      "case": "fenced-unmapped-row",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.060956
+    },
+    {
+      "case": "fenced-unmapped-row",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.060925
+    },
+    {
+      "case": "setext-before-row",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.056409
+    },
+    {
+      "case": "setext-before-row",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05545
+    },
+    {
+      "case": "duplicate-id",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "duplicate Markdown inventory IDs",
+      "matches_expected": true,
+      "elapsed_seconds": 0.057687
+    },
+    {
+      "case": "duplicate-id",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "duplicate Markdown inventory IDs",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053759
+    },
+    {
+      "case": "wrong-type",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "wrong ID type in inventory",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05628
+    },
+    {
+      "case": "wrong-type",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.057082
+    },
+    {
+      "case": "whitespace-box-tab",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049446
+    },
+    {
+      "case": "whitespace-box-tab",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054254
+    },
+    {
+      "case": "next-line-box-tab",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.046967
+    },
+    {
+      "case": "next-line-box-tab",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053198
+    },
+    {
+      "case": "whitespace-box-form-feed",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051638
+    },
+    {
+      "case": "whitespace-box-form-feed",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049283
+    },
+    {
+      "case": "next-line-box-form-feed",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.04866
+    },
+    {
+      "case": "next-line-box-form-feed",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.060252
+    },
+    {
+      "case": "whitespace-box-line-separator",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049041
+    },
+    {
+      "case": "whitespace-box-line-separator",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050403
+    },
+    {
+      "case": "next-line-box-line-separator",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053152
+    },
+    {
+      "case": "next-line-box-line-separator",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054203
+    },
+    {
+      "case": "whitespace-box-nbsp",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050458
+    },
+    {
+      "case": "whitespace-box-nbsp",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.047037
+    },
+    {
+      "case": "next-line-box-nbsp",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050943
+    },
+    {
+      "case": "next-line-box-nbsp",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.04883
+    },
+    {
+      "case": "whitespace-box-newline",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05307
+    },
+    {
+      "case": "whitespace-box-newline",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055218
+    },
+    {
+      "case": "next-line-box-newline",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051313
+    },
+    {
+      "case": "next-line-box-newline",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052579
+    },
+    {
+      "case": "whitespace-box-vertical-tab",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049003
+    },
+    {
+      "case": "whitespace-box-vertical-tab",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.047077
+    },
+    {
+      "case": "next-line-box-vertical-tab",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.060058
+    },
+    {
+      "case": "next-line-box-vertical-tab",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.069156
+    },
+    {
+      "case": "whitespace-box-paragraph-separator",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.068608
+    },
+    {
+      "case": "whitespace-box-paragraph-separator",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055627
+    },
+    {
+      "case": "next-line-box-paragraph-separator",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.058996
+    },
+    {
+      "case": "next-line-box-paragraph-separator",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053492
+    },
+    {
+      "case": "whitespace-box-narrow-nbsp",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.058956
+    },
+    {
+      "case": "whitespace-box-narrow-nbsp",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.124527
+    },
+    {
+      "case": "next-line-box-narrow-nbsp",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.056109
+    },
+    {
+      "case": "next-line-box-narrow-nbsp",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.061921
+    },
+    {
+      "case": "whitespace-box-ideographic-space",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05361
+    },
+    {
+      "case": "whitespace-box-ideographic-space",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.058976
+    },
+    {
+      "case": "next-line-box-ideographic-space",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.058174
+    },
+    {
+      "case": "next-line-box-ideographic-space",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053674
+    },
+    {
+      "case": "whitespace-box-nel",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049458
+    },
+    {
+      "case": "whitespace-box-nel",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.047179
+    },
+    {
+      "case": "next-line-box-nel",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050402
+    },
+    {
+      "case": "next-line-box-nel",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.07351
+    },
+    {
+      "case": "whitespace-box-cr",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054235
+    },
+    {
+      "case": "whitespace-box-cr",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054885
+    },
+    {
+      "case": "next-line-box-cr",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051959
+    },
+    {
+      "case": "next-line-box-cr",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055767
+    },
+    {
+      "case": "whitespace-box-crlf",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050259
+    },
+    {
+      "case": "whitespace-box-crlf",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052019
+    },
+    {
+      "case": "next-line-box-crlf",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053031
+    },
+    {
+      "case": "next-line-box-crlf",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054574
+    },
+    {
+      "case": "same-line-plain",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054909
+    },
+    {
+      "case": "same-line-plain",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053547
+    },
+    {
+      "case": "same-line-html-list",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048907
+    },
+    {
+      "case": "same-line-html-list",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054026
+    },
+    {
+      "case": "same-line-br",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052098
+    },
+    {
+      "case": "same-line-br",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053829
+    },
+    {
+      "case": "same-line-form-feed",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048158
+    },
+    {
+      "case": "same-line-form-feed",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.057392
+    },
+    {
+      "case": "same-line-line-separator",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053709
+    },
+    {
+      "case": "same-line-line-separator",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.056048
+    },
+    {
+      "case": "same-line-tab-box",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.057075
+    },
+    {
+      "case": "same-line-tab-box",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05659
+    },
+    {
+      "case": "same-line-nbsp-box",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053642
+    },
+    {
+      "case": "same-line-nbsp-box",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049677
+    },
+    {
+      "case": "positive-crlf",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05395
+    },
+    {
+      "case": "positive-crlf",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053582
+    },
+    {
+      "case": "positive-cr",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053827
+    },
+    {
+      "case": "positive-cr",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.059203
+    },
+    {
+      "case": "positive-bom",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.0558
+    },
+    {
+      "case": "positive-bom",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "empty Markdown inventory is not passing coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050231
+    },
+    {
+      "case": "positive-links",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054749
+    },
+    {
+      "case": "positive-links",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049358
+    },
+    {
+      "case": "positive-checked",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.056676
+    },
+    {
+      "case": "positive-checked",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052747
+    },
+    {
+      "case": "positive-extra-spacing-mapped",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055479
+    },
+    {
+      "case": "positive-extra-spacing-mapped",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "empty Markdown inventory is not passing coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.047786
+    },
+    {
+      "case": "positive-stacked-mapped",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050236
+    },
+    {
+      "case": "positive-stacked-mapped",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "empty Markdown inventory is not passing coverage",
+      "matches_expected": true,
+      "elapsed_seconds": 0.057742
+    },
+    {
+      "case": "harness-claude-alias-one-harness",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: independent same-harness and cross-harness runs required",
+      "matches_expected": true,
+      "elapsed_seconds": 0.0586
+    },
+    {
+      "case": "harness-claude-alias-one-harness",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053655
+    },
+    {
+      "case": "harness-claude-alias-needs-codex",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: Claude-authored work requires Codex verification",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054003
+    },
+    {
+      "case": "harness-claude-alias-needs-codex",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051257
+    },
+    {
+      "case": "harness-codex-case-one-harness",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: independent same-harness and cross-harness runs required",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052771
+    },
+    {
+      "case": "harness-codex-case-one-harness",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053062
+    },
+    {
+      "case": "harness-unknown-author",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "unknown harness: 'claude-opus'; use one of claude, codex, gemini, grok",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055951
+    },
+    {
+      "case": "harness-unknown-author",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055883
+    },
+    {
+      "case": "harness-unknown-executor",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "unknown harness: 'gpt-5'; use one of claude, codex, gemini, grok",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051169
+    },
+    {
+      "case": "harness-unknown-executor",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05273
+    },
+    {
+      "case": "harness-legit-alias",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051398
+    },
+    {
+      "case": "harness-legit-alias",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: independent same-harness and cross-harness runs required",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05347
+    },
+    {
+      "case": "harness-claude-case-needs-codex",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: Claude-authored work requires Codex verification",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05417
+    },
+    {
+      "case": "harness-claude-case-needs-codex",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055667
+    },
+    {
+      "case": "harness-claude-spaces-needs-codex",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: Claude-authored work requires Codex verification",
+      "matches_expected": true,
+      "elapsed_seconds": 0.061009
+    },
+    {
+      "case": "harness-claude-spaces-needs-codex",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054342
+    },
+    {
+      "case": "harness-codex-alias-one-harness",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: independent same-harness and cross-harness runs required",
+      "matches_expected": true,
+      "elapsed_seconds": 0.056413
+    },
+    {
+      "case": "harness-codex-alias-one-harness",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053076
+    },
+    {
+      "case": "harness-unicode-space-alias",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05972
+    },
+    {
+      "case": "harness-unicode-space-alias",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: independent same-harness and cross-harness runs required",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051942
+    },
+    {
+      "case": "harness-gemini-alias",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052045
+    },
+    {
+      "case": "harness-gemini-alias",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: independent same-harness and cross-harness runs required",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052023
+    },
+    {
+      "case": "harness-grok-alias",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049653
+    },
+    {
+      "case": "harness-grok-alias",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: independent same-harness and cross-harness runs required",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049204
+    },
+    {
+      "case": "harness-unicode-lookalike",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "unknown harness: 'cl\u0430ude'; use one of claude, codex, gemini, grok",
+      "matches_expected": true,
+      "elapsed_seconds": 0.047109
+    },
+    {
+      "case": "harness-unicode-lookalike",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052334
+    },
+    {
+      "case": "harness-zero-width-separator",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "unknown harness: 'claude\\u200bcode'; use one of claude, codex, gemini, grok",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052229
+    },
+    {
+      "case": "harness-zero-width-separator",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051865
+    },
+    {
+      "case": "author-harness-null",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054336
+    },
+    {
+      "case": "author-harness-null",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052339
+    },
+    {
+      "case": "executor-harness-null",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051945
+    },
+    {
+      "case": "executor-harness-null",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048031
+    },
+    {
+      "case": "author-harness-number",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051811
+    },
+    {
+      "case": "author-harness-number",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054438
+    },
+    {
+      "case": "executor-harness-number",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.056715
+    },
+    {
+      "case": "executor-harness-number",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055975
+    },
+    {
+      "case": "author-harness-boolean",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053516
+    },
+    {
+      "case": "author-harness-boolean",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051245
+    },
+    {
+      "case": "executor-harness-boolean",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052024
+    },
+    {
+      "case": "executor-harness-boolean",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052931
+    },
+    {
+      "case": "author-harness-list",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055204
+    },
+    {
+      "case": "author-harness-list",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052696
+    },
+    {
+      "case": "executor-harness-list",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054239
+    },
+    {
+      "case": "executor-harness-list",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052452
+    },
+    {
+      "case": "author-harness-object",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051814
+    },
+    {
+      "case": "author-harness-object",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051182
+    },
+    {
+      "case": "executor-harness-object",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053072
+    },
+    {
+      "case": "executor-harness-object",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.04856
+    },
+    {
+      "case": "author-harness-empty",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048752
+    },
+    {
+      "case": "author-harness-empty",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "author identity/harness/context missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048954
+    },
+    {
+      "case": "executor-harness-empty",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054092
+    },
+    {
+      "case": "executor-harness-empty",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor identity/qualification missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048796
+    },
+    {
+      "case": "missing-cross-run",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: independent same-harness and cross-harness runs required",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052707
+    },
+    {
+      "case": "missing-cross-run",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: independent same-harness and cross-harness runs required",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052729
+    },
+    {
+      "case": "author-context",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor requires a separate non-author context",
+      "matches_expected": true,
+      "elapsed_seconds": 0.048813
+    },
+    {
+      "case": "author-context",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor requires a separate non-author context",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050074
+    },
+    {
+      "case": "author-identity",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor must be a unique non-author",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055371
+    },
+    {
+      "case": "author-identity",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "executor must be a unique non-author",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050715
+    },
+    {
+      "case": "missing-feature-mapping",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054748
+    },
+    {
+      "case": "missing-feature-mapping",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05557
+    },
+    {
+      "case": "zero-count",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: zero/unknown executed checks",
+      "matches_expected": true,
+      "elapsed_seconds": 0.062472
+    },
+    {
+      "case": "zero-count",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: zero/unknown executed checks",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052559
+    },
+    {
+      "case": "missing-recording",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: missing actual visual/terminal recording",
+      "matches_expected": true,
+      "elapsed_seconds": 0.061014
+    },
+    {
+      "case": "missing-recording",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: missing actual visual/terminal recording",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053344
+    },
+    {
+      "case": "missing-sensitivity",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: intended defect rejection not demonstrated",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055242
+    },
+    {
+      "case": "missing-sensitivity",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: intended defect rejection not demonstrated",
+      "matches_expected": true,
+      "elapsed_seconds": 0.0514
+    },
+    {
+      "case": "missing-review",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "outside_review: qualified non-author missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.060479
+    },
+    {
+      "case": "missing-review",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "outside_review: qualified non-author missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055361
+    },
+    {
+      "case": "missing-final-verdict",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "final_verification: qualified non-author missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.058127
+    },
+    {
+      "case": "missing-final-verdict",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "final_verification: qualified non-author missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.059959
+    },
+    {
+      "case": "required-skip",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: required/final run is not passing; retain old failures as prior attempts",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052843
+    },
+    {
+      "case": "required-skip",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: required/final run is not passing; retain old failures as prior attempts",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054312
+    },
+    {
+      "case": "help",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "usage: flywheel.py [-h] [--version] {init,snapshot,gate} ...",
+      "matches_expected": true
+    },
+    {
+      "case": "version",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "0.1.0",
+      "matches_expected": true
+    },
+    {
+      "case": "init",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "initialized-not-qualified",
+      "matches_expected": true
+    },
+    {
+      "case": "init-repeat",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "init refuses to overwrite existing files; reconcile adoption manually",
+      "matches_expected": true
+    },
+    {
+      "case": "snapshot-baseline",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "{\n  \"revision\": \"54ca48f0694ece6da5538e96ac9bfaa3dbd151e5\",\n  \"source_sha256\": \"3162b7038bef64926616f140b777bc514855fd48d41502f03da8e1bdafd934c7\"\n}",
+      "matches_expected": true
+    },
+    {
+      "case": "snapshot-repeat",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "{\n  \"revision\": \"54ca48f0694ece6da5538e96ac9bfaa3dbd151e5\",\n  \"source_sha256\": \"3162b7038bef64926616f140b777bc514855fd48d41502f03da8e1bdafd934c7\"\n}",
+      "matches_expected": true
+    },
+    {
+      "case": "snapshot-ignored",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "{\n  \"revision\": \"54ca48f0694ece6da5538e96ac9bfaa3dbd151e5\",\n  \"source_sha256\": \"3162b7038bef64926616f140b777bc514855fd48d41502f03da8e1bdafd934c7\"\n}",
+      "matches_expected": true
+    },
+    {
+      "case": "snapshot-dossier",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "{\n  \"revision\": \"54ca48f0694ece6da5538e96ac9bfaa3dbd151e5\",\n  \"source_sha256\": \"3162b7038bef64926616f140b777bc514855fd48d41502f03da8e1bdafd934c7\"\n}",
+      "matches_expected": true
+    },
+    {
+      "case": "snapshot-content-change",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "{\n  \"revision\": \"54ca48f0694ece6da5538e96ac9bfaa3dbd151e5\",\n  \"source_sha256\": \"57f62e26bfdad1f4600ddfabff79be6372b75d1db896f77692f624d159324180\"\n}",
+      "matches_expected": true
+    },
+    {
+      "case": "snapshot-mode-change",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "{\n  \"revision\": \"54ca48f0694ece6da5538e96ac9bfaa3dbd151e5\",\n  \"source_sha256\": \"bc67f19999717eaac8efe205b226244682959083a56214e54a44c36273b15ce9\"\n}",
+      "matches_expected": true
+    },
+    {
+      "case": "snapshot-deletion",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "{\n  \"revision\": \"54ca48f0694ece6da5538e96ac9bfaa3dbd151e5\",\n  \"source_sha256\": \"2d0fc7640557de6ccfd9e35dd2778a1828bfc7b505892da7d617b71034a17e04\"\n}",
+      "matches_expected": true
+    },
+    {
+      "case": "init-collision",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "init refuses to overwrite existing files; reconcile adoption manually",
+      "matches_expected": true
+    },
+    {
+      "case": "record-help",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "usage: flywheel.py [-h] [--version] {init,snapshot,gate} ...",
+      "matches_expected": true
+    },
+    {
+      "case": "record-nonzero",
+      "gate": "candidate",
+      "expected": 7,
+      "exit_code": 7,
+      "reason": "observed failure control",
+      "matches_expected": true
+    },
+    {
+      "case": "record-overwrite-refused",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "recording failed: FileExistsError",
+      "matches_expected": true
+    },
+    {
+      "case": "stale-source",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "candidate source identity is stale",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049189
+    },
+    {
+      "case": "stale-source",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "candidate source identity is stale",
+      "matches_expected": true,
+      "elapsed_seconds": 0.047258
+    },
+    {
+      "case": "stale-plan",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "receipt plan identity is stale",
+      "matches_expected": true,
+      "elapsed_seconds": 0.051727
+    },
+    {
+      "case": "stale-plan",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "receipt plan identity is stale",
+      "matches_expected": true,
+      "elapsed_seconds": 0.050541
+    },
+    {
+      "case": "stale-recipe",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: stale recipe identity",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053355
+    },
+    {
+      "case": "stale-recipe",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: stale recipe identity",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053513
+    },
+    {
+      "case": "stale-environment",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: environment mismatch",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052177
+    },
+    {
+      "case": "stale-environment",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: environment mismatch",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049305
+    },
+    {
+      "case": "missing-evidence",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "missing artifact: docs/2026/20261205.00/action-log.txt",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053951
+    },
+    {
+      "case": "missing-evidence",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "missing artifact: docs/2026/20261205.00/action-log.txt",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052715
+    },
+    {
+      "case": "tampered-evidence",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "artifact digest mismatch: docs/2026/20261205.00/action-log.txt",
+      "matches_expected": true,
+      "elapsed_seconds": 0.052566
+    },
+    {
+      "case": "tampered-evidence",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "artifact digest mismatch: docs/2026/20261205.00/action-log.txt",
+      "matches_expected": true,
+      "elapsed_seconds": 0.053641
+    },
+    {
+      "case": "escaping-evidence",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "path must stay inside repository",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049985
+    },
+    {
+      "case": "escaping-evidence",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "path must stay inside repository",
+      "matches_expected": true,
+      "elapsed_seconds": 0.049396
+    },
+    {
+      "case": "missing-effect",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: missing actions/native report/effects/cleanup evidence",
+      "matches_expected": true,
+      "elapsed_seconds": 0.058437
+    },
+    {
+      "case": "missing-effect",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: missing actions/native report/effects/cleanup evidence",
+      "matches_expected": true,
+      "elapsed_seconds": 0.05776
+    },
+    {
+      "case": "missing-cleanup",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: cleanup/evidence retention not confirmed",
+      "matches_expected": true,
+      "elapsed_seconds": 0.070604
+    },
+    {
+      "case": "missing-cleanup",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "cli: cleanup/evidence retention not confirmed",
+      "matches_expected": true,
+      "elapsed_seconds": 0.074539
+    },
+    {
+      "case": "unresolved-finding",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "unresolved blocking finding",
+      "matches_expected": true,
+      "elapsed_seconds": 0.060926
+    },
+    {
+      "case": "unresolved-finding",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "unresolved blocking finding",
+      "matches_expected": true,
+      "elapsed_seconds": 0.058603
+    },
+    {
+      "case": "missing-production-approval",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "human exact-artifact production approval is missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.064752
+    },
+    {
+      "case": "missing-production-approval",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "human exact-artifact production approval is missing",
+      "matches_expected": true,
+      "elapsed_seconds": 0.059063
+    },
+    {
+      "case": "stale-production-approval",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "approval does not bind the final plan/receipt",
+      "matches_expected": true,
+      "elapsed_seconds": 0.056925
+    },
+    {
+      "case": "stale-production-approval",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "approval does not bind the final plan/receipt",
+      "matches_expected": true,
+      "elapsed_seconds": 0.057921
+    },
+    {
+      "case": "valid-production-metadata",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.057026
+    },
+    {
+      "case": "valid-production-metadata",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.054828
+    },
+    {
+      "case": "required-optionalized",
+      "gate": "candidate",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.061897
+    },
+    {
+      "case": "required-optionalized",
+      "gate": "base",
+      "expected": 1,
+      "exit_code": 1,
+      "reason": "entire feature/check inventory must map to required scenarios",
+      "matches_expected": true,
+      "elapsed_seconds": 0.062567
+    },
+    {
+      "case": "html-performance-3000",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.219354
+    },
+    {
+      "case": "html-performance-3000",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.056211
+    },
+    {
+      "case": "html-performance-6000",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.623134
+    },
+    {
+      "case": "html-performance-6000",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.055005
+    },
+    {
+      "case": "html-performance-12000",
+      "gate": "candidate",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 2.321339
+    },
+    {
+      "case": "html-performance-12000",
+      "gate": "base",
+      "expected": 0,
+      "exit_code": 0,
+      "reason": "pass",
+      "matches_expected": true,
+      "elapsed_seconds": 0.058948
+    }
+  ],
+  "sensitivity": {
+    "known_bad_case_names": [
+      "unmapped-marker-'- - '",
+      "unmapped-marker-'* - '",
+      "unmapped-marker-'- 1. '",
+      "unmapped-marker-'1. - '",
+      "unmapped-marker-'- > - '",
+      "unmapped-marker-'-   - '",
+      "unmapped-marker-'* '",
+      "unmapped-marker-'+ '",
+      "unmapped-marker-'  - '",
+      "unmapped-marker-'1. '",
+      "unmapped-marker-'1) '",
+      "unmapped-marker-'-  '",
+      "unmapped-marker-'> - '",
+      "unmapped-marker-'>- '",
+      "unmapped-marker-'-\\t'",
+      "unmapped-marker-'\\t* '",
+      "unmapped-marker-'>>> + 3) - '",
+      "html-list",
+      "malformed-id",
+      "missing-description",
+      "missing-id",
+      "next-line-space",
+      "next-line-tab",
+      "next-line-nbsp",
+      "next-line-quote",
+      "html-input",
+      "html-input-case",
+      "html-input-newline",
+      "fenced-unmapped-row",
+      "setext-before-row",
+      "wrong-type",
+      "next-line-box-tab",
+      "next-line-box-form-feed",
+      "next-line-box-line-separator",
+      "next-line-box-nbsp",
+      "next-line-box-newline",
+      "next-line-box-vertical-tab",
+      "next-line-box-paragraph-separator",
+      "next-line-box-narrow-nbsp",
+      "next-line-box-ideographic-space",
+      "next-line-box-nel",
+      "next-line-box-cr",
+      "next-line-box-crlf",
+      "same-line-plain",
+      "same-line-html-list",
+      "same-line-br",
+      "same-line-form-feed",
+      "same-line-line-separator",
+      "same-line-tab-box",
+      "same-line-nbsp-box",
+      "harness-claude-alias-one-harness",
+      "harness-claude-alias-needs-codex",
+      "harness-codex-case-one-harness",
+      "harness-unknown-author",
+      "harness-unknown-executor",
+      "harness-claude-case-needs-codex",
+      "harness-claude-spaces-needs-codex",
+      "harness-codex-alias-one-harness",
+      "harness-unicode-lookalike",
+      "harness-zero-width-separator"
+    ],
+    "note": "Base already blocks some dash-prefixed Unicode-whitespace boxes, so those are preserved rejection controls, not invented base bypasses. Both implementations were actually run for every paired case."
+  },
+  "prior_finding_rechecks": [
+    {
+      "id": "V-01",
+      "result": "fixed",
+      "cases": [
+        "whitespace-box-form-feed",
+        "whitespace-box-line-separator"
+      ],
+      "candidate": 1,
+      "base": 1,
+      "note": "This prior candidate-1 regression was already rejected by the base."
+    },
+    {
+      "id": "V-02",
+      "result": "fixed",
+      "cases": [
+        "next-line-tab",
+        "next-line-nbsp",
+        "next-line-quote"
+      ],
+      "candidate": 1,
+      "base": 0
+    },
+    {
+      "id": "prior-F1",
+      "result": "fixed",
+      "cases": [
+        "same-line-plain",
+        "same-line-html-list",
+        "same-line-br",
+        "same-line-form-feed",
+        "same-line-line-separator"
+      ],
+      "candidate": 1,
+      "base": 0
+    },
+    {
+      "id": "dashboard-drift",
+      "result": "fixed",
+      "method": "Static candidate/base diff inspection; candidate 1 failures retained and candidate 2 pending status explicit."
+    },
+    {
+      "id": "hard-coded-builder-recipe",
+      "result": "fixed",
+      "method": "Static candidate/base diff inspection; candidate recipe derives author harness from the accepted packet."
+    }
+  ],
+  "inventory_parity": [
+    {
+      "path": "docs/testing/FEATURES.md",
+      "candidate": [
+        "FEAT-ADOPTION",
+        "FEAT-GATE",
+        "FEAT-INIT",
+        "FEAT-POLICY",
+        "FEAT-RECORDING",
+        "FEAT-SKILL",
+        "FEAT-SNAPSHOT"
+      ],
+      "base": [
+        "FEAT-ADOPTION",
+        "FEAT-GATE",
+        "FEAT-INIT",
+        "FEAT-POLICY",
+        "FEAT-RECORDING",
+        "FEAT-SKILL",
+        "FEAT-SNAPSHOT"
+      ],
+      "identical": true
+    },
+    {
+      "path": "docs/testing/CHECKLIST.md",
+      "candidate": [
+        "CHECK-APPROVAL",
+        "CHECK-CONSUMER",
+        "CHECK-FRESHNESS",
+        "CHECK-INDEPENDENCE",
+        "CHECK-INVENTORY",
+        "CHECK-PUBLICATION",
+        "CHECK-REGRESSION",
+        "LEARN-DANGLING-SYMLINK",
+        "LEARN-EVIDENCE-PRIVACY",
+        "LEARN-GIT-PATH",
+        "LEARN-HARNESS-CASE",
+        "LEARN-INVENTORY-FORMAT",
+        "LEARN-TASK-LIST-SYNTAX"
+      ],
+      "base": [
+        "CHECK-APPROVAL",
+        "CHECK-CONSUMER",
+        "CHECK-FRESHNESS",
+        "CHECK-INDEPENDENCE",
+        "CHECK-INVENTORY",
+        "CHECK-PUBLICATION",
+        "CHECK-REGRESSION",
+        "LEARN-DANGLING-SYMLINK",
+        "LEARN-EVIDENCE-PRIVACY",
+        "LEARN-GIT-PATH",
+        "LEARN-HARNESS-CASE",
+        "LEARN-INVENTORY-FORMAT",
+        "LEARN-TASK-LIST-SYNTAX"
+      ],
+      "identical": true
+    },
+    {
+      "path": "templates/FEATURES.md",
+      "candidate": [
+        "FEAT-REPLACE"
+      ],
+      "base": [
+        "FEAT-REPLACE"
+      ],
+      "identical": true
+    },
+    {
+      "path": "templates/CHECKLIST.md",
+      "candidate": [
+        "CHECK-FRESH-EVIDENCE",
+        "CHECK-INDEPENDENCE",
+        "CHECK-ONE-WAY",
+        "CHECK-REAL-BOUNDARY"
+      ],
+      "base": [
+        "CHECK-FRESH-EVIDENCE",
+        "CHECK-INDEPENDENCE",
+        "CHECK-ONE-WAY",
+        "CHECK-REAL-BOUNDARY"
+      ],
+      "identical": true
+    }
+  ],
+  "effect_readback": [
+    {
+      "case": "init-file-readback",
+      "four_files_match_sources": true,
+      "sentinel_preserved": true
+    },
+    {
+      "case": "repeat-readback",
+      "files_unchanged": true
+    },
+    {
+      "case": "snapshot-deterministic",
+      "pass_check": true
+    },
+    {
+      "case": "snapshot-ignored",
+      "pass_check": true
+    },
+    {
+      "case": "snapshot-dossier",
+      "pass_check": true
+    },
+    {
+      "case": "snapshot-content-change",
+      "pass_check": true
+    },
+    {
+      "case": "snapshot-mode-change",
+      "pass_check": true
+    },
+    {
+      "case": "snapshot-deletion",
+      "pass_check": true
+    },
+    {
+      "case": "collision-readback",
+      "pass_check": true
+    },
+    {
+      "case": "recording-readback",
+      "pass_check": true
+    }
+  ],
+  "performance": [
+    {
+      "case": "stacked-markers",
+      "exit_code": 0,
+      "result": {
+        "elapsed_seconds": 0.01628079079091549,
+        "characters": 200001,
+        "matches": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "case": "long-open-bracket",
+      "exit_code": 0,
+      "result": {
+        "elapsed_seconds": 0.0006265831179916859,
+        "characters": 200003,
+        "matches": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "case": "long-whitespace",
+      "exit_code": 0,
+      "result": {
+        "elapsed_seconds": 0.01610887493006885,
+        "characters": 200001,
+        "matches": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "case": "html-repeated-open",
+      "exit_code": 0,
+      "result": {
+        "elapsed_seconds": 3.531863040989265,
+        "characters": 105000,
+        "matches": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  ],
+  "outside_review": {
+    "record": "output/outside-review.md",
+    "verdict": "fail",
+    "distinct_from_runtime_verdict": true
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocking",
+      "class": "product defect",
+      "description": "HTML checkbox detection misses quoted greater-than signs before the type attribute and character references inside type=checkbox. Three candidate CLI cases pass with an unmapped checkbox input; required coverage silently disappears.",
+      "source_locations": [
+        "scripts/flywheel.py:30",
+        "scripts/flywheel.py:128"
+      ],
+      "repro": {
+        "driver": "output/verify_driver.py",
+        "case_names": [
+          "html-input-quoted-gt",
+          "html-input-entity",
+          "html-input-hex-entity"
+        ],
+        "steps": [
+          "Create a baseline with tests/fixture.py setup_fixture.",
+          "Append one of the listed HTML inputs to features.md.",
+          "Rebind the inventory digest, source snapshot, accepted plan hash and receipt/run/review/final identities.",
+          "Invoke the actual candidate gate with --repo, --plan and --receipt."
+        ],
+        "inputs": [
+          "<input title=\">\" type=\"checkbox\"> FEAT-UNMAPPED: Required.",
+          "<input type=\"check&#98;ox\"> FEAT-UNMAPPED: Required.",
+          "<input type=\"&#x63;heckbox\"> FEAT-UNMAPPED: Required."
+        ],
+        "expected": "Exit 1: HTML checkbox input rejected.",
+        "actual": "Exit 0, status pass, feature_count 1 under both candidate and base.",
+        "evidence": [
+          "output/cli-cases.json",
+          "output/cli-session.cast",
+          "output/html-oracle.json"
+        ]
+      },
+      "disposition": "Return to builder; no product fix authored; requires regression checks and independent re-verification."
+    },
+    {
+      "id": "F2",
+      "severity": "non-blocking",
+      "class": "product defect",
+      "description": "The new HTML_CHECKBOX regex repeatedly scans overlapping suffixes on repeated unterminated <input prefixes. Actual candidate CLI times grow from 0.219s to 0.623s to 2.321s for 3000/6000/12000 prefixes; base remains about 0.06s. This is a measured pathological-input performance regression; no timeout or universal runtime limit is claimed.",
+      "source_locations": [
+        "scripts/flywheel.py:30",
+        "scripts/flywheel.py:128"
+      ],
+      "repro": {
+        "driver": "output/final_probes.py",
+        "case_names": [
+          "html-performance-3000",
+          "html-performance-6000",
+          "html-performance-12000"
+        ],
+        "steps": [
+          "Append the string <input repeated N times to an otherwise valid feature inventory.",
+          "Rebind all affected identities and run candidate and base gate subprocesses with identical fixtures."
+        ],
+        "evidence": [
+          "output/final-probe-cases.json",
+          "output/final-probes.cast",
+          "output/performance.json"
+        ]
+      },
+      "disposition": "Return to builder for bounded or linear HTML scanning; non-blocking because no performance budget was specified."
+    }
+  ],
+  "cleanup": {
+    "git_status_porcelain": "",
+    "tracked_changes_absent": true,
+    "temporary_directory_entries": [
+      ".tmpk3X7bS",
+      ".tmpA3QUym"
+    ],
+    "final_snapshot": {
+      "revision": "3078991bc5fd28b372b4e03dc9ba4dde806b6c56",
+      "source_sha256": "f821b31652667bd92d895c5dc3ba6d36d11ee9ff92c86fc30e105e112c4bae53"
+    },
+    "snapshot_exit": 0,
+    "owned_temp_repositories_removed": true,
+    "owned_temp_prefixes": [
+      "cli-",
+      "lifecycle-",
+      "collision-",
+      "regression-",
+      "final-"
+    ],
+    "remaining_entries_note": "Two empty dot-prefixed directories predate the verifier drivers and have no established ownership; left untouched. No verifier-created repository remains.",
+    "evidence_retained": true,
+    "tracked_files_modified": false,
+    "commits_created": false,
+    "pushed": false,
+    "published": false,
+    "deployed": false,
+    "status": "pass"
+  },
+  "evidence": {
+    "drivers": [
+      "output/verify_driver.py",
+      "output/supplemental.py",
+      "output/final_probes.py"
+    ],
+    "recordings": [
+      "output/cli-session.cast",
+      "output/supplemental-session.cast",
+      "output/final-probes.cast",
+      "output/help.cast",
+      "output/nonzero.cast"
+    ],
+    "raw_case_records": [
+      "output/cli-cases.json",
+      "output/supplemental-cli-cases.json",
+      "output/final-probe-cases.json"
+    ],
+    "full_diff": "output/candidate.diff"
+  },
+  "retained_attempts": [
+    "All expected failing CLI mutations and their subprocess output are preserved in the case records and recordings.",
+    "Base regression failures and positive-control errors are retained separately from the candidate regression pass.",
+    "Read-only inspection initially used a nonexistent .github/workflows/verify.yml path; corrected discovery found and reviewed .github/workflows/ci.yml. No product execution depended on the failed read.",
+    "A read-only search for tests/__pycache__ and scripts/__pycache__ reported they do not exist; no cache files were removed."
+  ],
+  "limits": [
+    "This is only the independent Codex seat; the separate Claude seat and human release decision are not claimed.",
+    "No external CI operating-system/Python matrix execution was performed.",
+    "HTML type semantics were independently checked using the standard-library HTMLParser; no browser rendering is claimed.",
+    "Synthetic evidence and approval records test metadata consistency only and do not authorize release."
+  ],
+  "finished_at": "2026-12-05T22:11:40.562510+00:00",
+  "verdict": "fail"
+}

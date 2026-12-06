@@ -18,7 +18,40 @@ import sys
 
 VERSION = "0.1.0"
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
-INVENTORY = re.compile(r"^- \[[ xX]\] ((?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):\s+\S", re.M)
+# Any Markdown task-list item is an inventory row, whatever its bullet/ordered marker, indentation,
+# blockquote, or nesting (including several container markers on one line, e.g. "- - [ ]").
+_MARKER = r"(?:[-*+]|[0-9]{1,9}[.)])"  # CommonMark ordered markers use ASCII digits only
+TASK_ITEM = r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]+"
+# A list item whose content starts with "[" and that names an inventory ID anywhere on its line is a
+# would-be inventory row, so it must be a valid row: typos such as "[]", "[TODO]", an unclosed "[WIP" or a
+# link before the ID fail as malformed instead of hiding a required item. Without an ID the item cannot be
+# an inventory entry, so link-led prose ("[Spec](recipe.md)", "[Ref][ref]", "[Spec]") is left alone; any
+# box a renderer would draw is still caught by the whole-file CHECKBOX accounting below.
+# An escaped "\[" renders as "[", and an ID prefix may be spelled with an escaped or entity hyphen
+# ("FEAT\-X", "FEAT&#45;X"), so the would-be check matches the rendered shape, not just the literal one.
+WOULD_BE_ROW = re.compile(TASK_ITEM + r"\\?\[")
+WOULD_BE_CONTENT = re.compile(r"[ \t]*\\?\[")
+INVENTORY_ID = re.compile(r"(?:FEAT|CHECK|LEARN)(?![A-Za-z0-9])")
+# A list item may start with a blank line ("-" alone), so its content begins on the next line.
+EMPTY_ITEM = re.compile(r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]*$")
+INVENTORY = re.compile(TASK_ITEM + r"(?P<box>\[[ xX]\])[ \t]+(?P<id>(?:FEAT|CHECK|LEARN)-[A-Z0-9_-]+):(?P<rest>.*)$")
+MARKER = re.compile(_MARKER)
+LIST_MARKER = re.compile(r"[ \t]*" + _MARKER + r"(?:[ \t]|$)")
+# Anything a repository renderer may draw as a checkbox: a box holding x/X, "~" (GitLab's inapplicable
+# item), any Unicode whitespace (including line breaks, form feed, U+2028 and no-break space) or U+FEFF, which
+# JavaScript-based renderers treat as whitespace. HTML input
+# elements are rejected outright rather than parsed, because quoting and character references make
+# attribute matching unreliable.
+CHECKBOX = re.compile(r"\[[\sxX~\ufeff]\]")
+HTML_INPUT = re.compile(r"<input(?![A-Za-z0-9-])", re.I)
+# Canonical coding harnesses and accepted spellings (after case-folding and separator normalization).
+HARNESSES = {
+    "claude": {"claude", "claude-code"},
+    "codex": {"codex", "codex-cli", "openai-codex"},
+    "gemini": {"gemini", "gemini-cli"},
+    "grok": {"grok", "grok-cli"},
+}
+HARNESS_ALIASES = {alias: name for name, aliases in HARNESSES.items() for alias in aliases}
 DOSSIER = re.compile(r"docs/\d{4}/\d{8}\.\d{2}(?:/|$)")
 REVIEW_CATEGORIES = {"product", "architecture", "code-quality", "verification", "gate-integrity", "security-privacy"}
 SURFACES = {"web", "android", "ios", "robotics", "cli", "api", "library", "desktop", "docs", "infrastructure"}
@@ -105,14 +138,159 @@ def snapshot(repo: Path):
 
 
 def inventory(repo, ref, prefix):
-    text = artifact(repo, ref).read_text(encoding="utf-8")
-    ids = INVENTORY.findall(text)
-    rows = re.findall(r"^- \[[^\]]*\].*$", text, re.M)
-    require(len(rows) == len(ids), "malformed Markdown inventory row; every checkbox needs a valid stable ID and description")
+    text = artifact(repo, ref).read_text(encoding="utf-8").removeprefix("\ufeff")
+    # Split only on Markdown line endings; str.splitlines() would also split on form feed or U+2028.
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    def line_of(position):
+        return text.count("\n", 0, position) + 1
+    html_input = HTML_INPUT.search(text)
+    if html_input:
+        raise GateError(f"HTML input element in Markdown inventory (line {line_of(html_input.start())}); checkboxes must be task-list rows")
+    ids, boxes, offset = [], set(), 0
+    lines = text.split("\n")
+    for number, line in enumerate(lines, 1):
+        following = lines[number] if number < len(lines) else ""
+        row = INVENTORY.match(line)
+        if row is not None:
+            rest = row.group("rest")
+            if visible(rest):  # description on the ID's line, after any Unicode space
+                described = rest[:1].isspace()
+            else:  # otherwise only spaces/tabs may follow, and the description wraps to the next line
+                described = rest.strip(" \t") == "" and wrapped_description(line, row.start("box"), following)
+            if not described:
+                row = None
+        if row is not None or would_be_row(line, following):
+            require(row is not None, f"malformed Markdown inventory row (line {number}); every checkbox needs a valid stable ID and a description on its line or an indented next line")
+            ids.append(row.group("id"))
+            boxes.add(offset + row.start("box"))
+        offset += len(line) + 1
+    # Every checkbox-like token in the file must be the box of exactly one valid row, so nothing that
+    # renders as a checkbox (same line, next line, inline HTML) can silently drop out of coverage.
+    for box in CHECKBOX.finditer(text):
+        if box.start() not in boxes:  # build the message only on failure: line_of() is O(file size)
+            raise GateError(f"checkbox outside a valid Markdown inventory row (line {line_of(box.start())}); it would silently drop coverage")
     require(len(ids) == len(set(ids)), "duplicate Markdown inventory IDs")
     require(all(x.startswith(prefix) for x in ids), "wrong ID type in inventory")
     require(bool(ids), "empty Markdown inventory is not passing coverage")
     return set(ids)
+
+
+# Hangul fillers are letters to Unicode but render blank.
+BLANK_LETTERS = frozenset("\u115f\u1160\u3164\uffa0")
+
+
+def visible(text):
+    """True if text holds a letter or digit that renders. Whitespace, separators, format characters
+    (U+FEFF, zero-width space), combining marks, symbols such as the blank braille cell and Hangul fillers
+    do not count, so a description cannot be made of characters that render nothing."""
+    return any(char.isalnum() and char not in BLANK_LETTERS for char in text)
+
+
+def advance(column, char):
+    """Column after a space or tab, with CommonMark's tab stops of 4."""
+    return column + 4 - column % 4 if char == "\t" else column + 1
+
+
+def skip_blank(line, index, column, partial, limit=None):
+    """Consume spaces and tabs from index until column reaches limit (all of them when limit is None).
+    partial means the tab at index already lost one column to a '>' before it."""
+    while index < len(line) and line[index] in " \t" and (limit is None or column < limit):
+        column = advance(column - 1 if partial else column, line[index])
+        index, partial = index + 1, False
+    return index, column, partial
+
+
+def skip_quote(line, index, column, partial):
+    """Consume optional blanks, a '>' and its one optional following column, as CommonMark does: a
+    following tab loses only one column and the rest of it stays as indentation. None if no '>'."""
+    index, column, partial = skip_blank(line, index, column, partial)
+    if index == len(line) or line[index] != ">":
+        return None
+    index, column = index + 1, column + 1
+    if index < len(line) and line[index] == " ":
+        index, column = index + 1, column + 1
+    elif index < len(line) and line[index] == "\t":
+        if advance(column, "\t") == column + 1:
+            index, column = index + 1, column + 1
+        else:
+            column, partial = column + 1, True
+    return index, column, partial
+
+
+def containers(prefix):
+    """The containers a row's prefix opens, outermost first: ">" for a blockquote, or for a list item the
+    number of columns (leading indent, marker and following spaces) its content sits after the previous
+    container's content column."""
+    found, index, column, partial = [], 0, 0, False
+    while index < len(prefix):
+        start = column
+        index, column, partial = skip_blank(prefix, index, column, partial)
+        if index == len(prefix):
+            break
+        if prefix[index] == ">":
+            index, column, partial = skip_quote(prefix, index, column, partial)
+            found.append(">")
+            continue
+        marker = MARKER.match(prefix, index)
+        index, column = marker.end(), column + len(marker.group())
+        index, column, partial = skip_blank(prefix, index, column, False)
+        found.append(column - start)
+    return found
+
+
+def enter(found, line):
+    """The rest of line after it re-enters the containers found by containers(): each '>' in order and each
+    list item's full indent. None if the line leaves any of them."""
+    # base is the column each list indent is measured from: the previous list item's content column, or
+    # the column after a '>'. A tab that overshoots one indent counts toward the next nested one.
+    index = column = base = 0
+    partial = False
+    for container in found:
+        if container == ">":
+            entered = skip_quote(line, index, column, partial)
+            if entered is None:
+                return None
+            index, column, partial = entered
+            base = column
+        else:
+            base += container
+            index, column, partial = skip_blank(line, index, column, partial, base)
+            if column < base:
+                return None
+    return line[index:]
+
+
+def wrapped_description(row_line, box_start, following):
+    """An empty row description may continue on the next line only if that line re-enters every container
+    of the row, so CommonMark keeps it in the row's paragraph, and then starts with ordinary text rather
+    than a new block (list, quote, heading, break, fence or HTML)."""
+    rest = enter(containers(row_line[:box_start]), following)
+    if rest is None:
+        return False
+    content = rest.lstrip(" \t")
+    first = content[:1]
+    starts_text = first.isalnum() or (first != "" and first in "`\"'([" and not content.startswith("```"))
+    return starts_text and visible(content) and not LIST_MARKER.match(content)
+
+
+def would_be_row(line, following):
+    """True if a list item that is not a valid row starts with "[" (or an escaped "\\[") and names an
+    inventory ID, on the marker's line or, for an item that starts with a blank line, on its next line."""
+    if WOULD_BE_ROW.match(line):
+        return INVENTORY_ID.search(line) is not None
+    if EMPTY_ITEM.match(line):
+        # An item that starts blank takes its content indent from the marker width plus one space.
+        rest = enter(containers(line.rstrip(" \t") + " "), following)
+        return rest is not None and WOULD_BE_CONTENT.match(rest) is not None and INVENTORY_ID.search(rest) is not None
+    return False
+
+
+def harness(value):
+    """Canonical harness name, so case, separator or alias variants cannot pose as another harness."""
+    require(isinstance(value, str), "unknown harness: missing")
+    key = re.sub(r"[\s_]+", "-", value.strip().casefold())
+    require(key in HARNESS_ALIASES, f"unknown harness: {value!r}; use one of {', '.join(sorted(HARNESSES))}")
+    return HARNESS_ALIASES[key]
 
 
 def timestamp(value):
@@ -147,7 +325,7 @@ def validate(repo: Path, plan_path: Path, receipt_path: Path, stage="verificatio
         require(all(nonempty(author.get(k)) for k in ("id", "harness", "context_id")), "author identity/harness/context missing")
         require(author["id"] not in author_ids, "duplicate author identity")
         author_ids.add(author["id"])
-        author_harnesses.add(author["harness"])
+        author_harnesses.add(harness(author["harness"]))
         author_contexts.add(author["context_id"])
     actors = {}
     contexts = set()
@@ -156,7 +334,7 @@ def validate(repo: Path, plan_path: Path, receipt_path: Path, stage="verificatio
         require(actor["id"] not in actors and actor["id"] not in author_ids, "executor must be a unique non-author")
         require(actor["context_id"] not in author_contexts and actor["context_id"] not in contexts, "executor requires a separate non-author context")
         require(isinstance(actor.get("capabilities"), list) and bool(actor["capabilities"]), "executor capability missing")
-        actors[actor["id"]] = actor
+        actors[actor["id"]] = {**actor, "harness": harness(actor["harness"])}
         contexts.add(actor["context_id"])
     require(bool(actors), "no independent executors")
     scenarios = {}

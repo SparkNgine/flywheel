@@ -1,0 +1,4982 @@
+{
+ "verifier_harness": "claude",
+ "verifier_role": "independent non-author verifier (fresh context), candidate 9",
+ "candidate_revision": "65cdba432e29bc7dadb0e33ab0b47533691be1b0",
+ "base_revision": "cdfeba222cfc0b0e688def09f379e2be17f621d2",
+ "source_sha256_expected": "47c235fb07d638e9fbc70d691361deead5aebd39d59a06a4a75ae414ab6a4d1c",
+ "source_sha256_observed": "47c235fb07d638e9fbc70d691361deead5aebd39d59a06a4a75ae414ab6a4d1c",
+ "identity_check": "pass (git rev-parse HEAD and `python3 scripts/flywheel.py snapshot` both match the packet)",
+ "environment": {
+  "python": "3.13.7",
+  "git": "git version 2.56.1",
+  "os": "Darwin 27.2.0 arm64",
+  "tmpdir": "output/tmp",
+  "reference_renderer": "marked 15.0.12 (preinstalled locally as a dependency of another CLI; nothing downloaded) used only to corroborate Markdown structure"
+ },
+ "native_tests": {
+  "run_checks": {
+   "command": "python3 scripts/run_checks.py",
+   "exit_code": 0,
+   "selected": 56,
+   "executed": 56,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "log": "output/native/run_checks.txt"
+  },
+  "check_repository": {
+   "command": "python3 scripts/check_repository.py",
+   "exit_code": 0,
+   "pass": true,
+   "source_hashes_checked": 60,
+   "authored_markdown_checked": 30,
+   "errors": 0,
+   "log": "output/native/check_repository.txt"
+  },
+  "regression_tests_against_base_gate": {
+   "command": "python3 -m unittest discover -s tests -t tests (in output/basetree with upstream/main scripts/flywheel.py)",
+   "ran": 56,
+   "failures": 84,
+   "errors": 12,
+   "note": "All new inventory and harness regression tests fail or error against the base gate (subtests counted individually). Three test_cli failures are an artifact of the partial verifier tree (templates/skills absent), not of the base gate.",
+   "log": "output/native/base-gate-tests.txt"
+  },
+  "existing_inventory_parity": {
+   "result": "same IDs as base for docs/testing/CHECKLIST.md (13), docs/testing/FEATURES.md (7), templates/CHECKLIST.md (4), templates/FEATURES.md (1); non-inventory Markdown rejected by both",
+   "log": "output/native/inventory-parity.txt"
+  }
+ },
+ "cli_summary": {
+  "total_runs": 481,
+  "candidate_runs": 260,
+  "base_runs": 221,
+  "mismatches": 11,
+  "mismatch_cases": [
+   "TQ-01",
+   "TQ-02",
+   "TQ-03",
+   "TQ-04",
+   "TQ-05",
+   "TL-01",
+   "TL-02",
+   "TL-03",
+   "TL-04",
+   "TL-05",
+   "TL-W1"
+  ],
+  "tracebacks": 0,
+  "max_seconds": 0.135,
+  "driver": "output/driver.py, cases from output/make_cases.py and output/make_adversarial.py; logs output/cases/*-log.txt",
+  "verifier_expectation_corrections": [
+   "HN-26 base expectation changed pass->block: base already requires Codex for a literal 'claude' author.",
+   "V8C1-12 originally '>-' then '>  [TODO] ...' (one column short in CommonMark); replaced by the fully indented '>-' then '>   [TODO] ...' (blocks) and the short form moved to V8C1-L6 (left alone, passes).",
+   "TQ-06/TQ-07 expectation block->pass: the tab after '>' starts at column 3 and spans one column, which '>' consumes, so per CommonMark it is not item content.",
+   "TL-W2 expectation pass->block: a continuation relying on a tab partly consumed by '>' is documented fail-closed."
+  ]
+ },
+ "cli_cases": [
+  {
+   "case": "POS-01: positive control: baseline fixture",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "POS-01: positive control: baseline fixture",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-01: hidden row '* [ ] FEAT-HIDDEN: Star bullet.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-01: hidden row '* [ ] FEAT-HIDDEN: Star bullet.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-02: hidden row '+ [ ] FEAT-HIDDEN: Plus bullet.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-02: hidden row '+ [ ] FEAT-HIDDEN: Plus bullet.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-03: hidden row '  - [ ] FEAT-HIDDEN: Nested item.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-03: hidden row '  - [ ] FEAT-HIDDEN: Nested item.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-04: hidden row '1. [ ] FEAT-HIDDEN: Ordered item.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-04: hidden row '1. [ ] FEAT-HIDDEN: Ordered item.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-05: hidden row '1) [ ] FEAT-HIDDEN: Paren ordered item.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-05: hidden row '1) [ ] FEAT-HIDDEN: Paren ordered item.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-06: hidden row '-  [ ] FEAT-HIDDEN: Extra spacing.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-06: hidden row '-  [ ] FEAT-HIDDEN: Extra spacing.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-07: hidden row '-\\t[ ] FEAT-HIDDEN: Tab after marker.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-07: hidden row '-\\t[ ] FEAT-HIDDEN: Tab after marker.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-08: hidden row '> - [ ] FEAT-HIDDEN: Quoted item.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-08: hidden row '> - [ ] FEAT-HIDDEN: Quoted item.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-09: hidden row '>> - [ ] FEAT-HIDDEN: Double quote.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-09: hidden row '>> - [ ] FEAT-HIDDEN: Double quote.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-10: hidden row '- - [ ] FEAT-HIDDEN: Stacked bullets.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-10: hidden row '- - [ ] FEAT-HIDDEN: Stacked bullets.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-11: hidden row '* - [ ] FEAT-HIDDEN: Mixed stacked.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-11: hidden row '* - [ ] FEAT-HIDDEN: Mixed stacked.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-12: hidden row '- 1. [ ] FEAT-HIDDEN: Ordered in bullet.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-12: hidden row '- 1. [ ] FEAT-HIDDEN: Ordered in bullet.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-13: hidden row '1. - [ ] FEAT-HIDDEN: Bullet in ordered.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-13: hidden row '1. - [ ] FEAT-HIDDEN: Bullet in ordered.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.057,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-14: hidden row '- > - [ ] FEAT-HIDDEN: Quote in bullet.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-14: hidden row '- > - [ ] FEAT-HIDDEN: Quote in bullet.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-15: hidden row '-   - [ ] FEAT-HIDDEN: Spaced stack.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-15: hidden row '-   - [ ] FEAT-HIDDEN: Spaced stack.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.057,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-16: hidden row '<li>[ ] FEAT-HIDDEN: HTML list item.</li>'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-16: hidden row '<li>[ ] FEAT-HIDDEN: HTML list item.</li>'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-17: hidden row '<ul><li>[x] FEAT-HIDDEN: HTML ul li.</li></ul>'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "MK-17: hidden row '<ul><li>[x] FEAT-HIDDEN: HTML ul li.</li></ul>'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-01: box holding tab on a star bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-01: box holding tab on a star bullet",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-02: box holding form feed on a star bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-02: box holding form feed on a star bullet",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-03: box holding U+2028 on a star bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-03: box holding U+2028 on a star bullet",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.06,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-04: box holding no-break space on a star bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-04: box holding no-break space on a star bullet",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-05: box holding newline on a star bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-05: box holding newline on a star bullet",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-06: box holding ideographic space on a star bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-06: box holding ideographic space on a star bullet",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-07: box holding NEL on a star bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-07: box holding NEL on a star bullet",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-08: box holding vertical tab on a star bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-08: box holding vertical tab on a star bullet",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-09: box holding GitLab ~ on a star bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-09: box holding GitLab ~ on a star bullet",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-10: box holding U+FEFF on a star bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-10: box holding U+FEFF on a star bullet",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-11: GitLab [~] on a dash bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-11: GitLab [~] on a dash bullet",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-12: GitLab [~] on the mapped ID itself",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-12: GitLab [~] on the mapped ID itself",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-13: U+FEFF box later in prose",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WS-13: U+FEFF box later in prose",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "NL-01: next-line box '-\\n  [ ] FEAT-HIDDEN: Next-line box.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "NL-01: next-line box '-\\n  [ ] FEAT-HIDDEN: Next-line box.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "NL-02: next-line box '1.\\n   [x] FEAT-HIDDEN: Ordered next-line box.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "NL-02: next-line box '1.\\n   [x] FEAT-HIDDEN: Ordered next-line box.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "NL-03: next-line box '> -\\n>   [ ] FEAT-HIDDEN: Quoted next-line box.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "NL-03: next-line box '> -\\n>   [ ] FEAT-HIDDEN: Quoted next-line box.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "NL-04: next-line box '-\\n  [~] FEAT-HIDDEN: Next-line GitLab box.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "NL-04: next-line box '-\\n  [~] FEAT-HIDDEN: Next-line GitLab box.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-01: second box on row line ' [X] FEAT-HIDDEN: Hidden.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-01: second box on row line ' [X] FEAT-HIDDEN: Hidden.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-02: second box on row line ' <li>[ ] FEAT-HIDDEN: Hidden.</li>'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-02: second box on row line ' <li>[ ] FEAT-HIDDEN: Hidden.</li>'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-03: second box on row line '<br>- [ ] FEAT-HIDDEN: Hidden.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-03: second box on row line '<br>- [ ] FEAT-HIDDEN: Hidden.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-04: second box on row line '\\x0c- [ ] FEAT-HIDDEN: Hidden.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-04: second box on row line '\\x0c- [ ] FEAT-HIDDEN: Hidden.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-05: second box on row line '\\u2028- [ ] FEAT-HIDDEN: Hidden.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-05: second box on row line '\\u2028- [ ] FEAT-HIDDEN: Hidden.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-06: second box on row line '\\u2029- [ ] FEAT-HIDDEN: Hidden.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-06: second box on row line '\\u2029- [ ] FEAT-HIDDEN: Hidden.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-07: second box on row line '\\x85- [ ] FEAT-HIDDEN: Hidden.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-07: second box on row line '\\x85- [ ] FEAT-HIDDEN: Hidden.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-08: second box on row line ' [~] FEAT-HIDDEN: Hidden.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.056,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-08: second box on row line ' [~] FEAT-HIDDEN: Hidden.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-09: second box on row line '<br>- [\\ufeff] FEAT-HIDDEN: Hidden.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-09: second box on row line '<br>- [\\ufeff] FEAT-HIDDEN: Hidden.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-10: second box on row line ' `[x]` code-span box.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.056,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "SB-10: second box on row line ' `[x]` code-span box.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-01: HTML input '<input type=\"checkbox\"> FEAT-HIDDEN: Input.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-01: HTML input '<input type=\"checkbox\"> FEAT-HIDDEN: Input.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-02: HTML input '<INPUT TYPE=CHECKBOX> FEAT-HIDDEN: Upper.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-02: HTML input '<INPUT TYPE=CHECKBOX> FEAT-HIDDEN: Upper.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-03: HTML input '<input\\ntype=checkbox> FEAT-HIDDEN: Across lines.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-03: HTML input '<input\\ntype=checkbox> FEAT-HIDDEN: Across lines.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-04: HTML input '<input/type=checkbox> FEAT-HIDDEN: Slash.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-04: HTML input '<input/type=checkbox> FEAT-HIDDEN: Slash.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-05: HTML input \"<Input type='checkbox' checked/> FEAT-HIDDEN: Mixed case.\"",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-05: HTML input \"<Input type='checkbox' checked/> FEAT-HIDDEN: Mixed case.\"",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-06: HTML input '<input> FEAT-HIDDEN: Bare.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-06: HTML input '<input> FEAT-HIDDEN: Bare.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-07: HTML input '<input value=\">\" type=\"checkbox\"> FEAT-HIDDEN: Quoted gt.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-07: HTML input '<input value=\">\" type=\"checkbox\"> FEAT-HIDDEN: Quoted gt.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-08: HTML input '<input type=\"&#99;heckbox\"> FEAT-HIDDEN: Entity.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-08: HTML input '<input type=\"&#99;heckbox\"> FEAT-HIDDEN: Entity.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-09: HTML input '<input\\ttype=checkbox> FEAT-HIDDEN: Tab.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 2); checkboxes must be task-list rows",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-09: HTML input '<input\\ttype=checkbox> FEAT-HIDDEN: Tab.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-10: HTML input inline on the mapped row",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "HTML input element in Markdown inventory (line 1); checkboxes must be task-list rows",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HT-10: HTML input inline on the mapped row",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "ND-01: non-ASCII digit marker '\u0661. [ ] FEAT-HIDDEN: Arabic-Indic.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "ND-01: non-ASCII digit marker '\u0661. [ ] FEAT-HIDDEN: Arabic-Indic.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "ND-02: non-ASCII digit marker '\uff11. [ ] FEAT-HIDDEN: Fullwidth.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.059,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "ND-02: non-ASCII digit marker '\uff11. [ ] FEAT-HIDDEN: Fullwidth.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "ND-03: non-ASCII digit marker '\u00b2. [ ] FEAT-HIDDEN: Superscript.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "ND-03: non-ASCII digit marker '\u00b2. [ ] FEAT-HIDDEN: Superscript.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "ND-04: non-ASCII digit marker '\u0967) [ ] FEAT-HIDDEN: Devanagari.'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.057,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "ND-04: non-ASCII digit marker '\u0967) [ ] FEAT-HIDDEN: Devanagari.'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "ND-05: non-ASCII digit marker on the only (mapped) row",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 1); it would silently drop coverage",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "ND-05: non-ASCII digit marker on the only (mapped) row",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-01: blank-start item then would-be '-\\n  [TODO] FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-01: blank-start item then would-be '-\\n  [TODO] FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-02: blank-start item then would-be '-\\n  [] FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-02: blank-start item then would-be '-\\n  [] FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-03: blank-start item then would-be '1.\\n   [TODO] FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-03: blank-start item then would-be '1.\\n   [TODO] FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-04: blank-start item then would-be '> -\\n>   [TODO] FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-04: blank-start item then would-be '> -\\n>   [TODO] FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-05: blank-start item then would-be '- -\\n    [WIP FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-05: blank-start item then would-be '- -\\n    [WIP FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-06: blank-start item then would-be '-\\n  [Spec](recipe.md) FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-06: blank-start item then would-be '-\\n  [Spec](recipe.md) FEAT-HIDDEN: Hidden requirement.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.06,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-07: blank-start item then would-be '*\\n  [TODO] FEAT-HIDDEN: Star.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.058,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-07: blank-start item then would-be '*\\n  [TODO] FEAT-HIDDEN: Star.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-08: blank-start item then would-be '10.\\n    [TODO] FEAT-HIDDEN: Wide marker.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-08: blank-start item then would-be '10.\\n    [TODO] FEAT-HIDDEN: Wide marker.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-09: blank-start item then would-be '-\\n  \\\\[] FEAT-HIDDEN: Escaped bracket.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.063,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-09: blank-start item then would-be '-\\n  \\\\[] FEAT-HIDDEN: Escaped bracket.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-10: blank-start item then would-be '-\\n\\t[TODO] FEAT-HIDDEN: Tab indent.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-10: blank-start item then would-be '-\\n\\t[TODO] FEAT-HIDDEN: Tab indent.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-11: blank-start item then would-be '- > -\\n  >   [TODO] FEAT-HIDDEN: Quote in bullet.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-11: blank-start item then would-be '- > -\\n  >   [TODO] FEAT-HIDDEN: Quote in bullet.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-12: blank-start item then would-be '>-\\n>   [TODO] FEAT-HIDDEN: Tight quote, full indent.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-12: blank-start item then would-be '>-\\n>   [TODO] FEAT-HIDDEN: Tight quote, full indent.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-13: blank-start item then would-be '-\\r\\n  [TODO] FEAT-HIDDEN: CRLF.\\r\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-13: blank-start item then would-be '-\\r\\n  [TODO] FEAT-HIDDEN: CRLF.\\r\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-14: blank-start item then would-be '-\\r  [TODO] FEAT-HIDDEN: CR.\\r'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-14: blank-start item then would-be '-\\r  [TODO] FEAT-HIDDEN: CR.\\r'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-15: blank-start item then would-be '1)\\n   [] CHECK-HIDDEN: Paren.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-15: blank-start item then would-be '1)\\n   [] CHECK-HIDDEN: Paren.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-16: blank-start item then would-be '-\\n  [TODO] FEAT\\\\-HIDDEN: Escaped hyphen.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-16: blank-start item then would-be '-\\n  [TODO] FEAT\\\\-HIDDEN: Escaped hyphen.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-17: blank-start item then would-be '- foo\\n\\n  -\\n    [TODO] FEAT-HIDDEN: Nested empty item.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 4); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-17: blank-start item then would-be '- foo\\n\\n  -\\n    [TODO] FEAT-HIDDEN: Nested empty item.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-18: blank-start item then would-be '-\\t\\n  [TODO] FEAT-HIDDEN: Tab after marker.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-18: blank-start item then would-be '-\\t\\n  [TODO] FEAT-HIDDEN: Tab after marker.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.07,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-19: blank-start item then would-be '-\\n      [TODO] FEAT-HIDDEN: Over-indented.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.056,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-19: blank-start item then would-be '-\\n      [TODO] FEAT-HIDDEN: Over-indented.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L1: not item content / no ID, left alone '-\\n [TODO] FEAT-X: Under-indented paragraph.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L1: not item content / no ID, left alone '-\\n [TODO] FEAT-X: Under-indented paragraph.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L2: not item content / no ID, left alone '-\\n\\n  [TODO] FEAT-X: After blank line.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L2: not item content / no ID, left alone '-\\n\\n  [TODO] FEAT-X: After blank line.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L3: not item content / no ID, left alone '> -\\n  [TODO] FEAT-X: Leaves the quote.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L3: not item content / no ID, left alone '> -\\n  [TODO] FEAT-X: Leaves the quote.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L4: not item content / no ID, left alone '-\\n  [Spec](recipe.md) explains it.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L4: not item content / no ID, left alone '-\\n  [Spec](recipe.md) explains it.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L5: not item content / no ID, left alone '-\\n  Plain text item.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L5: not item content / no ID, left alone '-\\n  Plain text item.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L6: not item content / no ID, left alone '>-\\n>  [TODO] FEAT-X: Tight quote, one column short.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C1-L6: not item content / no ID, left alone '>-\\n>  [TODO] FEAT-X: Tight quote, one column short.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-01: packet shape - [TODO] FEAT\\-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-01: packet shape - [TODO] FEAT\\-HIDDEN",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.048,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-02: packet shape - [] FEAT&#45;HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-02: packet shape - [] FEAT&#45;HIDDEN",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.047,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-03: packet shape - \\[] FEAT-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-03: packet shape - \\[] FEAT-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-04: star * [TODO] FEAT\\-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-04: star * [TODO] FEAT\\-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-05: star * [] FEAT&#45;HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-05: star * [] FEAT&#45;HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-06: star * [TODO] CHECK&#x2D;HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "V8C2-06: star * [TODO] CHECK&#x2D;HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-01: would-be row '* '[] FEAT-HIDDEN: Empty box.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-01: would-be row '* '[] FEAT-HIDDEN: Empty box.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-02: would-be row '* '[TODO] FEAT-HIDDEN: Tag.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-02: would-be row '* '[TODO] FEAT-HIDDEN: Tag.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-03: would-be row '* '[WIP FEAT-HIDDEN: Unclosed.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-03: would-be row '* '[WIP FEAT-HIDDEN: Unclosed.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-04: would-be row '* '[TODO]( FEAT-HIDDEN: Incomplete inline.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-04: would-be row '* '[TODO]( FEAT-HIDDEN: Incomplete inline.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-05: would-be row '* '[TODO][ FEAT-HIDDEN: Incomplete reference.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-05: would-be row '* '[TODO][ FEAT-HIDDEN: Incomplete reference.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-06: would-be row '* '[TODO](x FEAT-HIDDEN: Unclosed destination.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-06: would-be row '* '[TODO](x FEAT-HIDDEN: Unclosed destination.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-07: would-be row '* '[TODO](<x FEAT-HIDDEN: Unclosed angle.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-07: would-be row '* '[TODO](<x FEAT-HIDDEN: Unclosed angle.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-08: would-be row '* '[TODO](x \"t FEAT-HIDDEN: Unterminated title.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-08: would-be row '* '[TODO](x \"t FEAT-HIDDEN: Unterminated title.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-09: would-be row '* '[TODO](a\\\\ b) FEAT-HIDDEN: Escaped space.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-09: would-be row '* '[TODO](a\\\\ b) FEAT-HIDDEN: Escaped space.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-10: would-be row '* '[TODO](a\\tb) FEAT-HIDDEN: Tab in destination.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-10: would-be row '* '[TODO](a\\tb) FEAT-HIDDEN: Tab in destination.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-11: would-be row '* '[TODO](a\\x0cb) FEAT-HIDDEN: Form feed.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-11: would-be row '* '[TODO](a\\x0cb) FEAT-HIDDEN: Form feed.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-12: would-be row '* '[TODO](a\\x7fb) FEAT-HIDDEN: DEL.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-12: would-be row '* '[TODO](a\\x7fb) FEAT-HIDDEN: DEL.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-13: would-be row '* '[TODO](<x\\\\>) FEAT-HIDDEN: Escaped angle close.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.061,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-13: would-be row '* '[TODO](<x\\\\>) FEAT-HIDDEN: Escaped angle close.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-14: would-be row '* '[TODO](x (a(b)) FEAT-HIDDEN: Nested paren title.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-14: would-be row '* '[TODO](x (a(b)) FEAT-HIDDEN: Nested paren title.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-15: would-be row '* '[TODO[unfinished](x) FEAT-HIDDEN: Bad label.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-15: would-be row '* '[TODO[unfinished](x) FEAT-HIDDEN: Bad label.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-16: would-be row '* '[TODO][a[b] FEAT-HIDDEN: Bad reference.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-16: would-be row '* '[TODO][a[b] FEAT-HIDDEN: Bad reference.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-17: would-be row '* '[TODO [spec](recipe.md) FEAT-HIDDEN: Link in text.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-17: would-be row '* '[TODO [spec](recipe.md) FEAT-HIDDEN: Link in text.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-18: would-be row '* '[TODO `](recipe.md)` FEAT-HIDDEN: Code span.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-18: would-be row '* '[TODO `](recipe.md)` FEAT-HIDDEN: Code span.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-19: would-be row '* '[TODO <http://x.invalid>](y) FEAT-HIDDEN: Autolink.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-19: would-be row '* '[TODO <http://x.invalid>](y) FEAT-HIDDEN: Autolink.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-20: would-be row '* '[TODO <span>](y) FEAT-HIDDEN: Raw HTML.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-20: would-be row '* '[TODO <span>](y) FEAT-HIDDEN: Raw HTML.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-21: would-be row '* '[TODO][] FEAT-HIDDEN: Collapsed.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-21: would-be row '* '[TODO][] FEAT-HIDDEN: Collapsed.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-22: would-be row '* '[Spec](recipe.md) FEAT-HIDDEN: Complete link before ID.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-22: would-be row '* '[Spec](recipe.md) FEAT-HIDDEN: Complete link before ID.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-23: would-be row '* '[TODO](a\\\\ b) FEAT-HIDDEN''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-23: would-be row '* '[TODO](a\\\\ b) FEAT-HIDDEN''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-24: would-be row '* '[Spec](recipe.md) covers CHECK-HIDDEN.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-24: would-be row '* '[Spec](recipe.md) covers CHECK-HIDDEN.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-25: would-be row '* '[TODO] LEARN-HIDDEN: Learn.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-25: would-be row '* '[TODO] LEARN-HIDDEN: Learn.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.061,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-26: would-be row '* '[ ]FEAT-HIDDEN: No space.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-26: would-be row '* '[ ]FEAT-HIDDEN: No space.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-27: would-be row '* '[  ] FEAT-HIDDEN: Two spaces.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-27: would-be row '* '[  ] FEAT-HIDDEN: Two spaces.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-28: would-be row '* '[ ]\\xa0FEAT-HIDDEN: NBSP after box.''",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-28: would-be row '* '[ ]\\xa0FEAT-HIDDEN: NBSP after box.''",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-29: packet shape - [TODO](a\\ b) FEAT-HIDDEN (dash)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-29: packet shape - [TODO](a\\ b) FEAT-HIDDEN (dash)",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.048,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-30: malformed lowercase ID on star bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-30: malformed lowercase ID on star bullet",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-31: malformed lowercase ID on dash bullet",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "WB-31: malformed lowercase ID on dash bullet",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-01: same-line description of only U+3164...",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-01: same-line description of only U+3164...",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-02: same-line description of only U+2800...",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-02: same-line description of only U+2800...",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-03: same-line description of only U+034F...",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-03: same-line description of only U+034F...",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-04: same-line description of only U+FEFF...",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-04: same-line description of only U+FEFF...",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-05: same-line description of only U+200B...",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-05: same-line description of only U+200B...",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-06: same-line description of only U+115F...",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-06: same-line description of only U+115F...",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-07: same-line description of only U+FFA0...",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-07: same-line description of only U+FFA0...",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-08: same-line description of only U+3164...",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-08: same-line description of only U+3164...",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-09: no space after colon",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "DS-09: no space after colon",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-01: continuation must block '- [ ] FEAT-CLI:\\n  ---\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-01: continuation must block '- [ ] FEAT-CLI:\\n  ---\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-02: continuation must block '- [ ] FEAT-CLI:\\n  ***\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-02: continuation must block '- [ ] FEAT-CLI:\\n  ***\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-03: continuation must block '- [ ] FEAT-CLI:\\n  ===\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-03: continuation must block '- [ ] FEAT-CLI:\\n  ===\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-04: continuation must block '- [ ] FEAT-CLI:\\n  #\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-04: continuation must block '- [ ] FEAT-CLI:\\n  #\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-05: continuation must block '- [ ] FEAT-CLI:\\n  # Heading\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-05: continuation must block '- [ ] FEAT-CLI:\\n  # Heading\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-06: continuation must block '- [ ] FEAT-CLI:\\n  ```\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-06: continuation must block '- [ ] FEAT-CLI:\\n  ```\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-07: continuation must block '- [ ] FEAT-CLI:\\n  ~~~\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-07: continuation must block '- [ ] FEAT-CLI:\\n  ~~~\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-08: continuation must block '- [ ] FEAT-CLI:\\n  <div>\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-08: continuation must block '- [ ] FEAT-CLI:\\n  <div>\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-09: continuation must block '- [ ] FEAT-CLI:\\n  \\ufeff\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-09: continuation must block '- [ ] FEAT-CLI:\\n  \\ufeff\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-10: continuation must block '- [ ] FEAT-CLI:\\n  \\u200b\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-10: continuation must block '- [ ] FEAT-CLI:\\n  \\u200b\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.059,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-11: continuation must block '- [ ] FEAT-CLI:\\n  - nested item\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.072,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-11: continuation must block '- [ ] FEAT-CLI:\\n  - nested item\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-12: continuation must block '- [ ] FEAT-CLI:\\nNot indented.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-12: continuation must block '- [ ] FEAT-CLI:\\nNot indented.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-13: continuation must block '- [ ] FEAT-CLI:\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-13: continuation must block '- [ ] FEAT-CLI:\\n'",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-14: continuation must block '- [ ] FEAT-CLI:\\n  \\xa0\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-14: continuation must block '- [ ] FEAT-CLI:\\n  \\xa0\\n'",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-15: continuation must block '- [ ] FEAT-CLI:\\n \\u3000\\u2028\\u2029\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-15: continuation must block '- [ ] FEAT-CLI:\\n \\u3000\\u2028\\u2029\\n'",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-16: continuation must block '- [ ] FEAT-CLI:\\n  \\x0c\\x0b\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-16: continuation must block '- [ ] FEAT-CLI:\\n  \\x0c\\x0b\\n'",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.048,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-17: continuation must block '- [ ] FEAT-CLI:\\n\\n  After blank.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-17: continuation must block '- [ ] FEAT-CLI:\\n\\n  After blank.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-18: continuation must block '> - [ ] FEAT-CLI:\\n> Under-indented in quote.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-18: continuation must block '> - [ ] FEAT-CLI:\\n> Under-indented in quote.\\n'",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-19: continuation must block '  - [ ] FEAT-CLI:\\n  Under-indented.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-19: continuation must block '  - [ ] FEAT-CLI:\\n  Under-indented.\\n'",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-20: continuation must block '- [ ] FEAT-CLI:\\n  >Quote.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-20: continuation must block '- [ ] FEAT-CLI:\\n  >Quote.\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-21: continuation must block '> - [ ] FEAT-CLI:\\n> > Deeper.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-21: continuation must block '> - [ ] FEAT-CLI:\\n> > Deeper.\\n'",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-22: continuation must block '- > - [ ] FEAT-CLI:\\n>   Column-zero quote.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-22: continuation must block '- > - [ ] FEAT-CLI:\\n>   Column-zero quote.\\n'",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-23: continuation must block '- > - [ ] FEAT-CLI:\\n >   Under-indented quote.\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-23: continuation must block '- > - [ ] FEAT-CLI:\\n >   Under-indented quote.\\n'",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-24: continuation must block '> - [ ] FEAT-CLI:\\n>   \\xa0\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-24: continuation must block '> - [ ] FEAT-CLI:\\n>   \\xa0\\n'",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-25: continuation must block '> - [ ] FEAT-CLI:\\n> >\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-25: continuation must block '> - [ ] FEAT-CLI:\\n> >\\n'",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "empty Markdown inventory is not passing coverage",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-26: continuation must block '- [ ] FEAT-CLI:\\n  1) item\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-26: continuation must block '- [ ] FEAT-CLI:\\n  1) item\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-27: continuation must block '- [ ] FEAT-CLI:\\n  \"\u3164\"\\n'",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "CB-27: continuation must block '- [ ] FEAT-CLI:\\n  \"\u3164\"\\n'",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-01: link-led prose and bracketed prose list items",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-01: link-led prose and bracketed prose list items",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row; every checkbox needs a valid stable ID and description",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-02: same-line description after Unicode space '- [ ] FEAT-CLI:\\xa0Observable.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-03: same-line description after Unicode space '- [ ] FEAT-CLI:\\u3000Observable.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-04: same-line description after Unicode space '- [ ] FEAT-CLI: \\xa0Observable.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-05: wrapped description '- [ ] FEAT-CLI:\\n  Observable fixture feature.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-06: wrapped description '>  > - [ ] FEAT-CLI:\\n>  >   Spaced nested quote.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-07: wrapped description '- > - [ ] FEAT-CLI:\\n  >   Nested quote description.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-08: wrapped description '1. [ ] FEAT-CLI:\\n\\tTab-indented description.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-09: wrapped description '1. [ ] FEAT-CLI:\\t\\n\\tTab after colon.\\r\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-10: wrapped description '- [ ] FEAT-CLI:\\n  `code` led.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-11: wrapped description '- [ ] FEAT-CLI:\\n  (paren) led.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-12: wrapped description '  - [ ] FEAT-CLI:\\n    Indented item.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-13: wrapped description '> > - [ ] FEAT-CLI:\\n>   >   Differently spaced.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-14: accepted row form '* [x] FEAT-CLI: Done.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-15: accepted row form '> - [X] FEAT-CLI: Quoted.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-16: accepted row form '- - [ ] FEAT-CLI: Stacked.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-17: accepted row form '1) [ ] FEAT-CLI: Paren.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-18: accepted row form '- [ ] FEAT-CLI: Existing.\\r\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-19: accepted row form '- [ ] FEAT-CLI: Existing.\\r'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-20: accepted row form '\\ufeff- [x] FEAT-CLI: Existing.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-21: accepted row form 'Intro [link](recipe.md).\\n\\n- [ ] FEAT-CLI: See [r](recipe.md).\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-22: accepted row form '- 1. [ ] FEAT-CLI: Ordered in bullet.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "AC-23: accepted row form '<!-- note -->\\n- [ ] FEAT-CLI: After a comment.\\n'",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-01: claude-code author; claude-code + claude executors",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-01: claude-code author; claude-code + claude executors",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-02: claude-code author; claude-code + gemini (needs Codex)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: Claude-authored work requires Codex verification",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-02: claude-code author; claude-code + gemini (needs Codex)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-03: codex author; codex + Codex",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-03: codex author; codex + Codex",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-04: unknown author claude-opus; claude-opus + codex",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: 'claude-opus'; use one of claude, codex, gemini, grok",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-04: unknown author claude-opus; claude-opus + codex",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-05: codex author; codex + gpt-5",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: 'gpt-5'; use one of claude, codex, gemini, grok",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-05: codex author; codex + gpt-5",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-06: codex author; codex + claude-opus",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: 'claude-opus'; use one of claude, codex, gemini, grok",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-06: codex author; codex + claude-opus",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-07: Claude Code author; claude_code + codex (legit)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-07: Claude Code author; claude_code + codex (legit)",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-08: Claude author; claude + gemini (needs Codex)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: Claude-authored work requires Codex verification",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-08: Claude author; claude + gemini (needs Codex)",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-09: Claude author; claude + CODEX (legit)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-09: Claude author; claude + CODEX (legit)",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-10: codex author; codex + Cyrillic-o codex lookalike",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: 'c\u043edex'; use one of claude, codex, gemini, grok",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-10: codex author; codex + Cyrillic-o codex lookalike",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-11: codex author; codex + fullwidth codex",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: '\uff43\uff4f\uff44\uff45\uff58'; use one of claude, codex, gemini, grok",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-11: codex author; codex + fullwidth codex",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-12: codex author; codex + codex+ZWSP",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: 'codex\\u200b'; use one of claude, codex, gemini, grok",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-12: codex author; codex + codex+ZWSP",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-13: codex author; codex + ' codex ' padded",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-13: codex author; codex + ' codex ' padded",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-14: codex author; codex + codex+NBSP",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-14: codex author; codex + codex+NBSP",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-15: codex author; codex + codex-cli (same harness)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-15: codex author; codex + codex-cli (same harness)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-16: codex author; codex + claude--code (unknown)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "unknown harness: 'claude--code'; use one of claude, codex, gemini, grok",
+   "seconds": 0.058,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-16: codex author; codex + claude--code (unknown)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-17: Claude\\tCode author; claude + codex (legit)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.055,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-17: Claude\\tCode author; claude + codex (legit)",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-18: openai-codex author; codex_cli + claude (legit)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-18: openai-codex author; codex_cli + claude (legit)",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-19: gemini-cli author; Gemini + codex (legit)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-19: gemini-cli author; Gemini + codex (legit)",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-20: grok_cli author; GROK + claude (legit)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-20: grok_cli author; GROK + claude (legit)",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-21: codex author; executor harness integer 123",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-21: codex author; executor harness integer 123",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-22: codex author; executor harness list",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-22: codex author; executor harness list",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.057,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-23: codex author; executor harness null",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-23: codex author; executor harness null",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "executor identity/qualification missing",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-24: author harness dict",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "author identity/harness/context missing",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-24: author harness dict",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "author identity/harness/context missing",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-25: codex author; codex + CLAUDE-CODE (legit cross)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-25: codex author; codex + CLAUDE-CODE (legit cross)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-26: claude author; claude + claude-code (same harness)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: independent same-harness and cross-harness runs required",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "HN-26: claude author; claude + claude-code (same harness)",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "cli: Claude-authored work requires Codex verification",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-01: blank-start item in quote, > -\\n>\\t[TODO] FEAT-HIDDEN (tab after > supplies the 2-column item indent)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": false
+  },
+  {
+   "case": "TQ-01: blank-start item in quote, > -\\n>\\t[TODO] FEAT-HIDDEN (tab after > supplies the 2-column item indent)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-02: blank-start item in quote, >  -\\n>\\t [TODO] FEAT-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": false
+  },
+  {
+   "case": "TQ-02: blank-start item in quote, >  -\\n>\\t [TODO] FEAT-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-03: blank-start item in quote, >   -\\n>\\t  [TODO] FEAT-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": false
+  },
+  {
+   "case": "TQ-03: blank-start item in quote, >   -\\n>\\t  [TODO] FEAT-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-04: blank-start item in quote, > -\\n>\\t[] FEAT-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": false
+  },
+  {
+   "case": "TQ-04: blank-start item in quote, > -\\n>\\t[] FEAT-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.058,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-05: blank-start item in quote, > 1.\\n>\\t [Spec](recipe.md) FEAT-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.056,
+   "traceback": false,
+   "matches_expectation": false
+  },
+  {
+   "case": "TQ-05: blank-start item in quote, > 1.\\n>\\t [Spec](recipe.md) FEAT-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-06: blank-start item in quote, > > -\\n> >\\t[WIP FEAT-HIDDEN [not item content under cmark: expect left alone]",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-06: blank-start item in quote, > > -\\n> >\\t[WIP FEAT-HIDDEN [not item content under cmark: expect left alone]",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-07: blank-start item in quote, - > -\\n  >\\t[TODO] CHECK-HIDDEN [not item content under cmark: expect left alone]",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-07: blank-start item in quote, - > -\\n  >\\t[TODO] CHECK-HIDDEN [not item content under cmark: expect left alone]",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TL-01: blank-start stacked item, tab-indented next line - -\n\t[TODO] FEAT-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": false
+  },
+  {
+   "case": "TL-01: blank-start stacked item, tab-indented next line - -\n\t[TODO] FEAT-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TL-02: blank-start stacked item, tab-indented next line 1. -\n\t [TODO] FEAT-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": false
+  },
+  {
+   "case": "TL-02: blank-start stacked item, tab-indented next line 1. -\n\t [TODO] FEAT-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TL-03: blank-start stacked item, tab-indented next line - 1.\n\t [TODO] FEAT-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.056,
+   "traceback": false,
+   "matches_expectation": false
+  },
+  {
+   "case": "TL-03: blank-start stacked item, tab-indented next line - 1.\n\t [TODO] FEAT-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TL-04: blank-start stacked item, tab-indented next line - > -\n\t>\t[TODO] FEAT-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.061,
+   "traceback": false,
+   "matches_expectation": false
+  },
+  {
+   "case": "TL-04: blank-start stacked item, tab-indented next line - > -\n\t>\t[TODO] FEAT-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TL-05: blank-start stacked item, tab-indented next line - -\n\t[] CHECK-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": false
+  },
+  {
+   "case": "TL-05: blank-start stacked item, tab-indented next line - -\n\t[] CHECK-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TL-C1: control: - -\n    [TODO] FEAT-HIDDEN (spaces)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 3); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TL-C1: control: - -\n    [TODO] FEAT-HIDDEN (spaces)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TL-C2: control: - -\n\t[ ] FEAT-HIDDEN (real box still caught)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 4); it would silently drop coverage",
+   "seconds": 0.049,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TL-C2: control: - -\n\t[ ] FEAT-HIDDEN (real box still caught)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TL-W1: legit: - - [ ] FEAT-CLI:\n\tDescription (stacked row, tab continuation)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": false
+  },
+  {
+   "case": "TL-W2: documented fail-closed: > - [ ] FEAT-CLI:\n>\t Description (tab partly consumed by >)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 1); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-C1: control: > -\\n>   [TODO] FEAT-HIDDEN (spaces)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 3); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-C1: control: > -\\n>   [TODO] FEAT-HIDDEN (spaces)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-C2: control: >\\t-\\n>\\t  [TODO] FEAT-HIDDEN (tab on both lines)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 3); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-C2: control: >\\t-\\n>\\t  [TODO] FEAT-HIDDEN (tab on both lines)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-C3: control: > -\\n>\\t[ ] FEAT-HIDDEN (real box still caught)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 4); it would silently drop coverage",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-C3: control: > -\\n>\\t[ ] FEAT-HIDDEN (real box still caught)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-C4: control: > -\\n> [TODO] FEAT-X (paragraph after empty item, left alone)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "TQ-C4: control: > -\\n> [TODO] FEAT-X (paragraph after empty item, left alone)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-01: * &#91;TODO] FEAT-HIDDEN (entity [) - outside literal accepted scope; observed",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-01: * &#91;TODO] FEAT-HIDDEN (entity [) - outside literal accepted scope; observed",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-02: * &#x5B;] FEAT-HIDDEN (hex entity [) - outside literal accepted scope; observed",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-02: * &#x5B;] FEAT-HIDDEN (hex entity [) - outside literal accepted scope; observed",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-03: * &lbrack;TODO] FEAT-HIDDEN (named entity [) - outside literal accepted scope; observed",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-03: * &lbrack;TODO] FEAT-HIDDEN (named entity [) - outside literal accepted scope; observed",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-04: * [TODO] &#70;EAT-HIDDEN (entity F) - outside literal accepted scope; observed",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-04: * [TODO] &#70;EAT-HIDDEN (entity F) - outside literal accepted scope; observed",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-05: * [TODO] FE<!-- -->AT-HIDDEN (comment split) - outside literal accepted scope; observed",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-05: * [TODO] FE<!-- -->AT-HIDDEN (comment split) - outside literal accepted scope; observed",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-06: * [TODO] F\u0415AT-HIDDEN (Cyrillic E lookalike) - outside literal accepted scope; observed",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-06: * [TODO] F\u0415AT-HIDDEN (Cyrillic E lookalike) - outside literal accepted scope; observed",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-07: * [TODO] FEAT\u2010HIDDEN (Unicode hyphen still names FEAT)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-07: * [TODO] FEAT\u2010HIDDEN (Unicode hyphen still names FEAT)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-08: * [TODO] FEAT<!-- -->-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-08: * [TODO] FEAT<!-- -->-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-09: * [TODO] **FEAT**-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-09: * [TODO] **FEAT**-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-10: * [TODO] FEAT_HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-10: * [TODO] FEAT_HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-11: table cell [ ] FEAT-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 5); it would silently drop coverage",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-11: table cell [ ] FEAT-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-12: footnote [^1]: [ ] FEAT-HIDDEN",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 3); it would silently drop coverage",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-12: footnote [^1]: [ ] FEAT-HIDDEN",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-13: <details> wrapped row (counted, unmapped)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-13: <details> wrapped row (counted, unmapped)",
+   "gate": "base",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "entire feature/check inventory must map to required scenarios",
+   "seconds": 0.05,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-14: NBSP before marker (box caught)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "checkbox outside a valid Markdown inventory row (line 2); it would silently drop coverage",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-14: NBSP before marker (box caught)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-15: fullwidth brackets \uff3b \uff3d (not a box in any renderer)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-15: fullwidth brackets \uff3b \uff3d (not a box in any renderer)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.056,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-16: setext '-' after a paragraph then indented [TODO] ID (over-block, fail closed)",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 4); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "EN-16: setext '-' after a paragraph then indented [TODO] ID (over-block, fail closed)",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.051,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-01: 50k stacked '- ' markers then text",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.072,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-02: 50k '> ' quotes then [TODO] ID (not a list item)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.066,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-03: 50k stacked empty markers then 100k-space would-be line",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.089,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-04: 30k '1. ' markers then text",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.06,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-05: marker + 200k spaces then text",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.078,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-06: 100k empty items",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.135,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-07: 20k '> ' quotes row + matching continuation",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.064,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-08: 50k link-led items naming no ID",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.082,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-09: 100k '[' after a star bullet then ID",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-10: 20k '- > ' then empty item and matching 20k '  > ' continuation",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.076,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-11: 30k stacked markers + box + 30k-char ID with no colon",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-12: row then 50k ' \\t' after colon then description",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.054,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-13: 100k '[x' fragments (no closing bracket)",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.053,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-14: 50k stacked '- ' then '\\[' and ID",
+   "gate": "candidate",
+   "expected": "block",
+   "exit_code": 1,
+   "reason": "malformed Markdown inventory row (line 2); every checkbox needs a valid stable ID and a description on its line or an indented next line",
+   "seconds": 0.062,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-15: row line with 50k ' >' tail in description",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.052,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-L20k: 20000 valid mapped rows",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.074,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-L20k: 20000 valid mapped rows",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.06,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-L60k: 60000 valid mapped rows",
+   "gate": "candidate",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.121,
+   "traceback": false,
+   "matches_expectation": true
+  },
+  {
+   "case": "PF-L60k: 60000 valid mapped rows",
+   "gate": "base",
+   "expected": "pass",
+   "exit_code": 0,
+   "reason": "pass",
+   "seconds": 0.079,
+   "traceback": false,
+   "matches_expectation": true
+  }
+ ],
+ "prior_findings": [
+  {
+   "id": "V8C-01",
+   "status": "fixed for every packet shape and 13 further variants (V8C1-01..19 block; controls V8C1-L1..L6 left alone)",
+   "but": "class not closed: see V9C-01"
+  },
+  {
+   "id": "V8C-02",
+   "status": "fixed (V8C2-01..06 block)"
+  },
+  {
+   "id": "V8C-03",
+   "status": "fixed: one INVENTORY match per line; docs/evidence.md split into rule bullets"
+  },
+  {
+   "id": "C7-CX-01 / V7C-01",
+   "status": "fixed (WB-09..14, WB-23, WB-29 block)"
+  },
+  {
+   "id": "C7-CX-02 / V7C-02 / V7C-03",
+   "status": "fixed (WB-15..21 block)"
+  },
+  {
+   "id": "C7-CX-03 / V7C-04",
+   "status": "fixed (AC-01 accepted)"
+  },
+  {
+   "id": "V7C-05",
+   "status": "fixed (DS-01..08 block)"
+  },
+  {
+   "id": "C6-CX-01",
+   "status": "fixed (WB-04..08 block)"
+  },
+  {
+   "id": "V6C-01 / V6C-02",
+   "status": "fixed (AC-02..04 pass; CB-01..10, CB-20..25 block)"
+  },
+  {
+   "id": "earlier: Unicode-whitespace-only continuation; escaped closing bracket link; later U+FEFF box",
+   "status": "still fixed (CB-14..16, CB-24; AC-01; SB-09)"
+  },
+  {
+   "id": "earlier rounds: nested-quote continuations, linear time, GitLab [~], link-led and wrapped acceptance",
+   "status": "still fixed (CB-18..25, AC-05..13, PF-*, WS-09/11/12, NL-04)"
+  },
+  {
+   "id": "earlier blocking: stacked markers, whitespace/next-line boxes, second box, HTML input, non-ASCII digits, harness aliases/unknown",
+   "status": "still fixed (MK-*, WS-*, NL-*, SB-*, HT-*, ND-*, HN-*)"
+  }
+ ],
+ "findings": [
+  {
+   "id": "V9C-01",
+   "severity": "blocking",
+   "class": "product defect",
+   "description": "A would-be row on the next line of a blank-start item still escapes when that line is indented with a tab that CommonMark credits only partly to a container. enter() moves the column to the tab stop and drops the leftover columns, so the inner empty item looks under-indented. would_be_row() then treats the None result as 'not item content' and the gate passes (fail open). This is the V8C-01 class with packet-listed starters ('- -', '1.', '> -'). It contradicts docs/evidence.md ('content begins, fully indented, on the next line'). The docs say partly consumed tabs 'fail closed', but this path fails open. Stacked shapes TL-01..05 pass the candidate; the same shape with spaces (TL-C1) blocks. marked renders TL-01 as <ul><li><ul><li>[TODO] FEAT-HIDDEN: Hidden requirement.</li></ul></li></ul>. Blockquote shapes TQ-01..05 also pass. By CommonMark spec example 6, two columns of a tab after '>' remain, so those are item content too. marked's tab handling there is not spec-exact (it fails spec example 6).",
+   "repro": "features.md = '- [ ] FEAT-CLI: Observable fixture feature.\\n\\n- -\\n\\t[TODO] FEAT-HIDDEN: Hidden requirement.\\n' (also '1. -\\n\\t [TODO] FEAT-HIDDEN: ...', '- 1.\\n\\t [TODO] ...', '- -\\n\\t[] CHECK-HIDDEN: ...', '> -\\n>\\t[TODO] FEAT-HIDDEN: ...'); rebind plan/receipt; python3 scripts/flywheel.py gate --repo <tmp> --plan docs/2026/20261205.00/plan.json --receipt docs/2026/20261205.00/receipt.json -> exit 0 'pass' (base also 0). With '    [TODO]' (spaces) instead of the tab -> exit 1 malformed row."
+  },
+  {
+   "id": "V9C-02",
+   "severity": "non-blocking",
+   "class": "product defect (fail-safe over-block)",
+   "description": "The same root cause wrongly blocks a legitimate wrapped description under stacked list markers: '- - [ ] FEAT-CLI:' then '\\tTab-indented description.' The tab fills the 4-column indent of both list items with tab stops of 4, as the accepted scope requires. marked renders it as a task item carrying the description. Only tabs partly consumed by '>' are documented as fail-closed.",
+   "repro": "features.md = '- - [ ] FEAT-CLI:\\n\\tTab-indented description.\\n' -> candidate exit 1 'malformed Markdown inventory row (line 1)' (TL-W1)."
+  },
+  {
+   "id": "V9C-03",
+   "severity": "non-blocking",
+   "class": "product limitation outside the accepted scope wording (docs match behavior)",
+   "description": "The would-be check stays literal. Other spellings that render the same, beyond the escaped or entity hyphen fixed in V8C-02, still pass: entity-encoded '[' ('&#91;', '&#x5B;', '&lbrack;'), an entity letter in the prefix ('&#70;EAT'), an HTML comment splitting the prefix ('FE<!-- -->AT') and a Cyrillic lookalike ('F\\u0415AT'). Each renders as '[TODO] FEAT-HIDDEN: x' with no checkbox. The accepted scope names only '[' or '\\\\[' and a literal prefix, and docs/evidence.md says the same, so this is not a scope violation. Consider stating explicitly that the would-be check is literal (or decoding entities first).",
+   "repro": "features.md = '- [ ] FEAT-CLI: Observable fixture feature.\\n* &#91;TODO] FEAT-HIDDEN: x\\n' -> candidate exit 0 (EN-01..06)."
+  },
+  {
+   "id": "V9C-H01",
+   "severity": "non-blocking",
+   "class": "harness gap (verifier expectation mistakes, corrected; no product change)",
+   "description": "Four verifier expectations were wrong and were corrected before the final runs: HN-26 base, V8C1-12, TQ-06/TQ-07 and TL-W2 (details in cli_summary.verifier_expectation_corrections). The candidate behaved correctly in each.",
+   "repro": "see output/make_cases.py and output/make_adversarial.py comments"
+  }
+ ],
+ "code_quality_and_docs": [
+  "The inventory/harness diff is compact and readable. Linear-time behavior was confirmed (60k valid rows in 0.12 s CLI, pathological inputs at or under 0.14 s).",
+  "Naming: INVENTORY_ROW is used only for would-be detection; a name like WOULD_BE_ITEM would read better (cosmetic).",
+  "docs/evidence.md and docs/testing/CHECKLIST.md match the observed behavior except for V9C-01, where docs promise detection for fully indented next lines, and V9C-02, where the tab over-block is undocumented. All 25 regression test names cited in CHECKLIST.md exist."
+ ],
+ "cleanup": {
+  "temp_repos_removed": true,
+  "output_tmp_empty": true,
+  "git_status_porcelain_tracked_changes": "none",
+  "evidence_left_in": "output/"
+ },
+ "verdict": "fail"
+}
