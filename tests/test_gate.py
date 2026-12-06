@@ -270,7 +270,11 @@ class GateTests(unittest.TestCase):
                      "> > - [ ] FEAT-CLI:\n>   >   Differently spaced nested quote description.\n",
                      "1. [ ] FEAT-CLI:\t\n\tTab-indented description.\r\n",
                      "- [ ] FEAT-CLI:\n  `code` led description.\n", '- [ ] FEAT-CLI:\n  "Quoted" description.\n',
-                     "- [ ] FEAT-CLI:\n  2026 roadmap item.\n", "  - [ ] FEAT-CLI:\n    Indented item description.\n"):
+                     "- [ ] FEAT-CLI:\n  2026 roadmap item.\n", "  - [ ] FEAT-CLI:\n    Indented item description.\n",
+                     # C9-CX-02: one tab may span the indents of nested list items.
+                     "- - [ ] FEAT-CLI:\n\tDescription.\n", "- - [ ] FEAT-CLI:\n \tDescription.\n", "1. - [ ] FEAT-CLI:\n\t Description.\n",
+                     # A '>' consumes one column of a following tab; the rest of the tab is indentation.
+                     "> - [ ] FEAT-CLI:\n>\tTab after the quote marker.\n", "> -\t[ ] FEAT-CLI:\n>\tTab after marker and quote.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", text)
                 self.assertEqual(self.validate()["feature_count"], 1)
@@ -357,14 +361,20 @@ class GateTests(unittest.TestCase):
         # V8C-01: a list item may start with a blank line, so its content begins on the next line.
         for text in ("-\n  [TODO] FEAT-X: Hidden.\n", "-\n  [] FEAT-X: Hidden.\n", "1.\n   [TODO] FEAT-X: Hidden.\n",
                      "> -\n>   [TODO] FEAT-X: Hidden.\n", "- -\n    [WIP FEAT-X: Hidden.\n", "-\n  [Spec](recipe.md) FEAT-X: Hidden.\n",
-                     "-   \n  [TODO] FEAT-X: Trailing spaces after the marker.\n"):
+                     "-   \n  [TODO] FEAT-X: Trailing spaces after the marker.\n",
+                     # C9-CX-01: one tab spanning nested indents.
+                     "- -\n\t[TODO] FEAT-X: Hidden.\n", "- -\n \t[TODO] FEAT-X: Hidden.\n", "1. -\n\t [TODO] FEAT-X: Hidden.\n",
+                     "> -\n>\t[TODO] FEAT-X: Tab partly consumed by the quote marker.\n", ">\t-\n>\t  [TODO] FEAT-X: Tabbed quote.\n",
+                     # V9C-01 variants.
+                     "- 1.\n\t [TODO] FEAT-X: Hidden.\n", "- -\n\t[] CHECK-X: Hidden.\n", "\n- -\n\t[TODO] FEAT-X: After a blank line.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", "- [ ] FEAT-CLI: Existing.\n" + text)
                 with self.assertRaisesRegex(flywheel.GateError, "malformed Markdown inventory row"):
                     self.validate()
         # Not item content (under-indented, or after a blank line), or naming no ID: left alone.
         for text in ("-\n [TODO] FEAT-X: Paragraph after an empty item.\n", "-\n\n  [TODO] FEAT-X: After a blank line.\n",
-                     "-\n  [Spec](recipe.md) explains it.\n", "-\n  Plain text item.\n"):
+                     "-\n  [Spec](recipe.md) explains it.\n", "-\n  Plain text item.\n",
+                     "1. -\n\t[TODO] FEAT-X: One column short of the nested item.\n"):
             with self.subTest(text=text):
                 self.rebind_inventory_change(self.repo / "features.md", "- [ ] FEAT-CLI: Existing.\n" + text)
                 self.assertEqual(self.validate()["feature_count"], 1)

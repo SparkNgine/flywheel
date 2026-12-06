@@ -29,7 +29,7 @@ TASK_ITEM = r"^[ \t]*(?:>[ \t]*|" + _MARKER + r"[ \t]+)*" + _MARKER + r"[ \t]+"
 # box a renderer would draw is still caught by the whole-file CHECKBOX accounting below.
 # An escaped "\[" renders as "[", and an ID prefix may be spelled with an escaped or entity hyphen
 # ("FEAT\-X", "FEAT&#45;X"), so the would-be check matches the rendered shape, not just the literal one.
-INVENTORY_ROW = re.compile(TASK_ITEM + r"\\?\[")
+WOULD_BE_ROW = re.compile(TASK_ITEM + r"\\?\[")
 WOULD_BE_CONTENT = re.compile(r"[ \t]*\\?\[")
 INVENTORY_ID = re.compile(r"(?:FEAT|CHECK|LEARN)(?![A-Za-z0-9])")
 # A list item may start with a blank line ("-" alone), so its content begins on the next line.
@@ -191,26 +191,49 @@ def advance(column, char):
     return column + 4 - column % 4 if char == "\t" else column + 1
 
 
+def skip_blank(line, index, column, partial, limit=None):
+    """Consume spaces and tabs from index until column reaches limit (all of them when limit is None).
+    partial means the tab at index already lost one column to a '>' before it."""
+    while index < len(line) and line[index] in " \t" and (limit is None or column < limit):
+        column = advance(column - 1 if partial else column, line[index])
+        index, partial = index + 1, False
+    return index, column, partial
+
+
+def skip_quote(line, index, column, partial):
+    """Consume optional blanks, a '>' and its one optional following column, as CommonMark does: a
+    following tab loses only one column and the rest of it stays as indentation. None if no '>'."""
+    index, column, partial = skip_blank(line, index, column, partial)
+    if index == len(line) or line[index] != ">":
+        return None
+    index, column = index + 1, column + 1
+    if index < len(line) and line[index] == " ":
+        index, column = index + 1, column + 1
+    elif index < len(line) and line[index] == "\t":
+        if advance(column, "\t") == column + 1:
+            index, column = index + 1, column + 1
+        else:
+            column, partial = column + 1, True
+    return index, column, partial
+
+
 def containers(prefix):
     """The containers a row's prefix opens, outermost first: ">" for a blockquote, or for a list item the
-    number of columns (leading indent, marker and following spaces) a continuation must be indented by."""
-    found, index, column = [], 0, 0
+    number of columns (leading indent, marker and following spaces) its content sits after the previous
+    container's content column."""
+    found, index, column, partial = [], 0, 0, False
     while index < len(prefix):
         start = column
-        while index < len(prefix) and prefix[index] in " \t":
-            column, index = advance(column, prefix[index]), index + 1
+        index, column, partial = skip_blank(prefix, index, column, partial)
         if index == len(prefix):
             break
         if prefix[index] == ">":
+            index, column, partial = skip_quote(prefix, index, column, partial)
             found.append(">")
-            index, column = index + 1, column + 1
-            if index < len(prefix) and prefix[index] in " \t":  # '>' consumes one optional space
-                column, index = advance(column, prefix[index]), index + 1
             continue
         marker = MARKER.match(prefix, index)
         index, column = marker.end(), column + len(marker.group())
-        while index < len(prefix) and prefix[index] in " \t":
-            column, index = advance(column, prefix[index]), index + 1
+        index, column, partial = skip_blank(prefix, index, column, False)
         found.append(column - start)
     return found
 
@@ -218,21 +241,21 @@ def containers(prefix):
 def enter(found, line):
     """The rest of line after it re-enters the containers found by containers(): each '>' in order and each
     list item's full indent. None if the line leaves any of them."""
-    index = column = 0
+    # base is the column each list indent is measured from: the previous list item's content column, or
+    # the column after a '>'. A tab that overshoots one indent counts toward the next nested one.
+    index = column = base = 0
+    partial = False
     for container in found:
         if container == ">":
-            while index < len(line) and line[index] in " \t":
-                column, index = advance(column, line[index]), index + 1
-            if index == len(line) or line[index] != ">":
+            entered = skip_quote(line, index, column, partial)
+            if entered is None:
                 return None
-            index, column = index + 1, column + 1
-            if index < len(line) and line[index] in " \t":
-                column, index = advance(column, line[index]), index + 1
+            index, column, partial = entered
+            base = column
         else:
-            target = column + container
-            while column < target and index < len(line) and line[index] in " \t":
-                column, index = advance(column, line[index]), index + 1
-            if column < target:
+            base += container
+            index, column, partial = skip_blank(line, index, column, partial, base)
+            if column < base:
                 return None
     return line[index:]
 
@@ -253,7 +276,7 @@ def wrapped_description(row_line, box_start, following):
 def would_be_row(line, following):
     """True if a list item that is not a valid row starts with "[" (or an escaped "\\[") and names an
     inventory ID, on the marker's line or, for an item that starts with a blank line, on its next line."""
-    if INVENTORY_ROW.match(line):
+    if WOULD_BE_ROW.match(line):
         return INVENTORY_ID.search(line) is not None
     if EMPTY_ITEM.match(line):
         # An item that starts blank takes its content indent from the marker width plus one space.

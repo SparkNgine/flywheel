@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Decision state
 
-**Candidate 9: independent Claude and Codex verification PENDING.** Candidate 8 (`f5dbc73`) passed Codex and **failed** Claude: a list item whose content starts on the line after its marker escaped the would-be-row check. Candidate 7 (`fcb2509`) **failed** both seats: further invalid or malformed link shapes still exempted a would-be row, so the partial link parser was removed. Candidate 6 (`71fe62f`) passed Claude with non-blocking findings and **failed** Codex: a bracketed label followed only by an opening parenthesis (an incomplete link) hid a would-be row. Candidate 5 (`61ae48c`) **failed** both seats on the same blocking defect: a continuation line holding only Unicode whitespace was accepted as a description. Candidate 4 (`91b7724`) failed Codex. Candidate 3 (`93a8d10`) passed both seats; its non-blocking findings were fixed afterwards at the owner's request. Candidates 1 (`f8c8d15`) and 2 (`3078991`) failed. Passes never carry over to a new candidate. Builder: `builder`, harness `claude`. Required seats: an independent non-author `claude` verifier and a `codex` verifier.
+**Candidate 10: independent Claude and Codex verification PENDING.** Candidate 9 (`65cdba4`) **failed** both seats on the same tab-indentation defect: a tab covering nested list indents, or one partly consumed by `>`, hid a next-line would-be row. Candidate 8 (`f5dbc73`) passed Codex and **failed** Claude: a list item whose content starts on the line after its marker escaped the would-be-row check. Candidate 7 (`fcb2509`) **failed** both seats: further invalid or malformed link shapes still exempted a would-be row, so the partial link parser was removed. Candidate 6 (`71fe62f`) passed Claude with non-blocking findings and **failed** Codex: a bracketed label followed only by an opening parenthesis (an incomplete link) hid a would-be row. Candidate 5 (`61ae48c`) **failed** both seats on the same blocking defect: a continuation line holding only Unicode whitespace was accepted as a description. Candidate 4 (`91b7724`) failed Codex. Candidate 3 (`93a8d10`) passed both seats; its non-blocking findings were fixed afterwards at the owner's request. Candidates 1 (`f8c8d15`) and 2 (`3078991`) failed. Passes never carry over to a new candidate. Builder: `builder`, harness `claude`. Required seats: an independent non-author `claude` verifier and a `codex` verifier.
 
 **Not verified-READY.** This record has no machine `plan.json`/`receipt.json`, so the Flywheel gate has not been run against it. The verifier reports are kept as evidence instead. Merge and release need separate human authority.
 
@@ -46,7 +46,17 @@ Non-goals: authenticating actors, the HEAD-equality design, and the other should
 | Builder fix 9 (candidate 8) | `f5dbc73` | Root cause: three rounds found gaps in a partial CommonMark link parser that decided which `[`-led items to skip. It is removed. A `[`-led list item that names `FEAT-`, `CHECK-` or `LEARN-` on its line must be a valid row; an item naming no ID cannot be an inventory entry, so link-led prose in any form is left alone, and rendered boxes stay covered by whole-file checkbox accounting. Descriptions need a letter or digit that renders (V7C-05). Dead code removed (V7C-06) | Git history |
 | Codex verifier `codex-009` | `f5dbc73` | **PASS**: every round-7 finding fixed, no product defect found. C8-CX-H01 and C8-CX-H02 were the verifier's own expectation mistakes (a chain ending in `>`, a tab partly consumed by `>`), corrected and retained. 55/55 native, 672 CLI runs | [report](verification/runs/codex-009/verification-report.json) |
 | Claude verifier `claude-008` | `f5dbc73` | **FAIL**: every round-7 finding fixed. New: V8C-01 a list item that starts with a blank line (`-`, then an indented `[TODO] FEAT-HIDDEN: …`) was not checked as a would-be row (blocking; not a regression from base). Non-blocking: V8C-02 escaped or entity-encoded spellings (`FEAT\-X`, `FEAT&#45;X`, `\[]`) passed; V8C-03 a regex ran twice per line, an unreachable harness branch, and a very long docs paragraph. 55/55 native, 512 CLI runs | [report](verification/runs/claude-008/verification-report.json) |
-| Builder fix 10 (candidate 9) | see PR | V8C-01: an item that starts with a blank line takes its first content from the next line once it re-enters the item's containers, and that content gets the same would-be-row check. V8C-02: the check accepts an escaped `\[` and matches `FEAT`, `CHECK` or `LEARN` not followed by a letter or digit. V8C-03: one row match per line, and the inventory rules in `docs/evidence.md` are split into a list. The harness type check is kept as defense in depth | This change |
+| Builder fix 10 (candidate 9) | `65cdba4` | V8C-01: an item that starts with a blank line takes its first content from the next line once it re-enters the item's containers, and that content gets the same would-be-row check. V8C-02: the check accepts an escaped `\[` and matches `FEAT`, `CHECK` or `LEARN` not followed by a letter or digit. V8C-03: one row match per line, and the inventory rules in `docs/evidence.md` are split into a list. The harness type check is kept as defense in depth | Git history |
+| Codex verifier `codex-010` | `65cdba4` | **FAIL**: every round-8 finding fixed. C9-CX-01 one tab spanning two nested list indents hid a next-line would-be row (`- -`, then a tab and `[TODO] FEAT-HIDDEN: …`) (blocking); C9-CX-02 the same defect rejected a valid tab-indented wrapped description. 56/56 native, 598 CLI runs | [report](verification/runs/codex-010/verification-report.json) |
+| Claude verifier `claude-009` | `65cdba4` | **FAIL**: every round-8 finding fixed. V9C-01 the same tab defect, including a tab partly consumed by `>` (`> -`, then `>`, a tab and `[TODO] FEAT-HIDDEN: …`) (blocking); V9C-02 the same false rejection; V9C-03 entity-encoded `[`, entity letters, comment-split or lookalike ID prefixes are not detected. 56/56 native, 481 CLI runs | [report](verification/runs/claude-009/verification-report.json) |
+| Builder fix 11 (candidate 10) | see PR | Root cause: the container walk measured each list indent from where the previous tab ended, not from where the previous indent ended, and consumed a whole tab after `>`. Rows and continuations now share one scanner: each indent is measured from the previous content column, so a tab's overshoot counts toward the next nested item, and `>` consumes one column of a following tab, leaving the rest as indentation. Literal ID matching is documented (V9C-03); `INVENTORY_ROW` renamed `WOULD_BE_ROW` | This change |
+
+## Author-observed results for candidate 10
+
+- Known-bad: against candidate 9, the tab-indented next-line would-be rows (7) fail and the tab-indented wrapped descriptions (5) error: 7 failures, 5 errors.
+- Corrected: 56/56 native tests with 0 skips; `check_repository.py` passes. The four maintained inventories parse to the same IDs as base. 100,000 tabbed quote levels take 0.11 s, 60,000 tabbed wrapped rows 0.23 s, and 300,000-tab runs 0.07 s.
+
+These are builder checks, not independent verification.
 
 ## Author-observed results for candidate 9
 
@@ -129,7 +139,15 @@ These are builder checks, not independent verification.
 
 | ID | Finding | Disposition |
 | --- | --- | --- |
-| V8C-01 | A list item starting with a blank line hid a would-be row on its next line (blocking) | Fixed in candidate 9, pending verification |
-| V8C-02 | Escaped or entity-encoded ID hyphens and an escaped opening bracket passed | Fixed in candidate 9, pending verification |
+| V8C-01 | A list item starting with a blank line hid a would-be row on its next line (blocking) | Fixed in candidate 9 for space indentation (confirmed by both seats); tab indentation fixed in candidate 10 |
+| V8C-02 | Escaped or entity-encoded ID hyphens and an escaped opening bracket passed | Fixed in candidate 9; confirmed by `claude-009` |
 | V8C-03 | Double row match per line; unreachable non-string harness branch; long docs paragraph | Match and docs fixed in candidate 9. The harness type check stays as defense in depth if a caller skips `nonempty()` |
 | C8-CX-H01 / C8-CX-H02 | Verifier expectation mistakes, corrected by the verifier | No product change. A continuation relying on a tab partly consumed by `>` stays fail-closed, now documented |
+
+## Findings on candidate 9
+
+| ID | Finding | Disposition |
+| --- | --- | --- |
+| C9-CX-01 / V9C-01 | A tab spanning nested list indents, or partly consumed by `>`, hid a next-line would-be row (blocking) | Fixed in candidate 10, pending verification |
+| C9-CX-02 / V9C-02 | The same defect rejected valid tab-indented wrapped descriptions | Fixed in candidate 10, pending verification |
+| V9C-03 | Entity-encoded `[`, entity letters, comment-split or lookalike ID prefixes not detected | Documented as literal matching in `docs/evidence.md`; deliberate spellings, not typos, and no rendered box is lost |
